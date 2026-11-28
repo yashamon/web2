@@ -4,7 +4,7 @@ import Stable.Machines
 # `n`-decision maps and `n`-stability (Section 6.1 of the paper)
 
 The paper indexes by `n ≥ 1`; here `m = n - 1` is the number of *additional* variables, so
-"`(m+1)`-decided" is `NDec m`, "`(m+1)`-stable" is `NStable m`, and `Σ⁰_{m+2}` conditions are
+"`(m+1)`-decided" is `NDec m`, "`(m+1)`-stable" is `NStable m`, and `Σ_{m+2}` conditions are
 `NSR m`.
 
 * `NB B m` is `B × ℕ^m`, nested as `((B × ℕ) × ℕ) × …`, via the recursion `NB B (m+1) = NB (B × ℕ) m`
@@ -185,7 +185,7 @@ theorem NDec_assoc : ∀ (m : ℕ) {B : Type} (D : NB (B × ℕ) m → ℕ → O
     NDec m D (b, u) ↔ NDec m (fun y w => D (nbMapBase m (fun b => (b, u)) y) w) b :=
   fun m _ D b u => (NDec_nbMapBase m D (fun b => (b, u)) b).symm
 
-/-! ### `Σ⁰_{m+2}` conditions: `NRel`, `NSR` (Lemma 6.2) -/
+/-! ### `Σ_{m+2}` conditions: `NRel`, `NSR` (Lemma 6.2) -/
 
 /-- Relations `R ⊂ A × B × ℕ^{m+2}`, the data of Lemma 6.2 for `n = m+1`. -/
 def NRel (A B : Type) (m : ℕ) : Type := A → NB B m → ℕ → ℕ → Prop
@@ -236,7 +236,7 @@ private theorem complPow_apply {A B : Type} {m : ℕ} :
   | k + 1, R, a, x, u, v => not_congr (complPow_apply k R a x u v)
 
 /-- `n`-decidedness, unfolded: if `IsDecided D x ↔ ∃ u ∀ v, R a x u v` for all `x : NB B m`
-(a `Σ⁰₂` description of the base case), then `NDec m D b ↔ NSR m (complPow m R) a b`. -/
+(a `Σ₂` description of the base case), then `NDec m D b ↔ NSR m (complPow m R) a b`. -/
 theorem NDec_iff_NSR : ∀ (m : ℕ) {A B : Type} (D : NB B m → ℕ → Option Bool) (R : NRel A B m)
     (a : A), (∀ x, IsDecided D x ↔ ∃ u, ∀ v, R a x u v) → ∀ b, NDec m D b ↔ NSR m (complPow m R) a b
   | 0, _, _, _, _, _, h, b => h b

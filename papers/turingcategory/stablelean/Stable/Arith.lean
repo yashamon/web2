@@ -8,21 +8,21 @@ import Stable.NStab
 used as axioms (the paper cites Tarski–Mostowski–Robinson and Hájek–Pudlák for them):
 
 * truth in the standard model `ℕ ⊨ α` (`TrueN`), sound for the deductive system;
-* the classes `Σ⁰ₙ`, `Π⁰ₙ` of sentences (`IsSigma n`, `IsPi n`), with `Σ⁰₀ = Π⁰₀` the `Δ₀`
-  sentences, `Σ⁰ₙ ∪ Π⁰ₙ ⊆ Σ⁰ₙ₊₁ ∩ Π⁰ₙ₊₁`, and computable as subsets of `𝓐`;
-* instance maps: for `σ = ∃x̄ φ ∈ Σ⁰ₙ₊₁`, `instS σ v = φ(β_r (v)) ∈ Π⁰ₙ`, and for
-  `π = ∀x̄ φ ∈ Π⁰ₙ₊₁`, `instP π v = φ(β_r (v)) ∈ Σ⁰ₙ`, where `β_r : ℕ → ℕ^r` are the fixed
+* the classes `Σₙ`, `Πₙ` of sentences (`IsSigma n`, `IsPi n`), with `Σ₀ = Π₀` the `Δ₀`
+  sentences, `Σₙ ∪ Πₙ ⊆ Σₙ₊₁ ∩ Πₙ₊₁`, and computable as subsets of `𝓐`;
+* instance maps: for `σ = ∃x̄ φ ∈ Σₙ₊₁`, `instS σ v = φ(β_r (v)) ∈ Πₙ`, and for
+  `π = ∀x̄ φ ∈ Πₙ₊₁`, `instP π v = φ(β_r (v)) ∈ Σₙ`, where `β_r : ℕ → ℕ^r` are the fixed
   computable surjections of Section 2.2, bijective for `r ≥ 1` (so tuples of witnesses `n̄ ∈ ℕ^r` are contracted to
   single numbers `v`, exactly as in the paper's description of `Tr_{Π₁}`); truth commutes with
   these (`ℕ ⊨ ∃x̄ φ` iff some instance is true, `ℕ ⊨ ∀x̄ φ` iff all instances are true),
   existential introduction and universal elimination hold for them, and they are computable;
 * the truth of `Δ₀` sentences is decidable, and Robinson's `Q` decides them
   (`Q ⊢ φ(n̄)` if `ℕ ⊨ φ(n̄)`, `Q ⊢ ¬φ(n̄)` otherwise);
-* `¬∀x̄ φ` is logically equivalent to the `Σ⁰ₙ₊₁` sentence `∃x̄ ¬φ` (`negPi`), whose instances
-  are the negated instances, and a conjunction of two `Π⁰ₙ` sentences is logically equivalent to a
-  `Π⁰ₙ` sentence (`andPi`: rename the variables apart and move the quantifiers out);
+* `¬∀x̄ φ` is logically equivalent to the `Σₙ₊₁` sentence `∃x̄ ¬φ` (`negPi`), whose instances
+  are the negated instances, and a conjunction of two `Πₙ` sentences is logically equivalent to a
+  `Πₙ` sentence (`andPi`: rename the variables apart and move the quantifiers out);
 * representability (Lemma 4.2 of the paper, via [HP93, Chapter I]): for every computable
-  `W ⊂ 𝒯 × ℕ × ℕ` there is a total computable `σ_W : 𝒯 → 𝓐` with `σ_W (T) ∈ Σ⁰₂` and
+  `W ⊂ 𝒯 × ℕ × ℕ` there is a total computable `σ_W : 𝒯 → 𝓐` with `σ_W (T) ∈ Σ₂` and
   `ℕ ⊨ σ_W (T)` iff `∃ u ∀ v, (T, u, v) ∈ W`.
 
 Everything in Sections 3–5 of the paper is proved from this interface and `TuringModel`.
@@ -37,9 +37,9 @@ docstring. -/
 structure Arith (M : TuringModel) extends Language M where
   /-- Truth in the standard model, `ℕ ⊨ α`. -/
   TrueN : Sent → Prop
-  /-- The class of `Σ⁰ₙ` sentences. -/
+  /-- The class of `Σₙ` sentences. -/
   IsSigma : ℕ → Sent → Prop
-  /-- The class of `Π⁰ₙ` sentences. -/
+  /-- The class of `Πₙ` sentences. -/
   IsPi : ℕ → Sent → Prop
   sigma_zero_iff_pi_zero : ∀ α, IsSigma 0 α ↔ IsPi 0 α
   pi_sigma_succ : ∀ n α, IsPi n α → IsSigma (n + 1) α
@@ -76,7 +76,7 @@ structure Arith (M : TuringModel) extends Language M where
   negPi_deriv : ∀ n π, IsPi (n + 1) π → Deriv (fun β => β = neg π) (negPi π)
   negPi_inst : ∀ n π v, IsPi (n + 1) π → instS (negPi π) v = neg (instP π v)
   negPi_comp : @CompT M Sent Sent enc enc negPi
-  /-- A `Π⁰ₙ` sentence logically equivalent to `π₁ ∧ π₂`. -/
+  /-- A `Πₙ` sentence logically equivalent to `π₁ ∧ π₂`. -/
   andPi : Sent → Sent → Sent
   andPi_pi : ∀ n π₁ π₂, IsPi n π₁ → IsPi n π₂ → IsPi n (andPi π₁ π₂)
   andPi_deriv₁ : ∀ π₁ π₂, Deriv (fun β => β = and π₁ π₂) (andPi π₁ π₂)
@@ -87,9 +87,9 @@ structure Arith (M : TuringModel) extends Language M where
   Q : Sent → Prop
   Q_delta0 : ∀ α, IsSigma 0 α → TrueN α → Deriv Q α
   Q_delta0_neg : ∀ α, IsSigma 0 α → ¬ TrueN α → Deriv Q (neg α)
-  /-- Representability of `Σ⁰_{m+2}` conditions on machines by `Σ⁰_{m+2}` sentences, uniformly
+  /-- Representability of `Σ_{m+2}` conditions on machines by `Σ_{m+2}` sentences, uniformly
   (Lemma 4.2 and its level-`n` version in Section 6.3): for a computable `R ⊂ 𝒯 × ℕ^{m+2}` there is a
-  total computable `σ_R : 𝒯 → 𝓐` with `σ_R (T) ∈ Σ⁰_{m+2}` and `ℕ ⊨ σ_R (T)` iff
+  total computable `σ_R : 𝒯 → 𝓐` with `σ_R (T) ∈ Σ_{m+2}` and `ℕ ⊨ σ_R (T)` iff
   `∃ u₁ ∀ u₂ ⋯ u_{m+2}, R (T, u₁, …, u_{m+2})` (`NSR m R T ()`). -/
   reprN : ∀ (m : ℕ) (R : NRel M.Code Unit m),
     @NRelComp M M.Code Unit encCode encUnit m R →
@@ -100,7 +100,7 @@ namespace Arith
 
 variable {M : TuringModel} (A : Arith M)
 
-/-- Representability of computable relations by `Σ⁰₂` sentences (Lemma 4.2): the case `m = 0`
+/-- Representability of computable relations by `Σ₂` sentences (Lemma 4.2): the case `m = 0`
 of `reprN`. -/
 theorem repr (W : M.Code → ℕ → ℕ → Prop)
     (hW : CompSet M (fun q : M.Code × ℕ × ℕ => W q.1 q.2.1 q.2.2)) :
@@ -111,7 +111,7 @@ theorem repr (W : M.Code → ℕ → ℕ → Prop)
   obtain ⟨σ, hσ, hσ'⟩ := A.reprN 0 _ hR
   exact ⟨σ, hσ, fun T => ⟨(hσ' T).1, (hσ' T).2⟩⟩
 
-/-- `Tr_{Πₙ}`: the true `Π⁰ₙ` sentences. -/
+/-- `Tr_{Πₙ}`: the true `Πₙ` sentences. -/
 def TrPi (n : ℕ) : A.Sent → Prop := fun π => A.IsPi n π ∧ A.TrueN π
 
 /-- `Σ₁`-completeness of `Q` (a consequence of the interface). -/
@@ -130,7 +130,7 @@ theorem pi_of_delta0 {α : A.Sent} (h : A.IsSigma 0 α) : ∀ n, A.IsPi n α
   | 0 => (A.sigma_zero_iff_pi_zero α).1 h
   | n + 1 => A.pi_succ n α (pi_of_delta0 h n)
 
-/-- A true `Σ⁰ₙ₊₁` sentence `∃x̄ ¬φ` (`negPi π`) refutes `π`. -/
+/-- A true `Σₙ₊₁` sentence `∃x̄ ¬φ` (`negPi π`) refutes `π`. -/
 theorem not_trueN_of_trueN_negPi {n : ℕ} {π : A.Sent} (hπ : A.IsPi (n + 1) π)
     (h : A.TrueN (A.negPi π)) : ¬ A.TrueN π := by
   intro hπt
@@ -148,7 +148,7 @@ theorem deriv_neg_pi_of_neg_inst {F : A.Sent → Prop} {π : A.Sent} {n v : ℕ}
     A.deriv_mono (fun β hβ => Or.inl hβ) h
   exact A.deriv_explosion h1 h2
 
-/-- A false `Π⁰ₙ₊₁` sentence has a false instance, and then `Q` refutes a `Δ₀` instance of that. -/
+/-- A false `Πₙ₊₁` sentence has a false instance, and then `Q` refutes a `Δ₀` instance of that. -/
 theorem trueN_pi_of_forall {π : A.Sent} {n : ℕ} (hπ : A.IsPi (n + 1) π)
     (h : ∀ v, A.TrueN (A.instP π v)) : A.TrueN π := (A.trueN_pi n π hπ).2 h
 
@@ -162,13 +162,13 @@ namespace Translation
 variable {M : TuringModel} {A : Arith M} {L : Language M} (i : Translation A.toLanguage L)
 
 /-- `F` is `1`-consistent relative to `i` (Definition B.6): `F ⊢ⁱ Q`, and for every
-`Σ⁰₁` sentence `∃x̄ φ` with `F ⊢ⁱ ∃x̄ φ` there is an instance with `F ⊬ⁱ ¬φ(n̄)`. -/
+`Σ₁` sentence `∃x̄ φ` with `F ⊢ⁱ ∃x̄ φ` there is an instance with `F ⊬ⁱ ¬φ(n̄)`. -/
 def OneConsistent (F : L.Sent → Prop) : Prop :=
   i.DerivISet F A.Q ∧
     ∀ σ, A.IsSigma 1 σ → i.DerivI F σ → ∃ v, ¬ i.DerivI F (A.neg (A.instS σ v))
 
-/-- `F` is `2`-consistent relative to `i`: `1`-consistent, and the same for `Σ⁰₂` sentences
-`∃x̄ φ`, `φ ∈ Π⁰₁`. -/
+/-- `F` is `2`-consistent relative to `i`: `1`-consistent, and the same for `Σ₂` sentences
+`∃x̄ φ`, `φ ∈ Π₁`. -/
 def TwoConsistent (F : L.Sent → Prop) : Prop :=
   i.OneConsistent F ∧
     ∀ σ, A.IsSigma 2 σ → i.DerivI F σ → ∃ v, ¬ i.DerivI F (A.neg (A.instS σ v))
@@ -178,17 +178,17 @@ def SigmaSound (n : ℕ) (F : L.Sent → Prop) : Prop :=
   ∀ σ, A.IsSigma n σ → i.DerivI F σ → A.TrueN σ
 
 /-- `M : ℕ → 𝓛 × {±}` is speculative with respect to `i` (Definition 3.24): `M^s ⊢ⁱ π` for every
-true `Π⁰₁` sentence `π`. -/
+true `Π₁` sentence `π`. -/
 def Speculative (Mp : ℕ → Option (L.Sent × Bool)) : Prop :=
   ∀ π, A.TrPi 1 π → i.DerivI (Stab Mp) π
 
-/-- `i` is an `n`-translation (Definition B.1): computable on the `Σ⁰ₙ` sentences. -/
+/-- `i` is an `n`-translation (Definition B.1): computable on the `Σₙ` sentences. -/
 def IsNTranslation (n : ℕ) : Prop :=
   @CompT M {α // A.IsSigma n α} L.Sent (Enc.restrict (A.IsSigma n) (A.sigma_comp n)) L.enc
     (fun σ => i.i σ.1)
 
-/-- An `n`-translation is computable on `Π⁰ₙ₋₁` sentences, as these are `Σ⁰ₙ`; here for `n = 2`
-and `Π⁰₁`, in the form used for `Spec`. -/
+/-- An `n`-translation is computable on `Πₙ₋₁` sentences, as these are `Σₙ`; here for `n = 2`
+and `Π₁`, in the form used for `Spec`. -/
 theorem compT_on_pi_of_two {P : A.Sent → Prop} (hP : CompSet M P) (hPsub : ∀ α, P α → A.IsSigma 2 α)
     (h : i.IsNTranslation 2) :
     @CompT M {α // P α} L.Sent (Enc.restrict P hP) L.enc (fun σ => i.i σ.1) := by

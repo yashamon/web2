@@ -31,3 +31,4 @@ import Stable.ReadingsTranslations
 import Stable.NPlain
 import Stable.NReadings
 import Stable.Penrose
+import Stable.PenroseExamples

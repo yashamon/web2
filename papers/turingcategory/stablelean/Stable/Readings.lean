@@ -8,8 +8,8 @@ Let `𝓛` be an encoded set of utterances (a type `B` with `Enc M B`; no logica
 
 * A *reading* of `𝓛` (Definition 5.18) is a relation `R ⊂ 𝓐 × 𝓛`; `Asserted R F₀` is the set
   `F₀^R` of sentences asserted by `F₀ ⊂ 𝓛` under `R`.
-* `IsReadingOn P R`: `R ∩ (P × 𝓛)` is a `Σ⁰₂` subset of `𝓐 × 𝓛`.  A `2`-reading is the case
-  `P = 𝓑₂` (`IsTwoReading`).
+* `IsReadingOn P R`: `R ∩ (P × 𝓛)` is a `Σ₂` subset of `𝓐 × 𝓛`.  A `2`-reading is the case
+  `P = Σ̂₂` (`IsTwoReading`).
 * Lemma 5.19 (`exists_shadow`, `Shadow`): for a computable `P ⊂ 𝓐` and `R` with `IsReadingOn P R`
   there is a total computable `Sh : 𝒯 → 𝒯` with `Sh (T₀) ∈ 𝒯_𝓐`, `(Sh T₀)'` total, and
   `(Sh T₀)^s = (T₀^s)^R ∩ P`.  It is an instance of the stabilizer lemma, through
@@ -17,9 +17,9 @@ Let `𝓛` be an encoded set of utterances (a type `B` with `Enc M B`; no logica
 * Corollary 5.20 (`reading_first`) and Corollary 5.21 (`reading_second`,
   `reading_second_corollary`).
 
-The paper takes `P = 𝓑₂` and uses that `𝓑₂` is a computable subset of `𝓐`.  The interface `Arith`
-has no syntax from which to prove this, so the statements below are for a computable `P ⊇ 𝓑₂`;
-with `P = 𝓑₂` they are the paper's statements, under the hypothesis `CompSet M (A.BoolComb 2)`
+The paper takes `P = Σ̂₂` and uses that `Σ̂₂` is a computable subset of `𝓐`.  The interface `Arith`
+has no syntax from which to prove this, so the statements below are for a computable `P ⊇ Σ̂₂`;
+with `P = Σ̂₂` they are the paper's statements, under the hypothesis `CompSet M (A.BoolComb 2)`
 (`shadow_two`, `corollary_readingfirst`, `corollary_readingsecond`).
 -/
 
@@ -33,7 +33,7 @@ def Asserted {X Y : Type} (R : X → Y → Prop) (F₀ : Y → Prop) : X → Pro
 
 variable {M : TuringModel} {A : Arith M} {B : Type} [Enc M B]
 
-/-- `R ∩ (P × 𝓛)` is a `Σ⁰₂` subset of `𝓐 × 𝓛`. -/
+/-- `R ∩ (P × 𝓛)` is a `Σ₂` subset of `𝓐 × 𝓛`. -/
 def IsReadingOn (P : A.Sent → Prop) (R : A.Sent → B → Prop) : Prop :=
   IsSigma2Set (M := M) (fun p : A.Sent × B => P p.1 ∧ R p.1 p.2)
 
@@ -143,7 +143,7 @@ theorem SR_RSh_iff (P : A.Sent → Prop) (R₀ : A.Sent → B → ℕ → ℕ �
       exact hu₂ _
 
 /-- Lemma 5.19 (`lemma_shadow`): for a computable `P ⊂ 𝓐` and a reading `R` whose part on `P` is
-`Σ⁰₂`, there is a total computable `Sh : 𝒯 → 𝒯` s.t. for every `T₀`: `Sh (T₀) ∈ 𝒯_𝓐`, `(Sh T₀)'` is
+`Σ₂`, there is a total computable `Sh : 𝒯 → 𝒯` s.t. for every `T₀`: `Sh (T₀) ∈ 𝒯_𝓐`, `(Sh T₀)'` is
 total, and `(Sh T₀)^s = (T₀^s)^R ∩ P`.  (`T₀^s` is read as in Remark 3.17, so no hypothesis
 `T₀ ∈ 𝒯_𝓛` is needed.) -/
 theorem exists_shadow {P : A.Sent → Prop} (hP : CompSet M P) {R : A.Sent → B → Prop}
@@ -193,7 +193,7 @@ variable {Y : Type} {P : A.Sent → Prop} (hPB : ∀ b, A.BoolComb 2 b → P b) 
 
 include hPB hT hcl
 
-/-- For `b ∈ 𝓑₂`: `T^s ⊢ b` iff `b ∈ F₀^R`, when `T^s = F₀^R ∩ P` and `F₀^R` is deductively closed. -/
+/-- For `b ∈ Σ̂₂`: `T^s ⊢ b` iff `b ∈ F₀^R`, when `T^s = F₀^R ∩ P` and `F₀^R` is deductively closed. -/
 theorem deriv_shadow_iff {b : A.Sent} (hb : A.BoolComb 2 b) :
     A.Deriv (Ts (M := M) A.Sent T) b ↔ Asserted R F₀ b :=
   ⟨fun h => hcl b (A.deriv_mono (fun β hβ => ((hT β).1 hβ).2) h),
@@ -223,7 +223,7 @@ theorem twoConsistent_shadow (h : A.TwoConsistent (Asserted R F₀)) :
     Arith.BoolComb.neg (Arith.BoolComb.sigma (A.pi_sigma_succ 1 _ (A.instS_pi 1 σ v hσ)))
   exact ⟨v, fun hd' => hv (A.deriv_of_mem ((deriv_shadow_iff hPB hT hcl hneg).1 hd'))⟩
 
-/-- Corollary 5.20 (`corollary_readingfirst`), for a machine `T` with `T^s = F₀^R ∩ P`, `P ⊇ 𝓑₂`,
+/-- Corollary 5.20 (`corollary_readingfirst`), for a machine `T` with `T^s = F₀^R ∩ P`, `P ⊇ Σ̂₂`,
 and `F₀^R` deductively closed: (1) `𝒢 (T) ∉ F₀^R` if `F₀^R` is `1`-consistent;
 (2) `¬𝒢 (T) ∉ F₀^R` if `F₀^R` is `2`-consistent; (3) `ℕ ⊨ 𝒢 (T)` if `F₀^R` is `1`-consistent. -/
 theorem reading_first :
@@ -248,7 +248,7 @@ variable {Z : Language M} {Y : Type} (iAZ : Translation A.toLanguage Z) (ZFC : Z
 
 /-- Corollary 5.21 (`corollary_readingsecond`), first assertion, abstract form.  `R' ⊂ 𝓩 × 𝓛` is a
 reading in set theory, `H = F₀^{R'}` is deductively closed and contains `ZFC`, and `T` is a machine
-with `T^s = {b ∈ P | b* ∈ H}`, `P ⊇ 𝓑₂`, and `T^s` `1`-consistent.  With (5.12) as the hypothesis
+with `T^s = {b ∈ P | b* ∈ H}`, `P ⊇ Σ̂₂`, and `T^s` `1`-consistent.  With (5.12) as the hypothesis
 `hcon`: `con ∉ H`. -/
 theorem reading_second
     (hPB : ∀ b, A.BoolComb 2 b → P b)
@@ -274,7 +274,7 @@ theorem reading_second_corollary
 /-- The last paragraph of Remark A.3, for a reading, in abstract form.  (It was Theorem A.2 in the
 manuscript before the Penrose property took its present form, for which see `Stable.Penrose`.)
 `𝓗 = F₀` is the set of stable utterances, `𝓗_𝓩 = F₀^{R'}`, and `T = Sh_R (T₀)` presents
-`𝓗₂ = {b ∈ 𝓑₂ | b* ∈ 𝓗_𝓩}`.  Given that `𝓗_𝓩` is deductively closed, contains `ZFC`, and contains
+`𝓗₂ = {b ∈ Σ̂₂ | b* ∈ 𝓗_𝓩}`.  Given that `𝓗_𝓩` is deductively closed, contains `ZFC`, and contains
 `Con₁ (δ)`: either `𝓗₂` is not `1`-consistent, or the sentence `Enum (Sh_R (T₀), δ)` is not in
 `𝓗_𝓩`. -/
 theorem penrose_reading
@@ -294,13 +294,13 @@ theorem penrose_reading
 
 end Second
 
-/-! ### The statements of the paper, for `P = 𝓑₂` -/
+/-! ### The statements of the paper, for `P = Σ̂₂` -/
 
 section Paper
 
 variable (hB2 : CompSet M (A.BoolComb 2))
 
-/-- Lemma 5.19 for a `2`-reading: `(Sh_R T₀)^s = (T₀^s)^R ∩ 𝓑₂`. -/
+/-- Lemma 5.19 for a `2`-reading: `(Sh_R T₀)^s = (T₀^s)^R ∩ Σ̂₂`. -/
 theorem shadow_two {R : A.Sent → B → Prop} (hR : IsTwoReading A R) (T₀ : M.Code) (b : A.Sent) :
     Ts (M := M) A.Sent (Shadow hB2 hR T₀) b ↔
       A.BoolComb 2 b ∧ Asserted R (Ts (M := M) B T₀) b := Shadow_Ts hB2 hR T₀ b

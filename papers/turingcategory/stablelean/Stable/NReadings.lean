@@ -9,11 +9,11 @@ Paper level `n = m + 1`.
 
 * `NSR_and_absorb`: a conjunction of two conditions of the form of Lemma 6.2 is of this form
   ("the variables of the two prefixes are paired quantifier by quantifier").
-* `IsNReadingOn m P R`: `R ∩ (P × 𝓛)` is a `Σ⁰_{m+2}` subset of `𝓐 × 𝓛`; an `(n+1)`-reading is the
-  case `P = 𝓑ₙ₊₁`.
+* `IsNReadingOn m P R`: `R ∩ (P × 𝓛)` is a `Σ_{m+2}` subset of `𝓐 × 𝓛`; an `(n+1)`-reading is the
+  case `P = Σ̂ₙ₊₁`.
 * `exists_nShadow`, `NShadow`: the map `Shⁿ_R`, with `(Shⁿ_R T₀)^{sₙ} = (T₀^{sₙ})^R ∩ P`.
 * `n_corollary_readingfirst`, `n_corollary_readingsecond`: Corollaries 5.20 and 5.21 at level `n`,
-  for `P = 𝓑ₙ₊₁` under the hypothesis that `𝓑ₙ₊₁` is a computable subset of `𝓐`.
+  for `P = Σ̂ₙ₊₁` under the hypothesis that `Σ̂ₙ₊₁` is a computable subset of `𝓐`.
 -/
 
 namespace Stable
@@ -26,7 +26,7 @@ section And
 
 variable {A B : Type} [Enc M A] [Enc M B]
 
-/-- A conjunction of two `Σ⁰_{m+2}` conditions, by pairing the quantified variables. -/
+/-- A conjunction of two `Σ_{m+2}` conditions, by pairing the quantified variables. -/
 theorem NSR_and_absorb (m : ℕ) (R₁ R₂ : NRel A B m) (h₁ : NRelComp (M := M) m R₁)
     (h₂ : NRelComp (M := M) m R₂) :
     ∃ R' : NRel A B m, NRelComp (M := M) m R' ∧
@@ -89,7 +89,7 @@ end And
 
 variable {A : Arith M} {B : Type} [Enc M B]
 
-/-- `R ∩ (P × 𝓛)` is a `Σ⁰_{m+2}` subset of `𝓐 × 𝓛`. -/
+/-- `R ∩ (P × 𝓛)` is a `Σ_{m+2}` subset of `𝓐 × 𝓛`. -/
 def IsNReadingOn (m : ℕ) (P : A.Sent → Prop) (R : A.Sent → B → Prop) : Prop :=
   IsSigmaNSet (M := M) m (fun p : A.Sent × B => P p.1 ∧ R p.1 p.2)
 
@@ -98,7 +98,7 @@ def IsNReading (A : Arith M) (m : ℕ) (R : A.Sent → B → Prop) : Prop :=
   IsNReadingOn (M := M) m (A.BoolComb (m + 2)) R
 
 /-- The map `Shⁿ_R` of Section 6.3, `n = m + 1`: for a computable `P ⊂ 𝓐` and a reading `R` whose
-part on `P` is `Σ⁰ₙ₊₁`, a total computable `Sh : 𝒯 → 𝒯` with `Sh (T₀) ∈ 𝒯ⁿ_𝓐`, `(Sh T₀)'` total, and
+part on `P` is `Σₙ₊₁`, a total computable `Sh : 𝒯 → 𝒯` with `Sh (T₀) ∈ 𝒯ⁿ_𝓐`, `(Sh T₀)'` total, and
 `(Sh T₀)^{sₙ} = (T₀^{sₙ})^R ∩ P`. -/
 theorem exists_nShadow (m : ℕ) {P : A.Sent → Prop} (hP : CompSet M P) {R : A.Sent → B → Prop}
     (hR : IsNReadingOn (M := M) m P R) :
@@ -141,7 +141,7 @@ theorem NShadow_NTs (m : ℕ) {P : A.Sent → Prop} (hP : CompSet M P) {R : A.Se
       P b ∧ Asserted R (NTs (M := M) m B T₀) b :=
   ((choose_spec (exists_nShadow m hP hR)).2 T₀).2.2 b
 
-/-! ### Corollaries 5.20 and 5.21 at level `n`, for `P = 𝓑ₙ₊₁` -/
+/-! ### Corollaries 5.20 and 5.21 at level `n`, for `P = Σ̂ₙ₊₁` -/
 
 section Paper
 

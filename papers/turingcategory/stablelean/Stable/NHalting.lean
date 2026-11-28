@@ -4,7 +4,7 @@ import Stable.NSpec
 # The stable halting problem at level `n = m+1` (Section 6.3, Theorem 6.7)
 
 * `NOmega m : 𝒯 → 𝒯` is `Ω^{m+1}` (Lemma 4.1 for `𝒯 × ℕ^{m+1}`): `Ω T ∈ 𝒟^{m+1}_𝒯` and `(Ω T)' = T'`.
-* `RW m` and `nsigmaT m : 𝒯 → 𝓐`: "`T` is `Ω^{m+1} (T)`-`(m+1)`-decided" is a `Σ⁰_{m+2}` condition
+* `RW m` and `nsigmaT m : 𝒯 → 𝓐`: "`T` is `Ω^{m+1} (T)`-`(m+1)`-decided" is a `Σ_{m+2}` condition
   (Lemma 4.2 at level `m+1`), and `nsT m T := ¬ nsigmaT m T` (`s_{m+1}`).
 * `(m+1)`-stable soundness and completeness, and Theorem 6.7 (`n_stable_halting`).
 -/
@@ -105,7 +105,7 @@ theorem isDecided_NOmega_iff (m : ℕ) (T : M.Code) (x : NB M.Code m) :
           cases TuringModel.run_unique hk hk'
         · exact h hk'
 
-/-- "`T` is `Ω^{m+1} (T)`-`(m+1)`-decided" as a `Σ⁰_{m+2}` condition on `T` alone. -/
+/-- "`T` is `Ω^{m+1} (T)`-`(m+1)`-decided" as a `Σ_{m+2}` condition on `T` alone. -/
 def RWdiag (m : ℕ) : NRel M.Code Unit m := fun T y u v =>
   complPow m (RW (M := M) m) T (nbMapBase m (fun _ : Unit => T) y) u v
 
@@ -124,7 +124,7 @@ theorem NSR_RWdiag_iff (m : ℕ) (T : M.Code) :
 
 variable (A : Arith M)
 
-/-- `σ_{m+1} : 𝒯 → 𝓐`: the `Σ⁰_{m+2}` sentence expressing "`T` is `Ω^{m+1} (T)`-`(m+1)`-decided". -/
+/-- `σ_{m+1} : 𝒯 → 𝓐`: the `Σ_{m+2}` sentence expressing "`T` is `Ω^{m+1} (T)`-`(m+1)`-decided". -/
 noncomputable def Arith.nsigmaT (m : ℕ) : M.Code → A.Sent := choose (A.reprN m _ (nRelComp_RWdiag m))
 
 theorem Arith.nsigmaT_compT (m : ℕ) : CompT M (A.nsigmaT m) :=

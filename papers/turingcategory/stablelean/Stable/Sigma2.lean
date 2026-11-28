@@ -1,12 +1,12 @@
 import Stable.Machines
 
 /-!
-# Stably c.e. sets are the `Σ⁰₂` sets (Corollary 3.7, `corollary_sigma2`)
+# Stably c.e. sets are the `Σ₂` sets (Corollary 3.7, `corollary_sigma2`)
 
 For an infinite encoded set `B` and `S ⊂ B` the following are equivalent:
 1. `S` is stably c.e. (`S = M^s` for a computable `M : ℕ → B × {±}`);
 2. `S = D^d` for a total computable decision map `D` on `B`;
-3. `e_B (S) ⊂ ℕ` is `Σ⁰₂`, i.e. `e_B (S) = {x | ∃ u ∀ v, R₀ (x, u, v)}` for a computable
+3. `e_B (S) ⊂ ℕ` is `Σ₂`, i.e. `e_B (S) = {x | ∃ u ∀ v, R₀ (x, u, v)}` for a computable
    `R₀ ⊂ ℕ³`.
 In particular the stabilization of a computable map is also the stabilization of a total
 computable map.
@@ -27,7 +27,7 @@ def DecidedByTotal (S : B → Prop) : Prop :=
   ∃ D : B → ℕ → Bool, CompT M (fun p : B × ℕ => D p.1 p.2) ∧
     ∀ b, S b ↔ IsDecided (fun b n => some (D b n)) b
 
-/-- `e_B (S)` is a `Σ⁰₂` subset of `ℕ`. -/
+/-- `e_B (S)` is a `Σ₂` subset of `ℕ`. -/
 def IsSigma2Set (S : B → Prop) : Prop :=
   ∃ R₀ : ℕ → ℕ → ℕ → Prop, CompSet M (fun q : ℕ × ℕ × ℕ => R₀ q.1 q.2.1 q.2.2) ∧
     ∀ x, (∃ b, e M b = x ∧ S b) ↔ ∃ u, ∀ v, R₀ x u v

@@ -11,15 +11,15 @@ specialized to the identity translation, and Theorem 6.9 is put in the form of T
 * `NG₀ A m : 𝒯 → 𝓐`: the map `𝒢ₙ`; Theorem 6.8 is `Arith.not_deriv_NG₀`, `Arith.trueN_NG₀`,
   `Arith.not_deriv_neg_NG₀`, packaged as `n_first_incompleteness_arith`.
 * Theorem 6.9 (`n_second_incompleteness_H`, `n_second_incompleteness_H_corollary`): `H` is a
-  deductively closed `𝓩`-theory containing `ZFC` with `F ⊢ b` whenever `b ∈ 𝓑ₙ₊₁` and `b* ∈ H`;
+  deductively closed `𝓩`-theory containing `ZFC` with `F ⊢ b` whenever `b ∈ Σ̂ₙ₊₁` and `b* ∈ H`;
   then `snd ∉ H`.  The `ZFC`-formalization of Theorem 6.8 (1) is the hypothesis `hsnd`.
 * The simplest case (`n_second_incompleteness_simple`).
 * Theorem 1.1 and Corollary 5.17 at level `n` (`n_second_incompleteness_sigma`,
-  `n_second_incompleteness_sigma_simple`), for a `Σ⁰ₙ₊₁`-definable theory `F`.  Some machine
+  `n_second_incompleteness_sigma_simple`), for a `Σₙ₊₁`-definable theory `F`.  Some machine
   presents `F` (`exists_nmachine_of_isSigmaNSet`, by Corollary 6.3), and the conclusion holds for
   every machine presenting `F`.
 * Corollaries 5.20 and 5.21 at level `n` (`n_reading_first`, `n_reading_second`), for a machine
-  `T` with `T^{sₙ} = F₀^R ∩ P`, `P ⊇ 𝓑ₙ₊₁`.  Such a machine is given, computably in a
+  `T` with `T^{sₙ} = F₀^R ∩ P`, `P ⊇ Σ̂ₙ₊₁`.  Such a machine is given, computably in a
   presentation of `F₀`, by the map `Shⁿ_R` of Section 6.3: `exists_nShadow` in
   `Stable/NReadings.lean`.
 -/
@@ -41,7 +41,7 @@ variable (A : Arith M) (m : ℕ)
 theorem NG₀_compT : CompT M (NG₀ A m) :=
   NG_compT (Translation.id A.toLanguage) m (A.id_isNTranslation (m + 2))
 
-/-- `𝒢_{m+1} (T)` is the negation of a `Σ⁰_{m+2}` sentence, so it lies in `𝓑_{m+2}`. -/
+/-- `𝒢_{m+1} (T)` is the negation of a `Σ_{m+2}` sentence, so it lies in `Σ̂_{m+2}`. -/
 theorem NG₀_boolComb (T : M.Code) : A.BoolComb (m + 2) (NG₀ A m T) :=
   BoolComb.neg (BoolComb.sigma (A.nsigmaT_sigma m _))
 
@@ -156,14 +156,14 @@ theorem n_second_incompleteness_simple (iAZ : Translation A.toLanguage Z) (ZFC :
 
 /-! ### Corollaries 5.20 and 5.21 at level `n` -/
 
-/-- For `b ∈ 𝓑ₙ`: `F ⊢ b` iff `b ∈ E`, when `F = E ∩ P`, `P ⊇ 𝓑ₙ`, and `E` is deductively closed. -/
+/-- For `b ∈ Σ̂ₙ`: `F ⊢ b` iff `b ∈ E`, when `F = E ∩ P`, `P ⊇ Σ̂ₙ`, and `E` is deductively closed. -/
 theorem deriv_fragment_iff {n : ℕ} {P E F : A.Sent → Prop} (hPB : ∀ b, A.BoolComb n b → P b)
     (hF : ∀ b, F b ↔ P b ∧ E b) (hcl : A.toLanguage.Closed E) {b : A.Sent}
     (hb : A.BoolComb n b) : A.Deriv F b ↔ E b :=
   ⟨fun h => hcl b (A.deriv_mono (fun β hβ => ((hF β).1 hβ).2) h),
     fun h => A.deriv_of_mem ((hF b).2 ⟨hPB b hb, h⟩)⟩
 
-/-- Corollary 5.20 at level `n = m + 1`, for a machine `T` with `T^{sₙ} = F₀^R ∩ P`, `P ⊇ 𝓑ₙ₊₁`,
+/-- Corollary 5.20 at level `n = m + 1`, for a machine `T` with `T^{sₙ} = F₀^R ∩ P`, `P ⊇ Σ̂ₙ₊₁`,
 and `F₀^R` deductively closed: (1) if `F₀^R` is `Σₙ`-sound then `𝒢ₙ (T) ∉ F₀^R` and
 `ℕ ⊨ 𝒢ₙ (T)`; (2) if `F₀^R` is `Σₙ₊₁`-sound then `¬𝒢ₙ (T) ∉ F₀^R`. -/
 theorem n_reading_first {Y : Type} (m : ℕ) {P : A.Sent → Prop}
@@ -212,9 +212,9 @@ theorem n_reading_second_corollary {Y : Type} (iAZ : Translation A.toLanguage Z)
 
 /-! ### Theorem 1.1 and Corollary 5.17 at level `n` -/
 
-/-- A `Σ⁰_{m+2}`-definable theory of arithmetic is presented by a machine at level `n = m + 1`
+/-- A `Σ_{m+2}`-definable theory of arithmetic is presented by a machine at level `n = m + 1`
 (Corollary 6.3).  In the paper the machine `T_σ` of Lemma 5.16 at level `n` is such a machine, for
-a `Σ⁰ₙ₊₁` formula `σ` defining the theory. -/
+a `Σₙ₊₁` formula `σ` defining the theory. -/
 theorem exists_nmachine_of_isSigmaNSet (m : ℕ) {F : A.Sent → Prop}
     (hF : IsSigmaNSet (M := M) m F) : ∃ T : M.Code, NTs (M := M) m A.Sent T = F := by
   obtain ⟨Mp, ⟨T, hT⟩, hS⟩ := (nStablyCE_iff_isSigmaNSet A.infinite m F).2 hF
@@ -224,8 +224,8 @@ theorem exists_nmachine_of_isSigmaNSet (m : ℕ) {F : A.Sent → Prop}
   exact (NStable.of_eq m h2 a).trans (hS a).symm
 
 /-- Theorem 1.1 at level `n = m + 1` (Section 6.3), abstract form.  `H` is a deductively closed
-`𝓩`-theory containing `ZFC`.  `F` is a `Σ⁰ₙ₊₁`-definable, `Σₙ`-sound theory of arithmetic with
-`F ⊢ b` for every `b ∈ 𝓑ₙ₊₁` with `b* ∈ H`.  Then some machine presents `F` at level `n`.  And for
+`𝓩`-theory containing `ZFC`.  `F` is a `Σₙ₊₁`-definable, `Σₙ`-sound theory of arithmetic with
+`F ⊢ b` for every `b ∈ Σ̂ₙ₊₁` with `b* ∈ H`.  Then some machine presents `F` at level `n`.  And for
 every machine `T` presenting `F` at level `n`, `sndσ ∉ H` for all sentences `snd`, `sndσ ∈ 𝓩` with
 `ZFC ∪ {snd} ⊢ 𝒢ₙ (T)*` and `ZFC ∪ {sndσ} ⊢ snd`.  For `T = T_σ`, `snd = Sndₙ (T_σ)*` and
 `sndσ = Sndₙ (σ)*` these two hypotheses are equation (5.12) and Lemma 5.16 at level `n`. -/
@@ -248,7 +248,7 @@ theorem n_second_incompleteness_sigma (iAZ : Translation A.toLanguage Z) (ZFC H 
   · exact Z.deriv_of_mem hc
 
 /-- Corollary 5.17 at level `n = m + 1`, abstract form: the simplest case of Theorem 1.1 at level
-`n`.  `F` is a `Σ⁰ₙ₊₁`-definable, `Σₙ`-sound theory of arithmetic with `F ⊢ a` for every sentence
+`n`.  `F` is a `Σₙ₊₁`-definable, `Σₙ`-sound theory of arithmetic with `F ⊢ a` for every sentence
 `a` with `ZFC ⊢ a*`.  Then some machine presents `F` at level `n`.  And for every machine `T`
 presenting `F` at level `n`, `F ⊬ sndσ₀` for all `snd₀`, `sndσ₀ ∈ 𝓐` with
 `ZFC ∪ {snd₀*} ⊢ 𝒢ₙ (T)*` and `ZFC ∪ {sndσ₀*} ⊢ snd₀*`.  In the paper `T = T_σ`,

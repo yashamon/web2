@@ -63,7 +63,7 @@ theorem SpecI_consistent (T : M.Code) (h : i.OneConsistent (Ts (M := M) L.Sent T
     L.Consistent (Ts (M := M) L.Sent (SpecI i hi T)) :=
   ((choose_spec (exists_Spec i hi)).2 T).2.2.2.2 h
 
-/-- `i ∘ s : 𝒯 → 𝓛` is computable, as `s (T)` is the negation of a `Σ⁰₂` sentence and `i` is a
+/-- `i ∘ s : 𝒯 → 𝓛` is computable, as `s (T)` is the negation of a `Σ₂` sentence and `i` is a
 `2`-translation. -/
 theorem compT_i_sT : CompT M (fun T => i.i (A.sT T)) := by
   have h1 : Comp M (fun α : A.Sent => if A.IsSigma 2 α then some (i.i α) else none) :=
@@ -212,7 +212,7 @@ theorem not_derivI_neg_G (h : i.TwoConsistent (Ts (M := M) L.Sent T)) :
     exact A.deriv_dne hd
   -- `2`-consistency gives an instance `φ(u)` with `F ⊬ⁱ ¬φ(u)`
   obtain ⟨u, hu⟩ := h.2 _ hσ h1
-  -- `φ(u)` is a true `Π⁰₁` sentence: a false instance would be refuted by `Q`
+  -- `φ(u)` is a true `Π₁` sentence: a false instance would be refuted by `Q`
   have hπ : A.IsPi 1 (A.instS (A.sigmaT (Tur i hi T)) u) := A.instS_pi 1 _ u hσ
   have htrue : A.TrueN (A.instS (A.sigmaT (Tur i hi T)) u) := by
     refine (A.trueN_pi 0 _ hπ).2 fun v => Classical.byContradiction fun hv => ?_

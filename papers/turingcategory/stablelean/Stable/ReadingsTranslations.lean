@@ -4,7 +4,7 @@ import Stable.Readings
 # Translations as readings (Example 5.23 of the restructured paper)
 
 Let `𝓛` be a first order language and `i : 𝓐 → 𝓛` a translation whose restriction to a computable
-`P ⊇ 𝓑₂` is computable.  Then `R := {(a, i (a))}` is a reading with `IsReadingOn P R`
+`P ⊇ Σ̂₂` is computable.  Then `R := {(a, i (a))}` is a reading with `IsReadingOn P R`
 (`isReadingOn_translation`), and for `F₀ = F̄₁`, presented by `C_𝓛 (T₁)`, the set `F₀^R` is the
 induced theory `i⁻¹ (F̄₁)` (`asserted_graph_eq_induced`).  So Corollaries 5.20 and 5.21 give the
 theorems for translations of the earlier version of the paper, with the Gödel sentence
@@ -21,7 +21,7 @@ open Classical
 
 variable {M : TuringModel}
 
-/-- A computable set is `Σ⁰₂`. -/
+/-- A computable set is `Σ₂`. -/
 theorem IsSigma2Set.of_compSet {B : Type} [Enc M B] {S : B → Prop} (h : CompSet M S) :
     IsSigma2Set (M := M) S := by
   have h0 : CompSet M (fun n : ℕ => ∃ b : B, e M b = n ∧ S b) := by
@@ -35,7 +35,7 @@ theorem IsSigma2Set.of_compSet {B : Type} [Enc M B] {S : B → Prop} (h : CompSe
 variable {A : Arith M} {L : Language M}
 
 /-- Example 5.23: the graph of a translation computable on `P` is a reading whose part on `P` is
-computable, hence `Σ⁰₂`. -/
+computable, hence `Σ₂`. -/
 theorem isReadingOn_translation (i : Translation A.toLanguage L) {P : A.Sent → Prop}
     (hP : CompSet M P)
     (hi : @CompT M {α // P α} L.Sent (Enc.restrict P hP) L.enc (fun σ => i.i σ.1)) :
@@ -82,7 +82,7 @@ theorem ShadowT_Ts (T₁ : M.Code) (b : A.Sent) :
 
 include hP hi in
 /-- Example 5.23, first part: the statements of Theorem 1.5 relative to a translation `i`
-computable on `P ⊇ 𝓑₂`, for the total computable map `𝒢 ∘ Sh_R ∘ C_𝓛`. -/
+computable on `P ⊇ Σ̂₂`, for the total computable map `𝒢 ∘ Sh_R ∘ C_𝓛`. -/
 theorem first_incompleteness_via_readings (hPB : ∀ b, A.BoolComb 2 b → P b) :
     ∃ G : M.Code → A.Sent, CompT M G ∧ ∀ T₁ : M.Code,
       (i.OneConsistent (Ts (M := M) L.Sent T₁) → ¬ i.DerivI (Ts (M := M) L.Sent T₁) (G T₁)) ∧
@@ -103,7 +103,7 @@ theorem first_incompleteness_via_readings (hPB : ∀ b, A.BoolComb 2 b → P b) 
 end Example
 
 /-- Example 5.23, last part: for `i : 𝓩 → 𝓛` with `F₁ ⊢ⁱ ZFC`, `j = i ∘ i_{𝓐,𝓩}` computable on
-`P ⊇ 𝓑₂`, and `F₁` `1`-consistent relative to `j`: `F₁ ⊬ⁱ con`, where `con ∈ 𝓩` satisfies (5.12) for
+`P ⊇ Σ̂₂`, and `F₁` `1`-consistent relative to `j`: `F₁ ⊬ⁱ con`, where `con ∈ 𝓩` satisfies (5.12) for
 the machine `T = Sh_R (C_𝓛 (T₁))`. -/
 theorem second_incompleteness_via_readings {Z : Language M} (iAZ : Translation A.toLanguage Z)
     (i : Translation Z L) {P : A.Sent → Prop} (hP : CompSet M P)

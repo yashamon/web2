@@ -5,11 +5,11 @@ import Stable.Arith
 
 Let `i : 𝓐 → 𝓛` be a `2`-translation.  `(T, x, u, v) ∈ R_S`, with `u = ⟨c, w⟩`, iff either
 * `c = 0` and `(T, x, w, v) ∈ R_𝓛` (the relation `R_B` of Definition 3.14 for `B = 𝓛`), or
-* `c = 1`, `w = e_𝓐 (π)` for a `Π⁰₁` sentence `π = ∀x̄ φ`, `x = i (π)`, and `ℕ ⊨ φ(β_r (v))`
+* `c = 1`, `w = e_𝓐 (π)` for a `Π₁` sentence `π = ∀x̄ φ`, `x = i (π)`, and `ℕ ⊨ φ(β_r (v))`
   (here `φ(β_r (v)) = instP π v`).
 
-`R_S` is computable: `R_𝓛` is, the set of codes of `Π⁰₁` sentences is, `i` is computable on
-`Π⁰₁` sentences (as `i` is a `2`-translation and `Π⁰₁ ⊂ Σ⁰₂`), and the truth of a `Δ₀` sentence
+`R_S` is computable: `R_𝓛` is, the set of codes of `Π₁` sentences is, `i` is computable on
+`Π₁` sentences (as `i` is a `2`-translation and `Π₁ ⊂ Σ₂`), and the truth of a `Δ₀` sentence
 is decidable.  Moreover `S_{R_S} (T) = T^s ∪ i (Tr_{Π₁})`.
 -/
 
@@ -45,7 +45,7 @@ theorem compSet_RS (hi : i.IsNTranslation 2) :
   -- second disjunct: `c = 1` and the decoded `π = e⁻¹ (w)` qualifies
   have h1 : CompSet M (fun q : M.Code × L.Sent × ℕ × ℕ => (M.unpair q.2.2.1).1 = 1) :=
     compSet_eq hc (compT_const 1)
-  -- `π ↦ i π` on `Π⁰₁` sentences, as a total `Option`-valued computable map
+  -- `π ↦ i π` on `Π₁` sentences, as a total `Option`-valued computable map
   have hg : CompT M (fun π : A.Sent => if A.IsPi 1 π then some (i.i π) else none) := by
     refine CompT.ofComp (Comp.ofRestrict (A.pi_comp 1) (f := i.i)
       (i.compT_on_pi_of_two (A.pi_comp 1) (A.pi_sigma_succ 1) hi)) ?_

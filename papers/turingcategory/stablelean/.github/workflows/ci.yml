@@ -14,4 +14,4 @@ jobs:
         run: |
           lake env lean Audit.lean | tee audit.txt
           ! grep -q sorryAx audit.txt
-          test "$(grep -c 'propext, Classical.choice, Quot.sound' audit.txt)" -eq 65
+          test "$(grep -c 'propext, Classical.choice, Quot.sound' audit.txt)" -eq 68

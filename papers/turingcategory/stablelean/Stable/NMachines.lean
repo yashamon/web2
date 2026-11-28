@@ -86,7 +86,7 @@ theorem nseqOf_of_computes {m : ℕ} {T : M.Code} {N : NB ℕ m → Option (B ×
   | none => rw [hN'] at hz; cases hz
   | some x => rw [hN'] at hz; exact ⟨x, Option.some.inj hz⟩
 
-/-! ### `(m+1)`-stability of `T'` as a `Σ⁰_{m+2}` condition -/
+/-! ### `(m+1)`-stability of `T'` as a `Σ_{m+2}` condition -/
 
 /-- The matrix: `1`-stability of the slice of `T'` at `x = ((b, u₁), …, u_m)`, as in `R_B`. -/
 def RBase (m : ℕ) (B : Type) [Enc M B] : NRel M.Code B m := fun T x u v =>
@@ -181,7 +181,7 @@ theorem NRelComp.complPow {A B : Type} [Enc M A] [Enc M B] {m : ℕ} {R : NRel A
   | 0 => h
   | k + 1 => (NRelComp.complPow h k).compl
 
-/-- `b` is `T`-`(m+1)`-stable iff `NSR m (complPow m (RBase m B)) T b`: the `Σ⁰_{m+2}` form of
+/-- `b` is `T`-`(m+1)`-stable iff `NSR m (complPow m (RBase m B)) T b`: the `Σ_{m+2}` form of
 `(m+1)`-stability, uniformly in `T`. -/
 theorem NTs_iff_NSR (m : ℕ) (T : M.Code) (b : B) :
     NTs (M := M) m B T b ↔ NSR m (complPow m (RBase (M := M) m B)) T b := by
@@ -321,7 +321,7 @@ theorem deriv_iff_exists_prf (S : L.Sent → Prop) (γ : L.Sent) :
 theorem exists_nC (m : ℕ) : ∃ C : M.Code → M.Code, CompT M C ∧ ∀ T,
     InTB (M := M) L.Sent (C T) ∧ (∀ y, nseqOf (M := M) m L.Sent (C T) y ≠ none) ∧
     ∀ γ : L.Sent, NTs (M := M) m L.Sent (C T) γ ↔ L.Deriv (NTs (M := M) m L.Sent T) γ := by
-  -- the `Σ⁰_{m+2}` condition `∀ j < length l, l[j] ∈ T^{s_{m+1}}` on `(γ, (p, l))`, with `Prf p l γ`
+  -- the `Σ_{m+2}` condition `∀ j < length l, l[j] ∈ T^{s_{m+1}}` on `(γ, (p, l))`, with `Prf p l γ`
   have hR : NRelComp (M := M) m (complPow m (RBase (M := M) m L.Sent)) :=
     (nRelComp_RBase (M := M) (B := L.Sent) m).complPow m
   obtain ⟨R₁, hR₁, h₁⟩ := NSR_forall_nth_absorb (M := M) m _ hR

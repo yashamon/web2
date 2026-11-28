@@ -58,7 +58,7 @@ theorem twoConsistent_iff_sigmaSound {F : L.Sent → Prop} (hQ : i.DerivISet F A
     obtain ⟨u, hu⟩ := h.2 σ hσ hd
     have hπ : A.IsPi 1 (A.instS σ u) := A.instS_pi 1 σ u hσ
     have hfu : ¬ A.TrueN (A.instS σ u) := fun ht => hf ((A.trueN_sigma 1 σ hσ).2 ⟨u, ht⟩)
-    -- a false `Π⁰₁` sentence has a false `Δ₀` instance, refuted by `Q`, so `Q ⊢ ¬π`
+    -- a false `Π₁` sentence has a false `Δ₀` instance, refuted by `Q`, so `Q ⊢ ¬π`
     have hv : ∃ v, ¬ A.TrueN (A.instP (A.instS σ u) v) := by
       refine Classical.byContradiction fun hc => hfu ((A.trueN_pi 0 _ hπ).2 fun v => ?_)
       exact Classical.byContradiction fun hv => hc ⟨v, hv⟩
@@ -77,7 +77,7 @@ theorem twoConsistent_iff_sigmaSound {F : L.Sent → Prop} (hQ : i.DerivISet F A
     have ht := h _ (A.sigma_succ 1 _ (A.negPi_sigma 0 _ hπ)) hs
     exact A.not_trueN_of_trueN_negPi hπ ht hu
 
-/-- Lemma 6.6 (3): a `Σₙ`-sound theory stays consistent after adding the true `Π⁰ₙ` sentences. -/
+/-- Lemma 6.6 (3): a `Σₙ`-sound theory stays consistent after adding the true `Πₙ` sentences. -/
 theorem consistent_specExtN_of_sigmaSound {n : ℕ} {F : L.Sent → Prop} (h : i.SigmaSound n F) :
     L.Consistent (specExtN i n F) := by
   refine Classical.byContradiction fun hc => ?_

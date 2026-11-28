@@ -14,20 +14,20 @@ theories of arithmetic, with no translation.  They are the case `𝓛 = 𝓐`, `
   Definition 6.5 for a theory of arithmetic.  For a translation `i : 𝓐 → 𝓛` the notions
   "relative to `i`" (Definition B.6) are *by definition* these notions for the induced theory
   `F_{i,𝓐}` (`Translation.oneConsistent_iff_induced` etc. are `Iff.rfl`).
-* `Arith.BoolComb n`: the Boolean combinations of `Σ⁰ₙ` sentences and of axioms of `Q`; `𝓑₂` of the
+* `Arith.BoolComb n`: the Boolean combinations of `Σₙ` sentences and of axioms of `Q`; `Σ̂₂` of the
   paper is `A.BoolComb 2` (`∨` is omitted, as everywhere in this development).
 * `G₀ A : 𝒯 → 𝓐`: the Gödel map `𝒢` of Theorem 1.5, and Proposition 5.5 for it
   (`Arith.not_deriv_G₀`, `Arith.not_deriv_neg_G₀`, `Arith.trueN_G₀`); Theorem 1.5 is
   `first_incompleteness_arith`.
 * Theorem 5.11 in its present form (`second_incompleteness_H`): `H` is any deductively closed
-  `𝓩`-theory containing `ZFC` such that `F ⊢ b` whenever `b ∈ 𝓑₂` and `b* ∈ H`; then `con ∉ H`.
+  `𝓩`-theory containing `ZFC` such that `F ⊢ b` whenever `b ∈ Σ̂₂` and `b* ∈ H`; then `con ∉ H`.
   As in `Stable.Second`, equation (5.12) is the hypothesis `hcon`, stated for an arbitrary
   sentence `con ∈ 𝓩` (in the paper `con = Con₁ (T)*`).  Corollary 5.13 is
   `second_incompleteness_H_corollary`.
 * The simplest case (`second_incompleteness_simple`): if `F ⊢ a` whenever `ZFC ⊢ a*`, then
   `F ⊬ Con₁ (T)`.  The proof is direct: by (5.12), `ZFC ⊢ (¬(Con₁ (T) ∧ ¬𝒢 (T)))*`.
 * Theorem 1.1 (`second_incompleteness_sigma`): the second incompleteness theorem for a
-  `Σ⁰₂`-definable theory `F` of arithmetic, with `H` as in Theorem 5.11.  Some machine presents `F`
+  `Σ₂`-definable theory `F` of arithmetic, with `H` as in Theorem 5.11.  Some machine presents `F`
   (`exists_machine_of_isSigma2Set`), and the conclusion holds for every machine presenting `F`.
   Corollary 5.17 is `second_incompleteness_sigma_simple`.
 -/
@@ -53,7 +53,7 @@ namespace Arith
 
 variable (A : Arith M)
 
-/-- `F` is `1`-consistent (Definition 2.9): `F ⊢ Q`, and for every `Σ⁰₁` sentence `∃x̄ φ` with
+/-- `F` is `1`-consistent (Definition 2.9): `F ⊢ Q`, and for every `Σ₁` sentence `∃x̄ φ` with
 `F ⊢ ∃x̄ φ` there is an instance with `F ⊬ ¬φ(n̄)`. -/
 def OneConsistent (F : A.Sent → Prop) : Prop :=
   (∀ q, A.Q q → A.Deriv F q) ∧
@@ -68,8 +68,8 @@ def TwoConsistent (F : A.Sent → Prop) : Prop :=
 def SigmaSound (n : ℕ) (F : A.Sent → Prop) : Prop :=
   ∀ σ, A.IsSigma n σ → A.Deriv F σ → A.TrueN σ
 
-/-- The Boolean combinations of `Σ⁰ₙ` sentences and of axioms of `Q`: the set `𝓑ₙ` of the paper
-(`𝓑₂` in Section 1.1, `𝓑ₙ₊₁` in Section 6.3). -/
+/-- The Boolean combinations of `Σₙ` sentences and of axioms of `Q`: the set `Σ̂ₙ` of the paper
+(`Σ̂₂` in Section 1.1, `Σ̂ₙ₊₁` in Section 6.3). -/
 inductive BoolComb (n : ℕ) : A.Sent → Prop
   | sigma {α : A.Sent} : A.IsSigma n α → BoolComb n α
   | axQ {α : A.Sent} : A.Q α → BoolComb n α
@@ -150,7 +150,7 @@ variable (A : Arith M)
 
 theorem G₀_compT : CompT M (G₀ A) := G_compT (Translation.id A.toLanguage) (A.id_isNTranslation 2)
 
-/-- `𝒢 (T)` is the negation of a `Σ⁰₂` sentence, so it lies in `𝓑₂`. -/
+/-- `𝒢 (T)` is the negation of a `Σ₂` sentence, so it lies in `Σ̂₂`. -/
 theorem G₀_boolComb (T : M.Code) : A.BoolComb 2 (G₀ A T) :=
   BoolComb.neg (BoolComb.sigma (A.sigmaT_sigma2 _))
 
@@ -220,7 +220,7 @@ variable {A : Arith M} {Z : Language M}
 
 /-- Theorem 5.11 (`theorem_secondincompleteness`), abstract form.  `T` presents the theory of
 arithmetic `F = T^s`, which is `1`-consistent.  `H` is a deductively closed `𝓩`-theory containing
-`ZFC`, with `F ⊢ b` for every `b ∈ 𝓑₂` with `b* ∈ H` (here `b* = iAZ b`).  `con ∈ 𝓩` is a sentence
+`ZFC`, with `F ⊢ b` for every `b ∈ Σ̂₂` with `b* ∈ H` (here `b* = iAZ b`).  `con ∈ 𝓩` is a sentence
 with `ZFC ∪ {con} ⊢ 𝒢 (T)*`: equation (5.12) of the paper, for `con = Con₁ (T)*`.
 Then `con ∉ H`. -/
 theorem second_incompleteness_H (iAZ : Translation A.toLanguage Z) (ZFC H : Z.Sent → Prop)
@@ -236,7 +236,7 @@ theorem second_incompleteness_H (iAZ : Translation A.toLanguage Z) (ZFC H : Z.Se
     rcases hβ with hβ | rfl
     · exact Z.deriv_of_mem (hZFC β hβ)
     · exact Z.deriv_of_mem hc
-  -- so `F ⊢ 𝒢 (T)`, as `𝒢 (T) ∈ 𝓑₂`; this contradicts Proposition 5.5 (1)
+  -- so `F ⊢ 𝒢 (T)`, as `𝒢 (T) ∈ Σ̂₂`; this contradicts Proposition 5.5 (1)
   exact A.not_deriv_G₀ T h1 (hB _ (A.G₀_boolComb T) (hH _ h2))
 
 /-- Corollary 5.13 (`corollary_secondincompleteness`), abstract form.  With `con` as in
@@ -295,10 +295,10 @@ theorem second_incompleteness_simple (iAZ : Translation A.toLanguage Z) (ZFC : Z
     exact A.deriv_explosion h1' (A.deriv_mono (fun β hβ => Or.inl hβ) hFc)
   exact A.not_deriv_G₀ T h1 hg
 
-/-! ### Theorem 1.1 and Corollary 5.17: `Σ⁰₂`-definable theories -/
+/-! ### Theorem 1.1 and Corollary 5.17: `Σ₂`-definable theories -/
 
-/-- A `Σ⁰₂`-definable theory of arithmetic is presented by a machine (Corollary 3.7).  In the paper
-the machine `T_σ` of Lemma 5.16 is such a machine, for a `Σ⁰₂` formula `σ` defining the theory. -/
+/-- A `Σ₂`-definable theory of arithmetic is presented by a machine (Corollary 3.7).  In the paper
+the machine `T_σ` of Lemma 5.16 is such a machine, for a `Σ₂` formula `σ` defining the theory. -/
 theorem exists_machine_of_isSigma2Set {F : A.Sent → Prop} (hF : IsSigma2Set (M := M) F) :
     ∃ T : M.Code, Ts (M := M) A.Sent T = F := by
   obtain ⟨Mp, ⟨T, hT⟩, hS⟩ := (stablyCE_iff_isSigma2Set A.infinite F).2 hF
@@ -308,11 +308,11 @@ theorem exists_machine_of_isSigma2Set {F : A.Sent → Prop} (hF : IsSigma2Set (M
       fun h => IsStable.of_eq (fun n => (h2 n).symm) ((hS a).1 h)⟩⟩
 
 /-- Theorem 1.1 (`theorem_secondsigma`), abstract form.  `H` is a deductively closed `𝓩`-theory
-containing `ZFC`.  `F` is a `Σ⁰₂`-definable, `1`-consistent theory of arithmetic with `F ⊢ b` for
-every `b ∈ 𝓑₂` with `b* ∈ H`: that is, `H` admits a `2`-`F`-reading.  Then some machine presents
+containing `ZFC`.  `F` is a `Σ₂`-definable, `1`-consistent theory of arithmetic with `F ⊢ b` for
+every `b ∈ Σ̂₂` with `b* ∈ H`: that is, `H` admits a `2`-`F`-reading.  Then some machine presents
 `F`.  And for every machine `T` presenting `F`, `conσ ∉ H` for all sentences `con`, `conσ ∈ 𝓩` with
 `ZFC ∪ {con} ⊢ 𝒢 (T)*` and `ZFC ∪ {conσ} ⊢ con`.  In the paper `T` is the machine `T_σ` of
-Lemma 5.16, built from a `Σ⁰₂` formula `σ` defining `F`.  For `T = T_σ`, `con = Con₁ (T_σ)*` and
+Lemma 5.16, built from a `Σ₂` formula `σ` defining `F`.  For `T = T_σ`, `con = Con₁ (T_σ)*` and
 `conσ = Con₁ (σ)*` the two hypotheses are equation (5.12) and Lemma 5.16. -/
 theorem second_incompleteness_sigma (iAZ : Translation A.toLanguage Z) (ZFC H : Z.Sent → Prop)
     (hH : Z.Closed H) (hZFC : ∀ β, ZFC β → H β) (F : A.Sent → Prop)
@@ -333,7 +333,7 @@ theorem second_incompleteness_sigma (iAZ : Translation A.toLanguage Z) (ZFC H : 
   · exact Z.deriv_of_mem hc
 
 /-- Corollary 5.17 (`corollary_secondsigma`), abstract form: the simplest case of Theorem 1.1.
-`F` is a `Σ⁰₂`-definable, `1`-consistent theory of arithmetic with `F ⊢ a` for every sentence `a`
+`F` is a `Σ₂`-definable, `1`-consistent theory of arithmetic with `F ⊢ a` for every sentence `a`
 with `ZFC ⊢ a*`.  Then some machine presents `F`.  And for every machine `T` presenting `F`,
 `F ⊬ conσ₀` for all `con₀`, `conσ₀ ∈ 𝓐` with `ZFC ∪ {con₀*} ⊢ 𝒢 (T)*` and
 `ZFC ∪ {conσ₀*} ⊢ con₀*`.  In the paper `T = T_σ`, `con₀ = Con₁ (T_σ)` and `conσ₀ = Con₁ (σ)`. -/

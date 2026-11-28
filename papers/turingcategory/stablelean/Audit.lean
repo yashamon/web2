@@ -70,3 +70,6 @@ open Stable
 #print axioms Stable.penrose_two_way
 #print axioms Stable.penrose_two_way_delta
 #print axioms Stable.penrose_family
+#print axioms Stable.corollary_penrose
+#print axioms Stable.not_stablyEnum_of_arithCorrect
+#print axioms Stable.no_penrose_member

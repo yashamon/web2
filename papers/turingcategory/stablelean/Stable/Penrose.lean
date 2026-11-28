@@ -11,7 +11,7 @@ has a definition `Δ` in `𝒰`: a formula of `𝓩` with one free variable, whi
 of the members of the family.  `𝓗` is a member of the family (axiom (2)).  For a machine `T`,
 `ε_T (F)` is the formula "`T` stably enumerates `F`", and `ε_T ∈ 𝓩` is the sentence
 `∃ F ∈ 𝓕, ε_T (F)`, which stands for `∃ F, Δ (F) ∧ ε_T (F)`.  For a sentence `ε ∈ 𝓩` and a set
-`F` of sentences of `𝓩`, `F + ε := {b ∈ 𝓑₂ | (ε → b*) ∈ F}`.  The Penrose property (axiom (3))
+`F` of sentences of `𝓩`, `F + ε := {b ∈ Σ̂₂ | (ε → b*) ∈ F}`.  The Penrose property (axiom (3))
 says that `𝓗` contains one sentence, `∀ T, ∀ F ∈ 𝓕, ε_T (F) → Con₁ (F + ε_T)`.  In it the
 machine `T` is a variable (Definition 5.10 (4)).  Its instance for a machine `T` is the sentence
 `∀ F ∈ 𝓕, ε_T (F) → Con₁ (F + ε_T)`, and `ZFC` proves that the sentence implies each instance.
@@ -24,15 +24,15 @@ one member, defined by a formula `δ (z)`, and the sentence of axiom (3) was
 The proof of Theorem A.2 applies Corollary 5.21 to `T₀` and the relation `R' := {(z, ε → z)}`, for
 `ε := ε_{T₀}`.  The reading of the corollary is `R = {(a, ε → a*)}`, and its machine is
 `Sh_R (T₀)`.  Here it is `Tplus … T₀`, written `T₀⁺`, with
-`(T₀⁺)^s = {b ∈ 𝓑₂ | (ε → b*) ∈ T₀^s}`.  The theory `H` of the corollary is `{z | (ε → z) ∈ 𝓗}`,
+`(T₀⁺)^s = {b ∈ Σ̂₂ | (ε → b*) ∈ T₀^s}`.  The theory `H` of the corollary is `{z | (ε → z) ∈ 𝓗}`,
 the deductive closure of `𝓗 ∪ {ε}`.
 
 * `penrose_conditional`: the deduction from Theorem 5.11, for any machine `Tp` with
-  `Tp^s = {b ∈ 𝓑₂ | 𝓗 ∪ {ε} ⊢ b*}`.
+  `Tp^s = {b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}`.
 * `isReadingOn_graph`: the graph of a map computable on `P` is a reading with `IsReadingOn P`.
 * `Tplus`, `Tplus_Ts`, `Tplus_Ts_closed`: the machine `T₀⁺` and the description of `(T₀⁺)^s`.
 * `penrose_family`: Theorem A.2, as in the manuscript: if `T₀` stably enumerates `𝓗`,
-  then `{b ∈ 𝓑₂ | 𝓗 ∪ {ε_{T₀}} ⊢ b*}` is not `1`-consistent.  It applies Corollary 5.21
+  then `{b ∈ Σ̂₂ | 𝓗 ∪ {ε_{T₀}} ⊢ b*}` is not `1`-consistent.  It applies Corollary 5.21
   (`reading_second`), as the manuscript does.
 * `penrose_two_way_delta`: the same for a family with one member, in the form of the earlier
   versions, with the sentence `ε → Con₁ (δ + ε)` in axiom (3).  It applies Corollary 5.21
@@ -50,10 +50,11 @@ sentence of axiom (3) implies its instance for `T₀`, and `ε` together with th
 the two claims
 of `ZFC`-provability in the proof are hypotheses as well, for arbitrary sentences `enum` and `conδ`
 in place of `Enum (T₀⁺, δ + ε)` and `Con₁ (δ + ε)`: `henum` (`ZFC` proves that `ε` implies `enum`)
-and `hδ` (as in Corollary 5.13).  Corollary A.3 says that a sound `𝓗` which is Penrose, that is
-satisfies axioms (1)–(3) relative to some family, is not stably c.e.  Up to release 0.4.8 it was
+and `hδ` (as in Corollary 5.13).  Corollary A.3 says: if `(𝓗, 𝓕)` is a Penrose pair, that is
+satisfies axioms (1)–(3), and `𝓗` is sound, then `𝓗` is not stably c.e.  Up to release 0.4.8 it was
 the last part of Theorem A.2.  It uses truth in `𝒰`, and axiom (2): `𝓗 ∈ 𝓕`, so `Δ` holds of `𝓗`
-in `𝒰`.  It is not formalized: this project has no structures for `𝓩`.
+in `𝒰`.  It is formalized in `Stable/PenroseExamples.lean` (`corollary_penrose`), with truth in
+`𝒰` as an abstract predicate: this project has no structures for `𝓩`.
 -/
 
 namespace Stable
@@ -63,7 +64,7 @@ open Classical
 variable {M : TuringModel} {A : Arith M} {Z : Language M}
 
 /-- Theorem A.2, the deduction from Theorem 5.11.  `Hm` contains `ZFC`.  `eps ∈ 𝓩` stands for the
-sentence `ε_{T₀}`.  `Tp` is a machine with `Tp^s = {b ∈ 𝓑₂ | Hm ∪ {eps} ⊢ b*}`.
+sentence `ε_{T₀}`.  `Tp` is a machine with `Tp^s = {b ∈ Σ̂₂ | Hm ∪ {eps} ⊢ b*}`.
 `con` satisfies (5.12) for `Tp`, and `Hm ∪ {eps} ⊢ con`, with `con = Con₁ (Tp)*`.  Then `Tp^s` is
 not `1`-consistent. -/
 theorem penrose_conditional (iAZ : Translation A.toLanguage Z) (ZFC Hm : Z.Sent → Prop)
@@ -81,7 +82,7 @@ theorem penrose_conditional (iAZ : Translation A.toLanguage Z) (ZFC Hm : Z.Sent 
   exact A.deriv_of_mem ((hTp b).2 ⟨hb, hH⟩)
 
 /-- The graph of a map `f : 𝓐 → 𝓛` whose restriction to a computable `P` is computable is a reading
-whose part on `P` is computable, hence `Σ⁰₂`. -/
+whose part on `P` is computable, hence `Σ₂`. -/
 theorem isReadingOn_graph {L : Language M} (f : A.Sent → L.Sent) {P : A.Sent → Prop}
     (hP : CompSet M P)
     (hf : @CompT M {α // P α} L.Sent (Enc.restrict P hP) L.enc (fun σ => f σ.1)) :
@@ -102,11 +103,11 @@ variable (iAZ : Translation A.toLanguage Z) (hB2 : CompSet M (A.BoolComb 2)) (ep
     (fun σ => Z.imp eps (iAZ.i σ.1)))
 
 /-- The machine `T⁺ = Sh_R (T)` of the proof of Theorem A.2, for the reading `R = {(a, ε → a*)}`.
-The hypothesis `hf` says that `a ↦ (ε → a*)` is computable on `𝓑₂`. -/
+The hypothesis `hf` says that `a ↦ (ε → a*)` is computable on `Σ̂₂`. -/
 noncomputable def Tplus : M.Code → M.Code :=
   Shadow hB2 (isReadingOn_graph (fun a => Z.imp eps (iAZ.i a)) hB2 hf)
 
-/-- `(T⁺)^s = {b ∈ 𝓑₂ | (ε → b*) ∈ T^s}`. -/
+/-- `(T⁺)^s = {b ∈ Σ̂₂ | (ε → b*) ∈ T^s}`. -/
 theorem Tplus_Ts (T : M.Code) (b : A.Sent) :
     Ts (M := M) A.Sent (Tplus iAZ hB2 eps hf T) b ↔
       A.BoolComb 2 b ∧ Ts (M := M) Z.Sent T (Z.imp eps (iAZ.i b)) := by
@@ -121,7 +122,7 @@ theorem Tplus_Ts (T : M.Code) (b : A.Sent) :
 /-- Theorem A.2 (`theorem_penrose`), with `Con₁ (T₀⁺)*` in axiom (3).  `T₀` stably
 enumerates `𝓗 = T₀^s`, which is deductively closed and contains `ZFC` (axiom (1)).  `con` satisfies
 (5.12) for `T₀⁺`, and `ε → con` is in `𝓗`, with `con = Con₁ (T₀⁺)*`.  Then
-`(T₀⁺)^s = {b ∈ 𝓑₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-consistent.  For axiom (3) as in the manuscript see
+`(T₀⁺)^s = {b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-consistent.  For axiom (3) as in the manuscript see
 `penrose_family`. -/
 theorem penrose_two_way (ZFC : Z.Sent → Prop) (T₀ : M.Code)
     (hcl : Z.Closed (Ts (M := M) Z.Sent T₀)) (hZFC : ∀ β, ZFC β → Ts (M := M) Z.Sent T₀ β)
@@ -138,7 +139,7 @@ theorem penrose_two_way (ZFC : Z.Sent → Prop) (T₀ : M.Code)
   · rintro ⟨hb, h⟩
     exact ⟨hb, hcl _ (Z.deriv_imp_intro h)⟩
 
-/-- The set `{b ∈ 𝓑₂ | 𝓗 ∪ {ε} ⊢ b*}` of the statement of Theorem A.2 is `(T₀⁺)^s`. -/
+/-- The set `{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` of the statement of Theorem A.2 is `(T₀⁺)^s`. -/
 theorem Tplus_Ts_closed (T₀ : M.Code) (hcl : Z.Closed (Ts (M := M) Z.Sent T₀)) (b : A.Sent) :
     Ts (M := M) A.Sent (Tplus iAZ hB2 eps hf T₀) b ↔
       A.BoolComb 2 b ∧ Z.Deriv (Z.ext (Ts (M := M) Z.Sent T₀) eps) (iAZ.i b) := by
@@ -153,9 +154,9 @@ theorem Tplus_Ts_closed (T₀ : M.Code) (hcl : Z.Closed (Ts (M := M) Z.Sent T₀
 versions of the manuscript before the last one of 12 November 2026.  `T₀` stably enumerates
 `𝓗 = T₀^s`, which is deductively closed and contains `ZFC` (axiom (1)).  `enum`, `conδ ∈ 𝓩` stand
 for the sentences `Enum (T₀⁺, δ + ε)` and `Con₁ (δ + ε)`, where `δ + ε` says: `x` is the code of
-some `b ∈ 𝓑₂`, and `δ` holds of the code of `ε → b*`.  `henum`: `ZFC ∪ {ε} ⊢ enum`.  `hδ`:
+some `b ∈ Σ̂₂`, and `δ` holds of the code of `ε → b*`.  `henum`: `ZFC ∪ {ε} ⊢ enum`.  `hδ`:
 `ZFC ∪ {enum, conδ} ⊢ con`, as in Corollary 5.13, with `con = Con₁ (T₀⁺)*`.  `h3`: `ε → conδ` is in
-`𝓗`; this is axiom (3) for `T₀`.  Then `(T₀⁺)^s = {b ∈ 𝓑₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-consistent.
+`𝓗`; this is axiom (3) for `T₀`.  Then `(T₀⁺)^s = {b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-consistent.
 The proof applies Corollary 5.21 to `T₀` and `R' = {(z, ε → z)}`.  The
 theory `H` of the corollary is `{z | (ε → z) ∈ 𝓗}`, the deductive closure of `𝓗 ∪ {ε}`. -/
 theorem penrose_two_way_delta (ZFC : Z.Sent → Prop) (T₀ : M.Code)
@@ -199,7 +200,7 @@ of the family.  `pen ∈ 𝓩` stands for the sentence of axiom (3), or for its 
 `h3` says that it is in `𝓗`.  `hpen`: `ZFC ∪ {ε, pen} ⊢ con`, with `con = Con₁ (T₀⁺)*`.  The
 manuscript proves this in two steps.  `ZFC` proves that the sentence of axiom (3) implies its
 instance for `T₀`.  And `ZFC` proves that `ε` and this instance imply `con`, from the proof of
-Corollary 5.13, applied with a parameter.  Then `(T₀⁺)^s = {b ∈ 𝓑₂ | 𝓗 ∪ {ε} ⊢ b*}` is not
+Corollary 5.13, applied with a parameter.  Then `(T₀⁺)^s = {b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` is not
 `1`-consistent.  The proof applies Corollary 5.21 to `T₀` and `R' = {(z, ε → z)}`. -/
 theorem penrose_family (ZFC : Z.Sent → Prop) (T₀ : M.Code)
     (hcl : Z.Closed (Ts (M := M) Z.Sent T₀)) (hZFC : ∀ β, ZFC β → Ts (M := M) Z.Sent T₀ β)

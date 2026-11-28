@@ -7,7 +7,7 @@ import Stable.SoundCons
 
 For an `(m+2)`-translation `i : 𝓐 → 𝓛` there is a total computable `Spec^{m+1}_i : 𝒯 → 𝒯` with
 `Spec T ∈ 𝒯^{m+1}_𝓛`, `(Spec T)'` total and `(m+1)`-speculative (it proves, under `i`, every true
-`Π⁰_{m+1}` sentence), and `(Spec T)^{s_{m+1}} = T^{s_{m+1}} ∪ i (Tr_{Π_{m+1}})`; if `T^{s_{m+1}}` is
+`Π_{m+1}` sentence), and `(Spec T)^{s_{m+1}} = T^{s_{m+1}} ∪ i (Tr_{Π_{m+1}})`; if `T^{s_{m+1}}` is
 `Σ_{m+1}`-sound then `(Spec T)^{s_{m+1}}` is consistent (Lemma 6.6 (3)).
 -/
 
@@ -22,14 +22,14 @@ variable {M : TuringModel} {A : Arith M} {L : Language M} (i : Translation A.toL
 def NSpeculative (m : ℕ) (Mp : NB ℕ m → Option (L.Sent × Bool)) : Prop :=
   ∀ π, A.TrPi (m + 1) π → i.DerivI (fun b => NStable m Mp b) π
 
-/-- An `(m+2)`-translation is computable on a computable subclass of the `Σ⁰_{m+2}` sentences. -/
+/-- An `(m+2)`-translation is computable on a computable subclass of the `Σ_{m+2}` sentences. -/
 theorem Translation.compT_on_sub {P : A.Sent → Prop} (hP : CompSet M P) {n : ℕ}
     (hPsub : ∀ α, P α → A.IsSigma n α) (h : i.IsNTranslation n) :
     @CompT M {α // P α} L.Sent (Enc.restrict P hP) L.enc (fun σ => i.i σ.1) := by
   obtain ⟨T, hT⟩ := h
   exact ⟨T, fun σ => hT ⟨σ.1, hPsub σ.1 σ.2⟩⟩
 
-/-- `(x, π) ↦ (π ∈ Π⁰_{m+1} ∧ x = i π)` is a computable relation for an `(m+2)`-translation `i`. -/
+/-- `(x, π) ↦ (π ∈ Π_{m+1} ∧ x = i π)` is a computable relation for an `(m+2)`-translation `i`. -/
 theorem compSet_isPi_eq (m : ℕ) (hi : i.IsNTranslation (m + 2)) :
     CompSet M (fun p : L.Sent × A.Sent => A.IsPi (m + 1) p.2 ∧ p.1 = i.i p.2) := by
   have hg : CompT M (fun π : A.Sent => if A.IsPi (m + 1) π then some (i.i π) else none) := by
@@ -56,7 +56,7 @@ theorem exists_nSpec (m : ℕ) (hi : i.IsNTranslation (m + 2)) :
   -- `R₁`: `x ∈ T^{s_{m+1}}`
   have hR₁ : NRelComp (M := M) m (complPow m (RBase (M := M) m L.Sent)) :=
     (nRelComp_RBase (M := M) (B := L.Sent) m).complPow m
-  -- `R₂`: `∃ π, (π ∈ Π⁰_{m+1} ∧ x = i π) ∧ ℕ ⊨ π`
+  -- `R₂`: `∃ π, (π ∈ Π_{m+1} ∧ x = i π) ∧ ℕ ⊨ π`
   obtain ⟨RT, hRT, hRT'⟩ := exists_trPi (M := M) A m
   have hRT₂ : NRelComp (M := M) m (fun (_ : M.Code) (x : NB A.Sent m) u v => RT () x u v) :=
     hRT.comp (CompT.pair (compT_const ()) compT_snd)

@@ -6,8 +6,8 @@ import Stable.NSigma
 # A translation inducing an undefinable theory (Appendix B, Proposition B.7)
 
 We prove, relative to the interface `UndefData` below, that there is a `2`-translation
-`j : 𝓐 → 𝓐`, the identity on `Σ⁰₂` and `Π⁰₂` sentences, with `PA_{j,𝓐}` not arithmetical
-(not `Σ⁰ₙ` for any `n`, in the sense of `IsSigmaNSet`), and `PA`, `Q` `1`- and `2`-consistent
+`j : 𝓐 → 𝓐`, the identity on `Σ₂` and `Π₂` sentences, with `PA_{j,𝓐}` not arithmetical
+(not `Σₙ` for any `n`, in the sense of `IsSigmaNSet`), and `PA`, `Q` `1`- and `2`-consistent
 relative to `j`. More precisely (`undefinable_family`) there is a sequence of sentences `ε n`,
 not depending on `X`, such that for every `X ⊂ ℕ` some such `j = j_X` satisfies
 `¬ε n ∈ PA_{j,𝓐} ↔ n ∈ X`; non-arithmeticity follows by counting (`exists_undefinable`), since
@@ -19,16 +19,16 @@ only countably many sets of sentences are arithmetical.
 * sentences are generated from *prime* sentences (atomic, or beginning with a quantifier) by `¬`
   and `∧` (the other connectives being abbreviations), with unique readability (`destruct`) and a
   size function for recursion;
-* `Δ₀` is closed under subformulas, a `Σ⁰₂` or `Π⁰₂` sentence that is a negation or a conjunction
+* `Δ₀` is closed under subformulas, a `Σ₂` or `Π₂` sentence that is a negation or a conjunction
   is `Δ₀`, and `wrap s` (in the manuscript `∀y (y = y ∧ s)`) is a prime sentence logically
-  equivalent to `s`, injective in `s`, and in `Σ⁰₂ ∪ Π⁰₂` only if `s` is `Δ₀`;
+  equivalent to `s`, injective in `s`, and in `Σ₂ ∪ Π₂` only if `s` is `Δ₀`;
 * every axiom of `Q` is logically equivalent to a sentence of `𝓑` (the Boolean combinations of
-  `Σ⁰₂` and `Π⁰₂` sentences);
+  `Σ₂` and `Π₂` sentences);
 * `PA`: a sound c.e. theory containing `Q`, with a finite fragment `PA_r` (a sentence) proving `Q`;
 * the partial truth definition `Sat_𝓑` for `𝓑` (fact (1) of the appendix), the arithmetized
-  completeness theorem for `Σ⁰₃`-definable theories (fact (2)), both over `PA_r`; definable
+  completeness theorem for `Σ₃`-definable theories (fact (2)), both over `PA_r`; definable
   theories are an abstract type `Def3` closed under adding finitely many sentences;
-* fact (3) in the form used: for every false sentence `s` there is a true `Π⁰₃` sentence `d` with
+* fact (3) in the form used: for every false sentence `s` there is a true `Π₃` sentence `d` with
   `Tr_𝓑 ⊬ d ∨ s`.
 
 The incompleteness of `PA + w` for true `w`, used in the construction, is derived from the
@@ -41,13 +41,13 @@ open Classical
 
 variable {M : TuringModel}
 
-/-! ### `𝓑`: Boolean combinations of `Σ⁰₂` and `Π⁰₂` sentences -/
+/-! ### `𝓑`: Boolean combinations of `Σ₂` and `Π₂` sentences -/
 
 namespace Arith
 
 variable (A : Arith M)
 
-/-- The set `𝓑` of Boolean combinations of `Σ⁰₂` and `Π⁰₂` sentences. -/
+/-- The set `𝓑` of Boolean combinations of `Σ₂` and `Π₂` sentences. -/
 inductive InB : A.Sent → Prop
   | sigma {a : A.Sent} : A.IsSigma 2 a → InB a
   | pi {a : A.Sent} : A.IsPi 2 a → InB a
@@ -100,8 +100,8 @@ structure UndefData (A : Arith M) where
   PAr : A.Sent
   PA_PAr : A.Deriv PA PAr
   PAr_Q : ∀ q, A.Q q → A.Deriv (A.single PAr) q
-  -- `Σ⁰₃`-definable theories, the partial truth definition and the arithmetized completeness theorem
-  /-- `Σ⁰₃`-definable theories `τ`; `tau τ β` is the sentence `τ (⌜β⌝)`. -/
+  -- `Σ₃`-definable theories, the partial truth definition and the arithmetized completeness theorem
+  /-- `Σ₃`-definable theories `τ`; `tau τ β` is the sentence `τ (⌜β⌝)`. -/
   Def3 : Type
   tau : Def3 → A.Sent → A.Sent
   /-- The sentence `Con_τ`. -/
@@ -124,7 +124,7 @@ structure UndefData (A : Arith M) where
     (∀ (S : A.Sent → Prop) β, A.Deriv S β →
       A.Deriv (fun γ => γ = A.and PAr (con τ) ∨ ∃ δ, S δ ∧ γ = tr δ) (tr β)) ∧
     (∀ β, A.Deriv (A.single (A.and PAr (con τ))) (A.imp (tau τ β) (tr β)))
-  /-- Fact (3) in the form used: a false `s` and `Tr_𝓑` do not exhaust the true `Π⁰₃` sentences. -/
+  /-- Fact (3) in the form used: a false `s` and `Tr_𝓑` do not exhaust the true `Π₃` sentences. -/
   pi3_indep : ∀ s, ¬ A.TrueN s →
     ∃ d, A.IsPi 3 d ∧ A.TrueN d ∧ ¬ A.Deriv A.TrB (A.or d s)
 
@@ -169,7 +169,7 @@ theorem cases (D : UndefData A) (s : A.Sent) : D.Prime s ∨ (∃ a, s = A.neg a
 
 /-! ### Consequences for the hierarchy -/
 
-/-- A `Σ⁰₂` sentence that is a negation has a `Σ⁰₂` (indeed `Δ₀`) body. -/
+/-- A `Σ₂` sentence that is a negation has a `Σ₂` (indeed `Δ₀`) body. -/
 theorem sigma2_of_neg (D : UndefData A) {a : A.Sent} (h : A.IsSigma 2 (A.neg a)) : A.IsSigma 2 a :=
   A.sigma_of_delta0 (D.delta0_neg a (D.sigma2_neg_delta0 a h)) 2
 
@@ -1025,7 +1025,7 @@ section TranslationJ
 variable (D : UndefData A) (X : ℕ → Prop)
 
 set_option linter.unusedVariables false in -- `h` is used in `decreasing_by`
-/-- `j` on sentences: the identity on prime `Σ⁰₂` and `Π⁰₂` sentences, `wrap (θ p)` on the other prime
+/-- `j` on sentences: the identity on prime `Σ₂` and `Π₂` sentences, `wrap (θ p)` on the other prime
 sentences, extended over `¬` and `∧`. -/
 noncomputable def jmap : A.Sent → A.Sent
   | s =>
@@ -1082,7 +1082,7 @@ theorem size_induction {P : A.Sent → Prop}
     | succ k ih => intro s hs; exact h s fun t ht => ih t (Nat.lt_of_lt_of_le ht (Nat.le_of_lt_succ hs))
   exact fun s => this (D.size s + 1) s (Nat.lt_succ_self _)
 
-/-- `j` is the identity on `Σ⁰₂` sentences. -/
+/-- `j` is the identity on `Σ₂` sentences. -/
 theorem jmap_sigma2 : ∀ s, A.IsSigma 2 s → jmap D X s = s := by
   refine size_induction D fun s ih hs => ?_
   rcases D.cases s with hp | ⟨a, rfl⟩ | ⟨a, b, rfl⟩
@@ -1091,7 +1091,7 @@ theorem jmap_sigma2 : ∀ s, A.IsSigma 2 s → jmap D X s = s := by
   · rw [jmap_and, ih a (D.size_and_left a b) (D.sigma2_of_and hs).1,
       ih b (D.size_and_right a b) (D.sigma2_of_and hs).2]
 
-/-- `j` is the identity on `Π⁰₂` sentences. -/
+/-- `j` is the identity on `Π₂` sentences. -/
 theorem jmap_pi2 : ∀ s, A.IsPi 2 s → jmap D X s = s := by
   refine size_induction D fun s ih hs => ?_
   rcases D.cases s with hp | ⟨a, rfl⟩ | ⟨a, b, rfl⟩
@@ -1131,7 +1131,7 @@ theorem delta0_of_thetaK {K : ℕ} {t : A.Sent} (h : A.IsSigma 0 (thetaK D X K t
   have h3 := D.delta0_neg _ h2
   exact (D.delta0_and _ _ h3).1
 
-/-- `wrap (θ p)` is not in `Σ⁰₂ ∪ Π⁰₂` for `p ∉ Σ⁰₂ ∪ Π⁰₂`. -/
+/-- `wrap (θ p)` is not in `Σ₂ ∪ Π₂` for `p ∉ Σ₂ ∪ Π₂`. -/
 theorem wrap_theta_not {p : A.Sent} (h : ¬ (A.IsSigma 2 p ∨ A.IsPi 2 p)) :
     ¬ (A.IsSigma 2 (D.wrap (theta D X p)) ∨ A.IsPi 2 (D.wrap (theta D X p))) := by
   rintro (h1 | h1)
@@ -1246,7 +1246,7 @@ theorem jTrans_isN2 : (jTrans D X).IsNTranslation 2 := by
   rw [jmap_sigma2 D X σ.1 σ.2]
   exact hT σ.1
 
-/-- `j` is the identity on `Σ⁰₂ ∪ Π⁰₂`. -/
+/-- `j` is the identity on `Σ₂ ∪ Π₂`. -/
 theorem jTrans_id {α : A.Sent} (h : A.IsSigma 2 α ∨ A.IsPi 2 α) : (jTrans D X).i α = α :=
   h.elim (jmap_sigma2 D X α) (jmap_pi2 D X α)
 
@@ -1296,7 +1296,7 @@ section Main
 variable (D : UndefData A)
 
 /-- Proposition B.7, family form: a sequence `ε_n` of false sentences consistent with `PA` such that
-for every `X ⊂ ℕ` there is a `2`-translation `j_X : 𝓐 → 𝓐`, the identity on `Σ⁰₂ ∪ Π⁰₂`, with `PA` and
+for every `X ⊂ ℕ` there is a `2`-translation `j_X : 𝓐 → 𝓐`, the identity on `Σ₂ ∪ Π₂`, with `PA` and
 `Q` `1`- and `2`-consistent relative to `j_X`, and `¬ε_n ∈ PA_{j_X,𝓐}` iff `n ∈ X` (likewise for `Q`).
 The sequence `ε_n` does not depend on `X`. -/
 theorem undefinable_family :
@@ -1321,15 +1321,15 @@ theorem cantor (g : ℕ → (ℕ → Prop)) : ∃ X : ℕ → Prop, ∀ n, g n �
 
 end Main
 
-/-- A set of sentences is arithmetical if it is `Σ⁰_{m+2}` for some `m` (`IsSigmaNSet`); as
-`Σ⁰₁ ⊂ Σ⁰₂`, this covers every level of the hierarchy. -/
+/-- A set of sentences is arithmetical if it is `Σ_{m+2}` for some `m` (`IsSigmaNSet`); as
+`Σ₁ ⊂ Σ₂`, this covers every level of the hierarchy. -/
 def Arithmetical (S : A.Sent → Prop) : Prop := ∃ m, IsSigmaNSet (M := M) m S
 
 /-- The relation computed by the machine `T`, read as a relation on `Unit × 𝓐 × ℕ^{m+2}`. -/
 def relOf (m : ℕ) (T : M.Code) : NRel Unit A.Sent m :=
   fun u x v w => M.eval T (e M ((u, x, v, w) : Unit × NB A.Sent m × ℕ × ℕ)) = some 1
 
-/-- The `Σ⁰_{m+2}` set determined by the machine `T`. -/
+/-- The `Σ_{m+2}` set determined by the machine `T`. -/
 def setOfCode (m : ℕ) (T : M.Code) : A.Sent → Prop := fun b => NSR m (relOf (A := A) m T) () b
 
 theorem eq_setOfCode_of_isSigmaNSet {m : ℕ} {S : A.Sent → Prop} (h : IsSigmaNSet (M := M) m S) :
@@ -1376,7 +1376,7 @@ section Main2
 
 variable (D : UndefData A)
 
-/-- Proposition B.7: some `2`-translation `j : 𝓐 → 𝓐`, the identity on `Σ⁰₂ ∪ Π⁰₂`, with `PA` and
+/-- Proposition B.7: some `2`-translation `j : 𝓐 → 𝓐`, the identity on `Σ₂ ∪ Π₂`, with `PA` and
 `Q` `1`- and `2`-consistent relative to it, induces non-arithmetical theories `PA_{j,𝓐}` and
 `Q_{j,𝓐}`. (By counting: `X ↦ PA_{j_X,𝓐}` is injective, and there are only countably many
 arithmetical sets of sentences.) -/

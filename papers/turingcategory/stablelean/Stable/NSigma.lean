@@ -1,12 +1,12 @@
 import Stable.NMachines
 
 /-!
-# `n`-stably c.e. sets are the `Σ⁰_{n+1}` sets (Corollary 6.3, `corollary_sigman`)
+# `n`-stably c.e. sets are the `Σ_{n+1}` sets (Corollary 6.3, `corollary_sigman`)
 
 For an infinite encoded set `B`, `S ⊂ B` and `n = m+1`, the following are equivalent:
 1. `S` is `(m+1)`-stably c.e. (`S = M^{s_{m+1}}` for a computable `M : ℕ^{m+1} → B × {±}`);
 2. `S = D^{d_{m+1}}` for a total computable `(m+1)`-decision map `D` on `B`;
-3. `S` is `Σ⁰_{m+2}`: `S = {b | ∃ u₁ ∀ u₂ ⋯ u_{m+2}, R (b, u₁, …, u_{m+2})}` for a computable `R`.
+3. `S` is `Σ_{m+2}`: `S = {b | ∃ u₁ ∀ u₂ ⋯ u_{m+2}, R (b, u₁, …, u_{m+2})}` for a computable `R`.
 -/
 
 namespace Stable
@@ -24,7 +24,7 @@ def NDecidedByTotal (m : ℕ) (S : B → Prop) : Prop :=
   ∃ D : NB B m → ℕ → Bool, CompT M (fun p : NB B m × ℕ => D p.1 p.2) ∧
     ∀ b, S b ↔ NDec m (fun x w => some (D x w)) b
 
-/-- `S` is a `Σ⁰_{m+2}` subset of `B`. -/
+/-- `S` is a `Σ_{m+2}` subset of `B`. -/
 def IsSigmaNSet (m : ℕ) (S : B → Prop) : Prop :=
   ∃ R : NRel Unit B m, NRelComp (M := M) m R ∧ ∀ b, S b ↔ NSR m R () b
 

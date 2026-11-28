@@ -12,7 +12,7 @@ For a `2`-translation `i : 𝓐 → 𝓛` there is a total computable `Spec_i : 
 
 Parts 1–3 are the stabilizer-machine construction for the relation `R_S` (`Stable.SpecRel`);
 part 4 is Lemma 3.26 (`lemma_Sconsistent`): if `F ∪ i (Tr_{Π₁})` is inconsistent then `F ⊢ⁱ ¬π`
-for some true `Π⁰₁` sentence `π`, which contradicts `1`-consistency.
+for some true `Π₁` sentence `π`, which contradicts `1`-consistency.
 -/
 
 namespace Stable
@@ -21,7 +21,7 @@ open Classical
 
 variable {M : TuringModel} {A : Arith M} {L : Language M} (i : Translation A.toLanguage L)
 
-/-- The conjunction `π₁ ∧ … ∧ πₙ ∧ δ` of a list of `Π⁰₁` sentences, as a `Π⁰₁` sentence
+/-- The conjunction `π₁ ∧ … ∧ πₙ ∧ δ` of a list of `Π₁` sentences, as a `Π₁` sentence
 (`andPi` iterated, with base `δ`). -/
 def conjPi (A : Arith M) (δ : A.Sent) : List A.Sent → A.Sent
   | [] => δ
@@ -57,7 +57,7 @@ theorem conjPi_deriv_mem {δ : A.Sent} :
     · exact A.deriv_cut (fun β hβ => by rw [hβ]; exact A.deriv_and_right hand)
         (conjPi_deriv_mem πs π h)
 
-/-- The extension `F ∪ i (Tr_{Πₙ})` of a theory by the true `Π⁰ₙ` sentences. -/
+/-- The extension `F ∪ i (Tr_{Πₙ})` of a theory by the true `Πₙ` sentences. -/
 def specExtN (n : ℕ) (F : L.Sent → Prop) : L.Sent → Prop :=
   fun x => F x ∨ ∃ π, A.TrPi n π ∧ x = i.i π
 
@@ -79,7 +79,7 @@ theorem exists_trPiN_derivI_neg_of_not_consistent {n : ℕ} {F : L.Sent → Prop
     rcases List.mem_append.1 hx with hx | hx
     · exact hl₁ x hx
     · exact hl₂ x hx
-  -- the `Π⁰₁` sentences used, and their conjunction `cp`
+  -- the `Π₁` sentences used, and their conjunction `cp`
   let πs : List A.Sent := l.filterMap fun x =>
     if h : ∃ π, A.TrPi n π ∧ x = i.i π then some (choose h) else none
   have hπs : ∀ π, π ∈ πs → A.TrPi n π := by

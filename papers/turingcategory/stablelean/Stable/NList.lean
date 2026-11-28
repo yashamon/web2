@@ -1,7 +1,7 @@
 import Stable.NStab
 
 /-!
-# Closure properties of `Σ⁰_{m+2}` conditions (Section 6.2, "the constructions")
+# Closure properties of `Σ_{m+2}` conditions (Section 6.2, "the constructions")
 
 The paper obtains `Dec^n`, `C^n` and `Spec^n` by observing that the relevant conditions "are of the
 form of Lemma 6.2", using (i) case distinctions in the first quantifier, (ii) an existential over an
@@ -97,7 +97,7 @@ theorem NSR_imp_dec (m : ℕ) (R : NRel A B m) (hR : NRelComp (M := M) m R) {P :
   · rw [ite_eq_left hb]; exact ⟨fun h' _ => h', fun h' => h' hb⟩
   · rw [ite_eq_right hb]; exact ⟨fun _ h' => absurd h' hb, fun _ => NSR_true m a b⟩
 
-/-- The negation of a `Σ⁰_{m+2}` condition is a `Σ⁰_{m+3}` condition (dummy first quantifier). -/
+/-- The negation of a `Σ_{m+2}` condition is a `Σ_{m+3}` condition (dummy first quantifier). -/
 theorem NSR_not_succ (m : ℕ) (Q : NRel A B m) (hQ : NRelComp (M := M) m Q) :
     ∃ R' : NRel A B (m + 1), NRelComp (M := M) (m + 1) R' ∧
       ∀ a b, NSR (m + 1) R' a b ↔ ¬ NSR m Q a b := by

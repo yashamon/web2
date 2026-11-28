@@ -1,27 +1,29 @@
 # stablelean — a Lean 4 formalization of *Incompleteness theorems via stable computability*
 
 The manuscript: [turingcategory.pdf](https://yashamon.github.io/web2/papers/turingcategory.pdf).
-Section, theorem and definition numbers below refer to its latest version of 21 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of "Remarks on the manuscript"; labels (`lemma_closure`, …) are given where a number may drift.  The numbers which changed with respect to the version of 10 November 2026 are listed in "The restructured manuscript" below.  With respect to the version of 15 November 2026 there is one new number, Corollary A.3.
+Section, theorem and definition numbers below refer to its latest version of 22 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of "Remarks on the manuscript"; labels (`lemma_closure`, …) are given where a number may drift.  The numbers which changed with respect to the version of 10 November 2026 are listed in "The restructured manuscript" below.  With respect to the version of 15 November 2026 the new numbers are Corollary A.3, Section A.2, Lemma A.4 and Examples A.5–A.7.  Notation follows the latest version: `Σₙ` is the class usually written `Σ⁰ₙ`, and `Σ̂ₙ` is the set written `𝓑ₙ` up to release 0.4.9.
 
-Release 0.4.9 (21 November 2026).  Hosted at <https://yashamon.github.io/web2/papers/turingcategory/>:
-this [README](README.md), the archive [stablelean-0.4.9.zip](stablelean-0.4.9.zip), and the files of
+Release 0.4.13 (22 November 2026).  Hosted at <https://yashamon.github.io/web2/papers/turingcategory/>:
+this [README](README.md), the archive [stablelean-0.4.13.zip](stablelean-0.4.13.zip), and the files of
 the archive, unpacked, under `stablelean/`.  To check everything, see "Building and checking".
 
 **Status.** Sections 2–6 are formalized: the category of encoded sets and its computability axioms
 (Section 2.1), first order theories and translations (2.2), stability, decision maps and the
 stabilizer lemma (3), the stable halting problem (4), the first incompleteness theorem (5) with the
-second incompleteness theorem in its abstract form (5.1), and the whole `Σ⁰ₙ₊₁` generalization (6)
+second incompleteness theorem in its abstract form (5.1), and the whole `Σₙ₊₁` generalization (6)
 including `Dec^n`, `C^n`, `Spec^n`, the level-`n` stable halting theorem, Theorems 6.8 and 6.9, and Theorem 1.1 at level `n`.
-Theorem 1.1, the second incompleteness theorem for a `Σ⁰₂`-definable theory, is
+Theorem 1.1, the second incompleteness theorem for a `Σ₂`-definable theory, is
 `second_incompleteness_sigma`; it is deduced from its form for a theory presented by a machine,
 Theorem 5.11.
-Theorem A.2 (Penrose), that `{b ∈ 𝓑₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-consistent, is formalized in
+Theorem A.2 (Penrose), that `{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-consistent, is formalized in
 the same abstract form as the second incompleteness theorem, see "Second incompleteness".
-Corollary A.3 uses truth in a universe of set theory, and is not formalized.
+Corollary A.3 and Lemma A.4 are formalized with truth in the universe `𝒰` as an abstract predicate
+(`Truth`, in `Stable/PenroseExamples.lean`).  Of Examples A.5–A.7 the deductions are formalized.
 
 **Appendix B is now a note.**  In the manuscript of 12 November 2026 the former Appendix B is
-replaced by Remark 5.25, which states its two propositions and refers here for the proofs.  The
-written proofs are in [doc/undefinable.pdf](stablelean/doc/undefinable.pdf) (source
+replaced by Remark 5.25.  Up to 21 November 2026 that remark stated its two propositions and
+referred here for the proofs.  It now cites the note for both.  The
+statements and the written proofs are in [doc/undefinable.pdf](stablelean/doc/undefinable.pdf) (source
 `doc/undefinable.tex`).  The note keeps the numbering of the appendix.  So "Appendix B",
 "Definition B.1", …, "Proposition B.10" in this file and in the sources refer to the note.
 
@@ -39,7 +41,7 @@ there are no `sorry`s and no `axiom` declarations.  The development is relative 
   `Nat.Partrec.Code`, with the same three Lean axioms.  So the computability claims derived from it
   are theorems about the standard model of partial recursive functions.  Part (5) of
   Proposition 2.4 is the interface `Language`, on which `Arith` is built; its fields are assumed.
-* `Arith` (the classical facts about first order arithmetic used by the paper: the `Σ⁰ₙ/Π⁰ₙ`
+* `Arith` (the classical facts about first order arithmetic used by the paper: the `Σₙ/Πₙ`
   hierarchy and its instance maps, decidability of `Δ₀` truth, `Q` deciding `Δ₀` sentences, and the
   representability of computable relations by arithmetic sentences, Lemma 4.2) — **assumed**, exactly
   as the paper assumes them (citing Tarski–Mostowski–Robinson and Hájek–Pudlák).  The full list is in
@@ -52,7 +54,7 @@ incompleteness theorems as explicit hypotheses (see "Second incompleteness").
 
 **Exceptions**, in the terms of the footnote of the manuscript's Introduction.  The standard facts
 taken as axioms are the fields of the structures `Language`, `Arith`, `UndefData` and `UndefZData`,
-listed in "Trusted base", and the computability of the sets `𝓑ₙ` (point 1 of "The restructured
+listed in "Trusted base", and the computability of the sets `Σ̂ₙ` (point 1 of "The restructured
 manuscript").  The standard interpretation `i_{𝓐,𝓩}` of Example 2.8 is an arbitrary translation
 `iAZ`: that it is a translation is not proved here.  The assertions of provability in `ZFC` taken as
 hypotheses are listed in "Second incompleteness".  Accordingly the sentences `Con₁` and `Sndₙ`
@@ -62,7 +64,9 @@ hypotheses.  The remarks and examples which are not formalized: Remark 2.5 (`�
 category); Remark 2.7 (interpretations and guards); Example 3.2, Remark 3.3 and Example 3.19 (the
 halting and Diophantine examples); the comparison with experimental logics after Corollary 3.7; the
 notes on re-indexing and dovetailing in Remark 3.18; Remarks 5.14, 5.22 and 5.24; the first
-paragraph of Remark 5.25; and Corollary A.3.  Remarks 5.15 and 6.10 state an
+paragraph of Remark 5.25.  Of Examples A.5–A.7, not formalized: that the families have definitions
+in `𝒰`; that the sentence of axiom (3) is logically valid (Example A.5); and its equivalence in `ZFC`
+with `A*` (Example A.6).  Remarks 5.15 and 6.10 state an
 expectation and facts from the literature.  Of Proposition 2.4, the computability of `Halt` in
 part (2), used only in Example 3.2, and part (4)(c) are not formalized.  The last claim of
 Theorem 1.5, that `𝒢` and a machine computing it are given explicitly, is not formalized:
@@ -82,7 +86,7 @@ five modules.
 |---|---|
 | Definition 2.9 (`1`-, `2`-consistency) and Definition 6.5 (`Σₙ`-soundness) of a theory of arithmetic | `Arith.OneConsistent`, `Arith.TwoConsistent`, `Arith.SigmaSound` (`Stable/Plain.lean`) |
 | Definition B.6 (the same relative to a translation) | `Translation.OneConsistent`, …; `Translation.oneConsistent_iff_induced` etc. hold by `Iff.rfl` |
-| `𝓑₂`, `𝓑ₙ₊₁` | `Arith.BoolComb 2`, `Arith.BoolComb (m + 2)` (`∨` omitted, as everywhere) |
+| `Σ̂₂`, `Σ̂ₙ₊₁` | `Arith.BoolComb 2`, `Arith.BoolComb (m + 2)` (`∨` omitted, as everywhere) |
 | Theorem 1.5, Proposition 5.5 | `first_incompleteness_arith`; `G₀`, `Arith.not_deriv_G₀`, `Arith.not_deriv_neg_G₀`, `Arith.trueN_G₀` |
 | Lemma 6.6 (1), (2) | `Arith.oneConsistent_iff_sigmaSound`, `Arith.twoConsistent_iff_sigmaSound`, `Arith.SigmaSound.mono` |
 | Theorem 5.11, Corollary 5.13 | `second_incompleteness_H`, `second_incompleteness_H_corollary` |
@@ -100,15 +104,19 @@ five modules.
 | Theorem 1.1 and Corollary 5.17 at level `n` (Section 6.3) | `n_second_incompleteness_sigma`, `n_second_incompleteness_sigma_simple`, for every machine presenting `F`; `exists_nmachine_of_isSigmaNSet` gives such a machine, by Corollary 6.3 (`Stable/NPlain.lean`) |
 | Section 6.3, readings at level `n` | `NSR_and_absorb`, `IsNReadingOn`, `IsNReading`, `exists_nShadow`, `NShadow`, `NShadow_NTs`, `n_corollary_readingfirst`, `n_corollary_readingsecond` (`Stable/NReadings.lean`); `n_reading_first`, `n_reading_second` (`Stable/NPlain.lean`) |
 | Theorem A.2 | `penrose_family`, deduced from Corollary 5.21 as in the manuscript; for a family with one member, with the sentence `ε → Con₁ (δ + ε)` in axiom (3): `penrose_two_way_delta`; with `Con₁ (Sh_R (T₀))*` in place of `Con₁ (δ + ε)`: `penrose_two_way`; `Tplus` = the machine `Sh_R (T₀)` of the proof, `Tplus_Ts`, `Tplus_Ts_closed`, `isReadingOn_graph`; the deduction from Theorem 5.11: `penrose_conditional` (`Stable/Penrose.lean`) |
-| Corollary A.3 | not formalized: it uses truth in the universe `𝒰` of Appendix A |
+| Corollary A.3 (for a Penrose pair `(𝓗, 𝓕)`) | `corollary_penrose`, deduced from `penrose_family`: a sound `𝓗`, stably enumerated by `T₀` and satisfying axioms (1) and (2), does not contain the sentence of axiom (3); truth in `𝒰` is the structure `Truth` (`Stable/PenroseExamples.lean`) |
+| Lemma A.4 | `not_stablyEnum_of_arithCorrect`, from Corollary 5.20 (`reading_first`) as in the manuscript |
+| Example A.5 | `HN` = `𝓗_ℕ`, `HS_sound`, `HN_not_stablyEnum`, `trueU_not_stablyEnum`: the two theories are sound and not stably c.e.; the family and the validity of the sentence of axiom (3) are not formalized |
+| Example A.6 | `HN_arithCorrect`; `pen_mem_HN`: `𝓗_ℕ` contains the sentence of axiom (3), given `ZFC ∪ {A*} ⊢ pen` for a true `A`; that the deductive closure of `ZFC` does not contain it is `corollary_penrose` |
+| Example A.7 | `HS` = `𝓗_S`, `HS_compact`, `no_penrose_member`: no `𝓗_S` contains the sentence of axiom (3), when each `𝓗_m`, `m` a finite list, satisfies the hypotheses of `corollary_penrose`; the relation to the family of Example A.6: `arithCorrect_iff`, `HS_arithCorrect_iff`; the last remark: `closure_pen_not_member` |
 | Remark A.3 of the versions up to 12 November (now removed), last paragraph | Corollary 5.13 for `H = 𝓗`: `second_incompleteness_H_corollary`; for a reading: `penrose_reading` |
 
 Four points.
 
-1. **`𝓑ₙ` is computable: a hypothesis.**  The paper uses that `𝓑₂` (resp. `𝓑ₙ₊₁`) is a computable
+1. **`Σ̂ₙ` is computable: a hypothesis.**  The paper uses that `Σ̂₂` (resp. `Σ̂ₙ₊₁`) is a computable
    subset of `𝓐`.  The interface `Arith` has no syntax from which to prove this.  So Lemma 5.19 and
-   Corollaries 5.20, 5.21 are proved for any computable `P ⊇ 𝓑ₙ`, with `R ∩ (P × 𝓛)` a `Σ⁰ₙ` set.
-   The paper's statements are the case `P = 𝓑ₙ`, under the explicit hypothesis
+   Corollaries 5.20, 5.21 are proved for any computable `P ⊇ Σ̂ₙ`, with `R ∩ (P × 𝓛)` a `Σₙ` set.
+   The paper's statements are the case `P = Σ̂ₙ`, under the explicit hypothesis
    `CompSet M (A.BoolComb n)` (`shadow_two`, `corollary_readingfirst`, `corollary_readingsecond`
    and their level-`n` forms).
 2. **Equation (5.12) is still a hypothesis** (`hcon`, `hsnd`), stated for an arbitrary sentence
@@ -145,14 +153,14 @@ Five commands, the first of which installs Lean's version manager `elan`:
 
 ```
 curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.9.zip
-unzip stablelean-0.4.9.zip && cd stablelean
+curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.13.zip
+unzip stablelean-0.4.13.zip && cd stablelean
 lake build                 # the whole library, kernel-checked (about a minute)
-lake env lean Audit.lean   # the axioms of the 65 headline statements
+lake env lean Audit.lean   # the axioms of the 68 headline statements
 ```
 
-On Windows, `tar -xf stablelean-0.4.9.zip` unpacks the archive.  The build prints no warning.  The
-audit prints 65 lines, one for each headline statement, all of the form
+On Windows, `tar -xf stablelean-0.4.13.zip` unpacks the archive.  The build prints no warning.  The
+audit prints 68 lines, one for each headline statement, all of the form
 
 ```
 'Stable.stable_halting' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,7 +168,7 @@ audit prints 65 lines, one for each headline statement, all of the form
 
 So no headline statement depends on `sorryAx` (an incomplete proof), on an `axiom` declared by this
 project (there is none), or on `Lean.ofReduceBool` (trust in the compiler).  The workflow
-`.github/workflows/ci.yml`, for a git hosting of the same files, runs the build and counts the 65
+`.github/workflows/ci.yml`, for a git hosting of the same files, runs the build and counts the 68
 lines.
 
 `model/` is a separate Lake project depending on Mathlib (`v4.35.0`) and on this library (path `..`).
@@ -189,27 +197,28 @@ cd model && lake exe cache get && lake build
 | `Stable/Sigma2.lean` | **Corollary 3.7**: `StablyCE`, `DecidedByTotal`, `IsSigma2Set`, `stablyCE_iff_isSigma2Set`, `stablyCE_iff_decidedByTotal`, `exists_total_of_stablyCE`. |
 | `Stable/SoundCons.lean` | **Lemma 6.6**: `oneConsistent_iff_sigmaSound`, `twoConsistent_iff_sigmaSound` (1), `SigmaSound.mono` (2), `consistent_specExtN_of_sigmaSound` (3). |
 | `Stable/NStab.lean` | Section 6.1 with `m = n - 1`. `NB B m = B × ℕ^m` (nested, `NB B (m+1) = NB (B × ℕ) m`), `nbBase`, `nbMapBase`; `NDec m` = `(m+1)`-decided, `nslice`, `NStable m` = `(m+1)`-stable (Def. 6.1); `NRel`, `compl`, `complPow`, `NSR m` = `S_R` with `m+2` alternating quantifiers; `NRelComp`; `NDec_iff_NSR`, `NSR_nbMapBase`, `NSR_ite`, `NSR_congr`, `NDec_assoc`/`NDec_nbMapBase`; **Lemma 6.2** `n_stabilizer`; `DM` = `D_M`, `MD` = `M_D` with `NDec_DM_iff`, `NStable_MD_iff` (the recursions of the proof of Corollary 6.3). |
-| `Stable/NList.lean` | Closure of `Σ⁰_{m+2}` conditions (uniformly in a parameter) under precomposition, cases, conjunction with a decidable predicate, an existential over an encoded set, disjunction, bounded `∃` and bounded `∀` over the entries of a list (Section 6.2; **Lemma 6.4**, absorption, is `NSR_forall_nth_absorb`): `NSR_comp_base`, `NSR_and_dec`, `NSR_exists_absorb`, `NSR_or_absorb`, `NSR_exists_nth_absorb`, `NSR_forall_nth_absorb`, … |
-| `Stable/NTruth.lean` | `trSigma k`: `Σ⁰_{k+2}`-truth (and hence `Π⁰_{k+1}`-truth) as an `NSR k` condition with computable matrix (`NSR_trSigma`, `exists_trPi`) — the condition `π ∈ Tr_{Πₙ}` of Section 6.2, built from `instS`/`instP` and used for `Spec^n`; the arithmetic `Σ⁰ₙ` truth definition of Section 6.3 enters `Soundₙ` and is not constructed. |
-| `Stable/NMachines.lean` | `nseqOf` = `T'` for `𝒯^{m+1}_B`, `NTs` = `T^{s_{m+1}}`, `RBase`, `NTs_iff_NSR` (the `Σ⁰_{m+2}` form of `(m+1)`-stability), `exists_nDecMachine`, `exists_nStabMachine`, **`Dec^{m+1}`** `exists_nDec`, `deriv_iff_exists_prf`, **`C^{m+1}`** `exists_nC`. |
+| `Stable/NList.lean` | Closure of `Σ_{m+2}` conditions (uniformly in a parameter) under precomposition, cases, conjunction with a decidable predicate, an existential over an encoded set, disjunction, bounded `∃` and bounded `∀` over the entries of a list (Section 6.2; **Lemma 6.4**, absorption, is `NSR_forall_nth_absorb`): `NSR_comp_base`, `NSR_and_dec`, `NSR_exists_absorb`, `NSR_or_absorb`, `NSR_exists_nth_absorb`, `NSR_forall_nth_absorb`, … |
+| `Stable/NTruth.lean` | `trSigma k`: `Σ_{k+2}`-truth (and hence `Π_{k+1}`-truth) as an `NSR k` condition with computable matrix (`NSR_trSigma`, `exists_trPi`) — the condition `π ∈ Tr_{Πₙ}` of Section 6.2, built from `instS`/`instP` and used for `Spec^n`; the arithmetic `Σₙ` truth definition of Section 6.3 enters `Soundₙ` and is not constructed. |
+| `Stable/NMachines.lean` | `nseqOf` = `T'` for `𝒯^{m+1}_B`, `NTs` = `T^{s_{m+1}}`, `RBase`, `NTs_iff_NSR` (the `Σ_{m+2}` form of `(m+1)`-stability), `exists_nDecMachine`, `exists_nStabMachine`, **`Dec^{m+1}`** `exists_nDec`, `deriv_iff_exists_prf`, **`C^{m+1}`** `exists_nC`. |
 | `Stable/NSpec.lean` | `NSpeculative`, `compSet_isPi_eq`, **`Spec^{m+1}`** `exists_nSpec` (Theorem 3.25 at level `m+1`, part 4 via Lemma 6.6 (3)). |
 | `Stable/NHalting.lean` | `NOmega` = `Ω^{m+1}`, `NTheta`, `RW`, `RWdiag`, `Arith.nsigmaT` = `σ_{m+1}`, `Arith.nsT` = `s_{m+1}`, `NStablySound`, `NStablyComplete`, **Theorem 6.7** `n_stable_halting`. |
 | `Stable/NIncompleteness.lean` | `NDecL`, `NCL`, `NSpecI`, `NH`, `NTur` = `Tur_{m+1}`, `NG` = `𝒢_{m+1}`, `NTs_NG_iff`, **Theorem 6.8** (`trueN_NG`, `not_derivI_NG`, `not_derivI_neg_NG`, `n_first_incompleteness`), **Theorem 6.9** (`n_second_incompleteness`, `n_second_incompleteness_corollary`). |
 | `Stable/NSigma.lean` | **Corollary 6.3**: `NStablyCE`, `NDecidedByTotal`, `IsSigmaNSet`, `nStablyCE_iff_isSigmaNSet`, `nStablyCE_iff_nDecidedByTotal`. |
 | `Stable/PropCalc.lean` | Derived connectives `∨`, `→`, `↔`, `F ∪ {a}`, finite `⋀`/`⋁`, logical validity and equivalence, and the derived propositional rules (deduction theorem, modus ponens, case analysis, `∨`-elimination, congruences) used in Appendix B. |
-| `Stable/Undefinable.lean` | **Appendix B.** `Arith.InB` = `𝓑`, `TrB` = `Tr_𝓑`; the interface `UndefData` (see below); the identity translation and `exists_true_not_deriv` (`PA + w` is incomplete for true `w`, from Theorem 1.5); the construction `d_n`, `U_n`, `x_n`, `ι_n`, `w_n`, `ε_n` (`stage`, `epsN`, …) with its invariant `Good`; the properties `eps_deriv_iff_tr` ((B.2)), `eps_deriv_neg_eps`, `lt_code_neg_eps`; `thetaK`, `theta`, `thetaK_pos`, `thetaK_neg`, `thetaK_cases`, `theta_and`, `theta_neg`, `theta_equiv_inB`, `theta_valid`, the encoding `theta_neg_eps_valid` / `not_deriv_PA_theta_neg_eps`; `jmap`, `jTrans` = `j` with `jTrans_isN2`, `jTrans_id`, `jTrans_twoConsistent`, `induced_neg_eps_iff`; **Proposition B.7** as `undefinable_family` (the family `j_X`, `¬ε_n ∈ PA_{j_X,𝓐} ↔ n ∈ X`) and `exists_undefinable` (`PA_{j,𝓐}`, `Q_{j,𝓐}` not `Σ⁰ₙ` for any `n`, by counting: `cantor`, `arithEnum`). |
+| `Stable/Undefinable.lean` | **Appendix B.** `Arith.InB` = `𝓑`, `TrB` = `Tr_𝓑`; the interface `UndefData` (see below); the identity translation and `exists_true_not_deriv` (`PA + w` is incomplete for true `w`, from Theorem 1.5); the construction `d_n`, `U_n`, `x_n`, `ι_n`, `w_n`, `ε_n` (`stage`, `epsN`, …) with its invariant `Good`; the properties `eps_deriv_iff_tr` ((B.2)), `eps_deriv_neg_eps`, `lt_code_neg_eps`; `thetaK`, `theta`, `thetaK_pos`, `thetaK_neg`, `thetaK_cases`, `theta_and`, `theta_neg`, `theta_equiv_inB`, `theta_valid`, the encoding `theta_neg_eps_valid` / `not_deriv_PA_theta_neg_eps`; `jmap`, `jTrans` = `j` with `jTrans_isN2`, `jTrans_id`, `jTrans_twoConsistent`, `induced_neg_eps_iff`; **Proposition B.7** as `undefinable_family` (the family `j_X`, `¬ε_n ∈ PA_{j_X,𝓐} ↔ n ∈ X`) and `exists_undefinable` (`PA_{j,𝓐}`, `Q_{j,𝓐}` not `Σₙ` for any `n`, by counting: `cantor`, `arithEnum`). |
 | `Stable/Perturb.lean` | The language-independent core of Appendix B, used for Proposition B.10. `SentSyntax` (unique readability, `size`, `wrap`), `BoolOver`, `Language.botOf`/`topOf`, `Language.firstN`, the complete conjunctions `Language.vals` over a finite list with `vals_decide`, `vals_excl`, `deriv_disj_vals`; `Translation.map_imp`, `map_conjList`, `deriv_single`; the structure `Perturb` (stages `s` with `E s`, `act s`, `lvl s`); `thetaK`, `theta` with `thetaK_pos`, `thetaK_neg`, `thetaK_cases`, `theta_and`, `theta_neg`, `theta_valid`, and `theta_pos`, `theta_off`, `theta_fix`, `theta_intro` (the syntactic form of (B.5): `M ⊨ θ (b)` iff `M^X ⊨ b`); `imap`, `imap_inj`, `imap_equiv_theta`, `imap_eq_of_boolOver`, and the translation `Perturb.trans`. |
 | `Stable/UndefinableZFC.lean` | **Proposition B.10.** The interface `UndefZData` and its extension `UndefZSound` by arithmetic soundness (see below); `exists_true_not_deriv` (`ZFC + w*` is incomplete for true `w`, from Theorem 1.5 for `i_{𝓐,𝓩}`); `Gam` = `Γ_n`, `allV`, `Vl` = `V_n`, `aBad` = `a_ν`; the construction `dPsi` = `d_ν`, `dN`, `tauN` = `τ_ν`, `trN` = `ι_ν`, `xN`, `wN`, `cN`, `epsN` with its invariant `Good`; the stages `(n, ψ_ν)` with `EN` = `ε_n* ∧ ζ ∧ ψ_ν`, `actN` = `b ↦ (b^{ι_ν})*` and their properties (i)–(iv) (`E_deriv_act_of_deriv_ZFC`, `E_deriv_iff_act_star`, `E_deriv_iff_act_of_mem_Gam`, `E_deriv_neg_act_eps_lt`, `E_deriv_neg_act_d`), `E_excl`, `pert : Perturb 𝓩`, `P0_fix`; `iT` = `i_X` with `iT_of_deriv_ZFC` (`ZFC ⊢ⁱ ZFC`), `iT_star_equiv`, `jT_isN2`, `jT_twoConsistent`, the encoding `induced_of_mem` / `not_induced_of_not_mem`; `exists_not_arithmetical` (counting); **Proposition B.10** as `undefinableZFC_family` and `exists_undefinable_ZFC`. |
-| `Stable/Plain.lean` | Theories of arithmetic. `Translation.id`; `Arith.OneConsistent`, `Arith.TwoConsistent`, `Arith.SigmaSound` (Def. 2.9, 6.5) and their agreement with the notions relative to a translation; `Arith.BoolComb n` = `𝓑ₙ`; `G₀` = `𝒢`; **Proposition 5.5**, **Theorem 1.5** `first_incompleteness_arith`; **Lemma 6.6** for theories of arithmetic; **Theorem 5.11** `second_incompleteness_H`, **Corollary 5.13** `second_incompleteness_H_corollary`, the simplest case `second_incompleteness_simple`; **Theorem 1.1** `second_incompleteness_sigma`, with `exists_machine_of_isSigma2Set`, and **Corollary 5.17** `second_incompleteness_sigma_simple`. |
-| `Stable/Readings.lean` | Section 5.2. `Asserted` = `F₀^R`, `IsReadingOn`, `IsTwoReading` (Def. 5.18); `RSh` = `R_Sh`, `compSet_RSh`, `SR_RSh_iff`, **Lemma 5.19** `exists_shadow`, `Shadow` = `Sh_R`; **Corollary 5.20** `reading_first`, **Corollary 5.21** `reading_second`, `reading_second_corollary`; `penrose_reading` (Remark A.3 of the versions up to 12 November, last paragraph, for a reading); the statements for `P = 𝓑₂`: `shadow_two`, `corollary_readingfirst`, `corollary_readingsecond`. |
+| `Stable/Plain.lean` | Theories of arithmetic. `Translation.id`; `Arith.OneConsistent`, `Arith.TwoConsistent`, `Arith.SigmaSound` (Def. 2.9, 6.5) and their agreement with the notions relative to a translation; `Arith.BoolComb n` = `Σ̂ₙ`; `G₀` = `𝒢`; **Proposition 5.5**, **Theorem 1.5** `first_incompleteness_arith`; **Lemma 6.6** for theories of arithmetic; **Theorem 5.11** `second_incompleteness_H`, **Corollary 5.13** `second_incompleteness_H_corollary`, the simplest case `second_incompleteness_simple`; **Theorem 1.1** `second_incompleteness_sigma`, with `exists_machine_of_isSigma2Set`, and **Corollary 5.17** `second_incompleteness_sigma_simple`. |
+| `Stable/Readings.lean` | Section 5.2. `Asserted` = `F₀^R`, `IsReadingOn`, `IsTwoReading` (Def. 5.18); `RSh` = `R_Sh`, `compSet_RSh`, `SR_RSh_iff`, **Lemma 5.19** `exists_shadow`, `Shadow` = `Sh_R`; **Corollary 5.20** `reading_first`, **Corollary 5.21** `reading_second`, `reading_second_corollary`; `penrose_reading` (Remark A.3 of the versions up to 12 November, last paragraph, for a reading); the statements for `P = Σ̂₂`: `shadow_two`, `corollary_readingfirst`, `corollary_readingsecond`. |
 | `Stable/ReadingsTranslations.lean` | **Example 5.23.** `IsSigma2Set.of_compSet`, `isReadingOn_translation`, `asserted_graph_eq_induced`, `ShadowT`, `first_incompleteness_via_readings`, `second_incompleteness_via_readings`. |
 | `Stable/NPlain.lean` | Section 6.3 for theories of arithmetic. `NG₀` = `𝒢ₙ`; **Theorem 6.8** `n_first_incompleteness_arith`; `not_mem_of_deriv_godel`, `not_deriv_of_deriv_godel` (the deductions of Theorems 5.11 and 6.9 and of their simplest cases, for an arbitrary sentence); **Theorem 6.9** `n_second_incompleteness_H`, `n_second_incompleteness_H_corollary`, `n_second_incompleteness_simple`; Theorem 1.1 and Corollary 5.17 at level `n`: `n_second_incompleteness_sigma`, `n_second_incompleteness_sigma_simple`, with the machine `exists_nmachine_of_isSigmaNSet`; Corollaries 5.20, 5.21 at level `n` for a given machine: `n_reading_first`, `n_reading_second`, `n_reading_second_corollary`. |
-| `Stable/NReadings.lean` | Section 6.3, readings at level `n`. `NSR_and_absorb` (conjunction of two `Σ⁰_{m+2}` conditions), `IsNReadingOn`, `IsNReading`, `exists_nShadow`, `NShadow` = `Shⁿ_R`, `n_corollary_readingfirst`, `n_corollary_readingsecond`. |
+| `Stable/NReadings.lean` | Section 6.3, readings at level `n`. `NSR_and_absorb` (conjunction of two `Σ_{m+2}` conditions), `IsNReadingOn`, `IsNReading`, `exists_nShadow`, `NShadow` = `Shⁿ_R`, `n_corollary_readingfirst`, `n_corollary_readingsecond`. |
 | `Stable/Penrose.lean` | Appendix A. `penrose_conditional` (the deduction of Theorem A.2 from Theorem 5.11), `isReadingOn_graph` (the graph of a map computable on `P` is a reading), `Tplus` = the machine `Sh_R (T₀)` of the proof of Theorem A.2, `Tplus_Ts`, `Tplus_Ts_closed`, **Theorem A.2**: `penrose_family`; for a family with one member: `penrose_two_way_delta`; with `Con₁ (Sh_R (T₀))*` in axiom (3): `penrose_two_way`. |
+| `Stable/PenroseExamples.lean` | Appendix A, continued. `Truth` (truth in `𝒰`: closed under derivations, `a*` true iff `ℕ ⊨ a`); **Corollary A.3** `corollary_penrose`; **Lemma A.4** `not_stablyEnum_of_arithCorrect`; `HS` = `𝓗_S`, `HN` = `𝓗_ℕ`, `HS_sound`, `HN_arithCorrect`, `HN_not_stablyEnum`, `trueU_not_stablyEnum` (Example A.5); `pen_mem_HN` (Example A.6); `HS_compact`, `no_penrose_member`, `arithCorrect_iff`, `HS_arithCorrect_iff`, `closure_pen_not_member` (Example A.7). |
 | `model/StableModel/Basic.lean` | `StableModel.mathlibModel : Stable.TuringModel` from `Nat.Partrec.Code` (`run := evaln`, `eval` the `Option`-valued `Code.eval`, `code := encode`, `pair := Nat.pair`); every field proved from Mathlib (`Nat.Partrec.prec`, `rfind`, `Partrec.cond`, `primrec_evaln`, `eval_part`, `smn`, …). |
 | `Audit.lean` | `#print axioms` for the headline statements. |
 
-Statistics: 33 files, ≈ 11 000 lines, ≈ 830 theorems (plus 280 lines for the Mathlib model).
+Statistics: 34 files, ≈ 11 400 lines, ≈ 840 theorems (plus 280 lines for the Mathlib model).
 
 ## How the paper's objects are modelled
 
@@ -223,27 +232,27 @@ Statistics: 33 files, ≈ 11 000 lines, ≈ 830 theorems (plus 280 lines for the
   (`StablyComputes`) is `T ∈ 𝒯_B ∧ (T')^s = M^s`, as printed.
 * Tuples of witnesses `n̄ ∈ ℕ^r` are contracted to a single number via the fixed surjections `β_r` of
   Section 2.2, bijective for `r ≥ 1` (as the paper itself does for `Tr_{Π₁}`): for `σ = ∃x̄ φ`, `instS σ v = φ(β_r v)`, and for
-  `π = ∀x̄ φ`, `instP π v = φ(β_r v)`.  So `1`-consistency reads: for every `Σ⁰₁` sentence `σ` with
+  `π = ∀x̄ φ`, `instP π v = φ(β_r v)`.  So `1`-consistency reads: for every `Σ₁` sentence `σ` with
   `F ⊢ⁱ σ` there is `v` with `F ⊬ⁱ ¬ instS σ v` (Definitions 2.9 and B.6 with `n̄ = β_r v`).  The decomposition
   `σ = ∃x̄ φ` is the one chosen by `instS` (the maximal leading block, in the standard model).
 * Level `n` of Section 6 is indexed by `m = n - 1` (the number of extra variables): `NDec m` is
-  "`(m+1)`-decided", `NStable m` is "`(m+1)`-stable", `NSR m` is a `Σ⁰_{m+2}` condition.  `ℕ^{m+1}` is
+  "`(m+1)`-decided", `NStable m` is "`(m+1)`-stable", `NSR m` is a `Σ_{m+2}` condition.  `ℕ^{m+1}` is
   `NB ℕ m`, where the paper's tuple `(u₁, …, u_{m+1})` is `((u_{m+1}, u₁), u₂, …, u_m)`: the last
   variable is the base and `u₁` is next to it; the slice
   `M (u₁, ·)` of Definition 6.1 is `nslice m M u₁` (insert `u₁` next to the base).  Definition 6.1's
   identification of an `n`-decision map on `B` with an `(n-1)`-decision map on `B × ℕ` is the
   definitional equality `NB B (m+1) = NB (B × ℕ) m`, so no coercions appear.
-* Lemma 4.2 is used only through: `σ (T) ∈ Σ⁰₂` (resp. `Σ⁰_{m+2}`), computable in `T`, with
+* Lemma 4.2 is used only through: `σ (T) ∈ Σ₂` (resp. `Σ_{m+2}`), computable in `T`, with
   `ℕ ⊨ σ (T)` iff `T` is `Ω T`-decided.  The explicit shape `∃ u ∀ v̄ γ (u, v̄)` with `γ ∈ 𝓕₀` is
-  not needed: Proposition 5.5 (2) only uses the `Π⁰₁` instances `instS (σ T) u` and `Q`'s decision
+  not needed: Proposition 5.5 (2) only uses the `Π₁` instances `instS (σ T) u` and `Q`'s decision
   of their `Δ₀` instances.
-* A `Σ⁰ₙ₊₁` subset of an encoded set is modelled by the form with a computable relation given in
-  Section 2.2 (`IsSigma2Set`, `IsSigmaNSet`).  Its equivalence with definability by a `Σ⁰ₙ₊₁` formula
+* A `Σₙ₊₁` subset of an encoded set is modelled by the form with a computable relation given in
+  Section 2.2 (`IsSigma2Set`, `IsSigmaNSet`).  Its equivalence with definability by a `Σₙ₊₁` formula
   is a standard fact and is not formalized: `Arith` has no formulas with free variables.
 * Here `∨` is a defined connective (`Stable/PropCalc.lean`); the manuscript counts it among the
   logical symbols (Section 2.2).  So translations are only required to preserve `¬`, `∧` and
   derivability.  Where a translation is a hypothesis this loses nothing.  Where it is constructed,
-  in the two existence statements of Remark 5.25 (`exists_undefinable`, `exists_undefinable_ZFC`),
+  in Propositions B.7 and B.10 of the note (`exists_undefinable`, `exists_undefinable_ZFC`),
   the statement is verified for maps preserving `¬` and `∧`.  The written proof in
   `doc/undefinable.pdf` extends the maps over all connectives.
 
@@ -265,28 +274,28 @@ properties of `⊢` the paper uses: reflexivity, monotonicity, cut, compactness,
 
 **`Arith`** (extends `Language`; the classical facts about `𝓐`, cited in the paper from [TMR53],
 [HP93]): truth `TrueN` with `trueN_neg`, `trueN_and`, soundness of `⊢` for `ℕ`; classes `IsSigma n`,
-`IsPi n` with `Σ⁰₀ = Π⁰₀`, `Σ⁰ₙ ∪ Π⁰ₙ ⊆ Σ⁰ₙ₊₁ ∩ Π⁰ₙ₊₁` (`pi_sigma_succ`, `sigma_pi_succ`, `sigma_succ`,
+`IsPi n` with `Σ₀ = Π₀`, `Σₙ ∪ Πₙ ⊆ Σₙ₊₁ ∩ Πₙ₊₁` (`pi_sigma_succ`, `sigma_pi_succ`, `sigma_succ`,
 `pi_succ`), `Δ₀` closed under `¬`, all computable; instance maps `instS`, `instP` (computable) with
 `instS_pi`, `instP_sigma`, `trueN_sigma`, `trueN_pi`, `exists_intro`, `forall_elim`; `negPi`
-(`¬∀x̄ φ ⊢ ∃x̄ ¬φ`, `Σ⁰ₙ₊₁`, instances `¬ instP`, computable); `andPi` (a `Π⁰ₙ` sentence logically
+(`¬∀x̄ φ ⊢ ∃x̄ ¬φ`, `Σₙ₊₁`, instances `¬ instP`, computable); `andPi` (a `Πₙ` sentence logically
 equivalent to `π₁ ∧ π₂`); `delta0_dec` (truth of `Δ₀` sentences decidable); a true `Δ₀` sentence
 exists; `Q` with `Q_delta0`, `Q_delta0_neg`; and `reprN` (representability: for a computable
-`R ⊂ 𝒯 × ℕ^{m+2}` a total computable `σ_R : 𝒯 → 𝓐` with `σ_R T ∈ Σ⁰_{m+2}` and `ℕ ⊨ σ_R T ↔ NSR m R T ()`;
+`R ⊂ 𝒯 × ℕ^{m+2}` a total computable `σ_R : 𝒯 → 𝓐` with `σ_R T ∈ Σ_{m+2}` and `ℕ ⊨ σ_R T ↔ NSR m R T ()`;
 Lemma 4.2 and its level-`n` version).
 
 **`UndefData`** (Appendix B; the classical facts and the syntax its proof uses beyond `Arith`, cited in
 the paper from [HP93] and Soare): *syntax* — `destruct` (unique readability: every sentence is prime,
 or `¬a`, or `a ∧ b`, in exactly one way), a `size` decreasing to subformulas, `Δ₀` closed under
-subformulas (`delta0_neg`, `delta0_and`), a `Σ⁰₂` or `Π⁰₂` sentence that is a negation or a conjunction
-is `Δ₀`, `wrap s` (= `∀y (y = y ∧ s)`: prime, injective, logically equivalent to `s`, in `Σ⁰₂ ∪ Π⁰₂`
+subformulas (`delta0_neg`, `delta0_and`), a `Σ₂` or `Π₂` sentence that is a negation or a conjunction
+is `Δ₀`, `wrap s` (= `∀y (y = y ∧ s)`: prime, injective, logically equivalent to `s`, in `Σ₂ ∪ Π₂`
 only if `s` is `Δ₀`), each axiom of `Q` logically equivalent to a sentence of `𝓑`; *`PA`* — sound, `Q ⊆ PA`,
 c.e., with a sentence `PA_r` (a finite fragment) provable from `PA` and proving `Q`; *definable theories* —
-a type `Def3` of `Σ⁰₃`-definable theories with `tau τ β` = `τ(⌜β⌝)`, `con τ` = `Con_τ` true when the
+a type `Def3` of `Σ₃`-definable theories with `tau τ β` = `τ(⌜β⌝)`, `con τ` = `Con_τ` true when the
 defined theory is consistent, `satDef` = `Sat_𝓑` with the Tarski biconditionals over `PA_r` for `β ∈ 𝓑`
 and true only on `𝓑`, `addFin τ l` = `τ ∨ "v ∈ l"` with its three obvious properties; *fact (2)* `act`,
 the arithmetized completeness theorem: for `x_τ = PA_r ∧ Con_τ` an interpretation `β ↦ β^ι` commuting
 with `¬`, `∧`, with `S ⊢ β` implying `{x_τ} ∪ S^ι ⊢ β^ι`, and `{x_τ} ⊢ τ(⌜β⌝) → β^ι`; *fact (3)*
-`pi3_indep`: for every false `s` there is a true `Π⁰₃` sentence `d` with `Tr_𝓑 ⊬ d ∨ s`.  The
+`pi3_indep`: for every false `s` there is a true `Π₃` sentence `d` with `Tr_𝓑 ⊬ d ∨ s`.  The
 incompleteness of `PA + w` is *not* assumed: it is derived from `first_incompleteness`.
 
 **`UndefZData`** (Proposition B.10; for a language `𝓩`, the language of set theory in the paper):
@@ -299,21 +308,26 @@ set `P0` of prime sentences such that `a*` is a Boolean combination of sentences
 `η* = ζ → p` or `η* = ζ ∧ p` for some `η ∈ 𝓑` (`P0_cases`; this is the print's description of the elements
 of `P₀`, which rests on its convention that `η^ω` begins with a quantifier); *`ZFC`* — a c.e. set of
 sentences of `𝓩` proving `ζ` and `q*` for the axioms `q` of `Q`; *arithmetic* — a true sentence `PA_r`, a type
-`Def3` of `Σ⁰₃`-definable theories in the language `𝓩` with `tau`, `con` as in `UndefData`, `baseDef` defining
+`Def3` of `Σ₃`-definable theories in the language `𝓩` with `tau`, `con` as in `UndefData`, `baseDef` defining
 `ZFC ∪ Tr_𝓑*` (`base_ax`: `{PA_r} ⊢ τ(⌜φ⌝)` for the axioms `φ`; `base_sat`: `{PA_r} ⊢ β → τ(⌜β*⌝)` for `β ∈ 𝓑`,
 from fact (1) and `Σ₁`-completeness; `base_true`: what it defines in `ℕ`), `addFin` as before; *fact (2) for
 `𝓩`* `act`, with the same three properties as in `UndefData` for interpretations of `𝓩` in `𝓐`; *fact (3)*
-`pi3_indep`: a theory `ZFC ∪ Tr_𝓑* ∪ l`, `l` a finite list, which proves `d*` only for true `Π⁰₃` sentences
-`d` does not prove `d*` for every true `Π⁰₃` sentence `d` (its set of such `d` is `Σ⁰₃`).  The hypothesis of
+`pi3_indep`: a theory `ZFC ∪ Tr_𝓑* ∪ l`, `l` a finite list, which proves `d*` only for true `Π₃` sentences
+`d` does not prove `d*` for every true `Π₃` sentence `d` (its set of such `d` is `Σ₃`).  The hypothesis of
 Proposition B.10, `∀ a, ZFC ⊢ a* → ℕ ⊨ a`, is an explicit hypothesis of `undefinableZFC_family` and
 `exists_undefinable_ZFC` (internally the field `sound` of `UndefZSound`).  The incompleteness of `ZFC + w*`
 is derived from `first_incompleteness` for the translation `i_{𝓐,𝓩}`.
+
+**`Truth`** (Appendix A; truth in the Grothendieck universe `𝒰`): a set `TrueU` of sentences of `𝓩`
+which is closed under derivations (`sound`), with `a*` true iff `ℕ ⊨ a` (`star`).  This is what
+Corollary A.3 and Examples A.5–A.7 use of `𝒰`.  Two further standard facts are explicit hypotheses
+there: the axioms of `Q` are true in `ℕ` (`hQ`), and `ZFC ⊢ q*` for the axioms `q` of `Q` (`hZQ`).
 
 ## Second incompleteness: what is and is not formalized
 
 In its present form Theorem 5.11 is `second_incompleteness_H` (`Stable/Plain.lean`): for `iAZ : 𝓐 → 𝓩`,
 `F = T^s` `1`-consistent, `H ⊂ 𝓩` deductively closed and containing `ZFC`, with `F ⊢ b` for every
-`b ∈ 𝓑₂` with `iAZ b ∈ H`, and **any** sentence `con ∈ 𝓩` such that `ZFC ∪ {con} ⊢ iAZ (𝒢 (T))`, we have
+`b ∈ Σ̂₂` with `iAZ b ∈ H`, and **any** sentence `con ∈ 𝓩` such that `ZFC ∪ {con} ⊢ iAZ (𝒢 (T))`, we have
 `con ∉ H`.  Applied to `con = Con₁ (T)*`, the hypothesis is equation (5.12).  Corollary 5.13, the
 simplest case, Corollary 5.21 and Theorem 6.9 are proved in the same way.  Theorem A.2
 (`penrose_family`) is deduced from Corollary 5.21, as in the manuscript.  In it the sentence of
@@ -321,7 +335,10 @@ axiom (3) is an arbitrary sentence `pen` of `𝓩`, and `ε` is an arbitrary sen
 of `ε_{T₀}`.  The claims of `ZFC`-provability in its proof are one hypothesis:
 `ZFC ∪ {ε, pen} ⊢ con`, with the same arbitrary `con`.  In the manuscript these are two steps: the
 sentence of axiom (3) implies its instance for `T₀`, and `ε` together with this instance implies
-`Con₁ (T)*`.  The earlier form, for a family with one member, is
+`Con₁ (T)*`.  Corollary A.3 (`corollary_penrose`) is deduced from it, as in the manuscript, with the
+same two hypotheses.  There `𝓗 = T₀^s` is sound for an abstract truth predicate, and axiom (2)
+enters as the hypothesis that `ε` is true.  The set `{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` then consists of
+true sentences, so it is `1`-consistent, by Lemma 6.6 (1).  The earlier form, for a family with one member, is
 `penrose_two_way_delta`.  In it the sentence
 of axiom (3) is `ε → conδ`, for arbitrary sentences `ε` and
 `conδ` in place of `ε_{T₀}` and `Con₁ (δ + ε_{T₀})`.  The two claims of `ZFC`-provability in its
@@ -329,7 +346,7 @@ proof are hypotheses: `ZFC ∪ {ε} ⊢ enum` and, as in Corollary 5.13, `ZFC �
 `enum` in place of `Enum (Sh_R (T₀), δ + ε_{T₀})` and the same arbitrary `con`.  What follows
 describes the earlier form, for a translation; the remarks on (5.12) apply to both.
 
-Theorem 1.1 (`second_incompleteness_sigma`) is stated for a `Σ⁰₂` set `F` of sentences
+Theorem 1.1 (`second_incompleteness_sigma`) is stated for a `Σ₂` set `F` of sentences
 (`IsSigma2Set F`), not for a formula `σ`: the interface `Arith` has no syntax of formulas.  It
 says that some machine presents `F`, by Corollary 3.7, and that the conclusion holds for every
 machine `T` with `T^s = F`.  There are two hypotheses of provability in `ZFC`, for arbitrary
@@ -337,7 +354,7 @@ sentences `con` and `conσ`: `ZFC ∪ {con} ⊢ 𝒢 (T)*` and `ZFC ∪ {conσ} 
 `T = T_σ` of Lemma 5.16, with `con = Con₁ (T_σ)*` and `conσ = Con₁ (σ)*`, the first is (5.12) and
 the second follows from Lemma 5.16.  Corollary 5.17 (`second_incompleteness_sigma_simple`) is
 treated in the same way.  So are Theorem 1.1 and Corollary 5.17 at level `n`
-(`n_second_incompleteness_sigma`, `n_second_incompleteness_sigma_simple`), for a `Σ⁰ₙ₊₁` set `F`
+(`n_second_incompleteness_sigma`, `n_second_incompleteness_sigma_simple`), for a `Σₙ₊₁` set `F`
 (`IsSigmaNSet m F`, `n = m + 1`) and every machine `T` with `T^{s_n} = F`, with `Sndₙ` in place of
 `Con₁`.  Not formalized: Remark 5.22.
 
@@ -376,24 +393,24 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    of an `NSR m` condition proceeds level by level: at level `m+1` it produces a bounded `∃` over the
    list at level `m`, which is a separate (easier) absorption lemma.  Nothing goes wrong, but the
    phrase hides a real induction.
-5. The `Σ⁰_{m+2}` form of "`b` is `T`-`(m+1)`-stable" is `NSR m (compl^m R_base)`, i.e. the matrix
+5. The `Σ_{m+2}` form of "`b` is `T`-`(m+1)`-stable" is `NSR m (compl^m R_base)`, i.e. the matrix
    "`1`-stability of the slice" is negated `m` times, in agreement with the parenthetical "1-stability
    of a slice *or its negation*".
-6. Lemma 4.2's explicit form `∃ u ∀ v̄ γ (u, v̄)` is only used through the `Π⁰₁` instances; the
+6. Lemma 4.2's explicit form `∃ u ∀ v̄ γ (u, v̄)` is only used through the `Π₁` instances; the
    Lean statement of the representability axiom (`reprN`) is correspondingly weaker.
 7. Theorem 1.5 (1), as Proposition 5.5 (1), is used in the proof of Theorem 5.11; in Lean,
    `Arith.not_deriv_G₀` in `second_incompleteness_H`.  For a translation it is `not_derivI_G` for
    the composite translation `j = i ∘ iAZ` in `second_incompleteness`, with
    `Translation.derivI_iff` applied twice.
 8. Changes of the 21 Oct 2026 version, checked against the sources. (a) Theorem 1.6 now fixes a
-   machine `K` computing `i` on `Σ⁰₂` sentences and says `𝒢` is obtained explicitly from `K`; here
+   machine `K` computing `i` on `Σ₂` sentences and says `𝒢` is obtained explicitly from `K`; here
    `first_incompleteness` is the existence statement `∃ G, CompT M G ∧ …`, with `G` obtained by choice
    from the hypothesis `hi : i.IsNTranslation 2`, so the printed statement implies the formal one and
    the constructivity clause is not formalized. (b) The level-`n` machine `Tur^n` now has its last
    argument in `ℕ^n`; this is what `NH : NB M.Code m → ℕ → Option Bool` always had. (c) `Ω^n` is
    stated total computable with `ZFC`-provable properties; `NOmega_compT`, `NOmega_inDB`,
    `decOf_NOmega` are the first three, `ZFC` is out of scope. (d) Definition 2.14 (then numbered 2.15) now says "free
-   variables among `x̄`"; `OneConsistent` quantifies over all `Σ⁰₁` sentences, which is that reading.
+   variables among `x̄`"; `OneConsistent` quantifies over all `Σ₁` sentences, which is that reading.
    (e) The convention on languages (`ZFC` proves the syntax machine total), the fixed choices after
    Lemma 4.1 (Cantor pairing, `β_r`, `D_R`), and the rewritten proof of Lemma 5.9 and of Theorem 1.4
    concern `ZFC`-provability only and change nothing that is formalized.
@@ -415,7 +432,7 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    proved by counting (`exists_undefinable`): the map `X ↦ PA_{j_X,𝓐}` is injective since
    `¬ε_n ∈ PA_{j_X,𝓐} ↔ n ∈ X` (`undefinable_family`), and the arithmetical sets of sentences are
    enumerated by `ℕ` (`arithEnum`, via the machine codes in `IsSigmaNSet`), so Cantor's theorem gives an
-   `X` with `PA_{j_X,𝓐}` and `Q_{j_X,𝓐}` not `Σ⁰ₙ` for any `n`; the print's "not computable from true
+   `X` with `PA_{j_X,𝓐}` and `Q_{j_X,𝓐}` not `Σₙ` for any `n`; the print's "not computable from true
    arithmetic" is a relativized statement outside the interface. (b) `d_n` and `b_{t(n)}` are chosen
    by `Classical.epsilon`, not as least elements; the choice does not matter. (c) The empty conjunction
    and disjunction are `¬(a₀ ∧ ¬a₀)` and `a₀ ∧ ¬a₀` for the fixed true `Δ₀` sentence `a₀`; `ρ_n` (Lean `sN`) is the
@@ -423,7 +440,7 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    `¬⋀ b_k^ℕ ∨ ⋁ ε_m`. (d) The paper's `b_0, b_1, …` is the encoding `e`: `k(b) = e b`, and the
    sentences with code `≤ n` replace `b_0, …, b_n`. (e) `θ_K` is the print's disjunction verbatim; the
    proofs go through the case analysis `thetaK_cases` along `X_K` instead of models. (f) The print's
-   argument "`∀y (y = y ∧ θ(p))` is not in `Σ⁰₂ ∪ Π⁰₂`" is `wrap_theta_not`, from `wrap_sigma2`,
+   argument "`∀y (y = y ∧ θ(p))` is not in `Σ₂ ∪ Π₂`" is `wrap_theta_not`, from `wrap_sigma2`,
    `wrap_pi2` and `Δ₀` closed under subformulas; injectivity from "the first conjunct of the first
    disjunct" is `eq_of_thetaK_eq`. (g) `PA + w_n` incomplete is Theorem 1.6 (3) and (1) for the identity
    translation and a machine enumerating `PA + w_n` (`exists_true_not_deriv`). (h) The `1`- and
@@ -451,8 +468,8 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    theories of arithmetic; `Stable/Plain.lean` and `Stable/NPlain.lean` derive them from the earlier
    modules by the identity translation. Theorems 1.4 and 6.9 take the form with an ambient theory `H`.
    (b) Section 5.2 (readings) and its level-`n` analogue are formalized in `Stable/Readings.lean`,
-   `Stable/ReadingsTranslations.lean` and `Stable/NReadings.lean`, for a computable `P ⊇ 𝓑ₙ`; see "The
-   restructured manuscript" above for the hypothesis that `𝓑ₙ` is computable. (c) In the manuscript the
+   `Stable/ReadingsTranslations.lean` and `Stable/NReadings.lean`, for a computable `P ⊇ Σ̂ₙ`; see "The
+   restructured manuscript" above for the hypothesis that `Σ̂ₙ` is computable. (c) In the manuscript the
    pairing "quantifier by quantifier" of the last paragraph of Section 6.3 is `NSR_and_absorb`: a conjunction at
    one level becomes a disjunction under the negation of the recursion, which is absorbed by
    `NSR_or_absorb`. (d) In that version Theorem A.2 had three
@@ -463,7 +480,7 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
 
 14. The new Appendix A (11 Nov 2026, later the same day). (a) The idealized mathematician asserts
    sentences of set theory. Axiom (3), the Penrose property, is: `ε_T → Con₁ (δ + ε_T)` is in `𝓗`,
-   for every `T`. Here `δ + ε` is the formula saying that `x` is the code of some `b ∈ 𝓑₂` and that
+   for every `T`. Here `δ + ε` is the formula saying that `x` is the code of some `b ∈ Σ̂₂` and that
    `δ` holds of the code of `ε → b*`. In the first version of that day the sentence was
    `ε_T → Con₁ (T⁺)*`, for the machine `T⁺ = Sh_R (T)` of the reading `R = {(a, ε_T → a*)}`. Given
    axiom (1) the two are equivalent. Theorem A.2 has two alternatives: `𝓗` is not stably c.e., or
@@ -475,9 +492,9 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    item 15.
    (b) Not formalized: the example of Remark 5.12 (in Corollary 1.5 the existential hypothesis does
    not suffice), and its use in Remark A.3. They assert provability in `ZFC`. (c) The last paragraph of
-   Remark A.3 is Corollary 1.5 for `H = 𝓗`. (d) `Tplus` is defined under the hypotheses that `𝓑₂` is
+   Remark A.3 is Corollary 1.5 for `H = 𝓗`. (d) `Tplus` is defined under the hypotheses that `Σ̂₂` is
    computable, as in point 1 of "The restructured manuscript", and that `a ↦ (ε → a*)` is computable
-   on `𝓑₂`.
+   on `Σ̂₂`.
 
 15. The 12 Nov 2026 version. No statement changes here. (a) Appendix A now fixes an `ω`-model `𝒰`
    of set theory. "True", "sound" and "defines" refer to `𝒰`, and the appendix holds for every
@@ -488,9 +505,9 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    `reading_second_corollary`. The theory `H` of the corollary is `{z | (ε_{T₀} → z) ∈ 𝓗}`. That it is
    deductively closed and contains `ZFC` is checked in the proof. (c) The map of (5.1) is called
    `Λ` in the manuscript, where `H` is the theory of Theorem 1.4. Here it is still `H`
-   (`Stable/Incompleteness.lean`). (d) Section 1.2 now says that at level `n` the `Σ⁰ₙ₊₁` sentences
-   replace the `Σ⁰₂` sentences in the definition of `𝓑₂`. Theorem 6.9 and
-   `n_second_incompleteness_H` had `𝓑ₙ₊₁` before.
+   (`Stable/Incompleteness.lean`). (d) Section 1.2 now says that at level `n` the `Σₙ₊₁` sentences
+   replace the `Σ₂` sentences in the definition of `Σ̂₂`. Theorem 6.9 and
+   `n_second_incompleteness_H` had `Σ̂ₙ₊₁` before.
 
 16. The 12 Nov 2026 version, later the same day. Appendix B is removed from the manuscript. Its
    two propositions are stated in the new Remark 5.20, with the definition of "arithmetically
@@ -500,16 +517,16 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    here.
 
 17. The latest version of 12 Nov 2026: Section 1.2 is reshuffled. (a) The second incompleteness
-   theorem is now Theorem 1.1, in `Σ⁰₂` language, with the theory `H` as the main actor: `H` is a
+   theorem is now Theorem 1.1, in `Σ₂` language, with the theory `H` as the main actor: `H` is a
    deductively closed theory of set theory containing `ZFC` which admits a `2`-`F`-reading, that
-   is `F` is `Σ⁰₂`-definable and proves the sentences of `H₂ = {b ∈ 𝓑₂ | b* ∈ H}`; if `F` is
-   `1`-consistent then `Con₁ (σ)* ∉ H` for every `Σ⁰₂` formula `σ` defining `F`. This is
+   is `F` is `Σ₂`-definable and proves the sentences of `H₂ = {b ∈ Σ̂₂ | b* ∈ H}`; if `F` is
+   `1`-consistent then `Con₁ (σ)* ∉ H` for every `Σ₂` formula `σ` defining `F`. This is
    `second_incompleteness_sigma`. (b) The former Theorem 1.4, for a theory presented by a machine,
    is Theorem 5.11, with the same statement and the same Lean theorem `second_incompleteness_H`.
-   Theorem 1.1 is deduced from it by the new Lemma 5.16: a `Σ⁰₂` formula `σ` gives a machine
+   Theorem 1.1 is deduced from it by the new Lemma 5.16: a `Σ₂` formula `σ` gives a machine
    `T_σ`, and `ZFC` proves `Con₁ (σ)* ↔ Con₁ (T_σ)*`. (c) The definitions of stable enumeration
    come after Theorem 1.1, and the first incompleteness theorem is Theorem 1.5. (d) New
-   Corollary 5.17 (the simplest case for a `Σ⁰₂` definition, `second_incompleteness_sigma_simple`)
+   Corollary 5.17 (the simplest case for a `Σ₂` definition, `second_incompleteness_sigma_simple`)
    and Remark 5.22 (`H` admits a `2`-reading iff it arises from a stably c.e. system under a
    reading; not formalized). (e) Remark A.3 is removed from the manuscript. (f) The numbers of
    this file and of the sources follow the new numbering, see "The restructured manuscript"; the
@@ -531,7 +548,7 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    5.17 at level `n` as `n_second_incompleteness_sigma_simple` (`Stable/NPlain.lean`); the machine
    of Lemma 5.16 at level `n` is `exists_nmachine_of_isSigmaNSet`, by Corollary 6.3.  As at level
    `1`, the two claims of provability in `ZFC` are hypotheses. (b) Remark 5.14 has a second
-   paragraph: the same example with a formula of `𝓐`, which shows that the restriction to `Σ⁰₂`
+   paragraph: the same example with a formula of `𝓐`, which shows that the restriction to `Σ₂`
    formulas in Theorem 1.1 matters.  Like the first paragraph, it is not formalized. (c) Remark 6.10
    (1) now restricts its claim to `n`-consistency in its usual form, with one free variable, as in
    Salehi–Seraji.  It is about the literature and is not formalized. (d) Proposition 2.4 (5) now
@@ -550,7 +567,7 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    (`compSet_iff_compT_decide`). (d) The proof of Lemma 5.16 gives the reason for
    `ZFC ⊢ Con₁ (σ)* ↔ Con₁ (σ')*`, where `σ'` is `σ` without repeated variables in its prefix: the two
    sentences are logically equivalent.  The machine `T_σ` is `exists_machine_of_isSigma2Set`, for a
-   `Σ⁰₂` set; the equivalence in `ZFC` stays a hypothesis. (e) Section 1.1 defines an "arithmetic
+   `Σ₂` set; the equivalence in `ZFC` stays a hypothesis. (e) Section 1.1 defines an "arithmetic
    theorem" of a set `H` of sentences of `𝓩`: a sentence `a` of `𝓐` with `H ⊢ a*`.  The notation
    `β ⊢ α` for a single sentence `β`, which was not used, is removed. (f) Remark 6.10 (1) cites
    Kreisel's theorem, through Salehi–Seraji, for the fact that `n`-consistency does not imply
@@ -573,7 +590,7 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    lists Remark 2.7, the notes of Remark 3.18, the comparison with experimental logics, two parts
    of Proposition 2.4, the last claim of Theorem 1.5, and the remaining assertions of provability
    in `ZFC`; the rows on `RS` and `trSigma`, the order of the variables at level `n`, the
-   modelling of `Σ⁰ₙ₊₁` sets, and item 7 are corrected. (c) Docstrings are corrected in
+   modelling of `Σₙ₊₁` sets, and item 7 are corrected. (c) Docstrings are corrected in
    `Stable/Machines.lean`, `Stable/Enc.lean`, `Stable/Arith.lean`, `Stable/NStab.lean` and
    `Stable/Penrose.lean`.  No other statement changes. (d) The manuscript after this proofread,
    still of 15 Nov 2026.  No numbers change, and no formalized statement changes.
@@ -590,11 +607,11 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    to `𝒰`.  The family is a set `𝓕 ∈ 𝒰` of theories in the language `𝓩`, with a definition `Δ`
    in `𝒰`: a formula with one free variable.  Formulas with a parameter are gone.  In a sentence,
    "`∀ F ∈ 𝓕 …`" stands for `∀ F, Δ (F) → …`.  For a set `F` of sentences of `𝓩`,
-   `F + ε := {b ∈ 𝓑₂ | (ε → b*) ∈ F}`. (b) Axiom (3), the Penrose property, is one sentence:
+   `F + ε := {b ∈ Σ̂₂ | (ε → b*) ∈ F}`. (b) Axiom (3), the Penrose property, is one sentence:
    `∀ T, ∀ F ∈ 𝓕, ε_T (F) → Con₁ (F + ε_T)`, with the machine a variable, as in Definition
    5.10 (4).  `ZFC` proves that it implies its instance for each `T`.  Before, axiom (3) asked
    for the instances. (c) Theorem A.2 now says only: under axioms (1) and (3), if `T₀` stably
-   enumerates `𝓗`, then `{b ∈ 𝓑₂ | 𝓗 ∪ {ε_{T₀}} ⊢ b*}` is not `1`-consistent.  This is
+   enumerates `𝓗`, then `{b ∈ Σ̂₂ | 𝓗 ∪ {ε_{T₀}} ⊢ b*}` is not `1`-consistent.  This is
    `penrose_family`, unchanged: `pen` stands for the sentence of axiom (3), or for its instance
    for `T₀`, and `hpen` for the claims of `ZFC`-provability.  The former last part is the new
    Corollary A.3: if `𝓗` is *Penrose*, that is satisfies axioms (1)–(3) relative to some family,
@@ -618,6 +635,55 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    `Stable/NPlain.lean` (the map `Shⁿ_R` is `exists_nShadow`), `Stable/NReadings.lean` and
    `Stable/Logic.lean`. (h) In this file: "Status", "Exceptions", the rows of Theorem A.2,
    "Second incompleteness", and the remark on `∨` in "How the paper's objects are modelled".
+23. Release 0.4.10 (22 Nov 2026): the manuscript of 22 November 2026.  No numbers change, and no
+   statement changes here.  The audit is unchanged. (a) Notation.  The manuscript writes `Σₙ`,
+   `Πₙ` throughout for the classes usually written `Σ⁰ₙ`, `Π⁰ₙ`.  The set of Boolean combinations
+   of `Σₙ` sentences and of axioms of `Q`, written `𝓑ₙ` before, is `Σ̂ₙ`.  This file, the sources
+   and the note follow, also in the dated items above.  The note keeps `𝓑` for its own set, the
+   Boolean combinations of `Σ₂` and `Π₂` sentences.  In Section 5.2 an utterance is written
+   `a_𝓛`; in the sources it is `α`. (b) Remark 5.25 no longer states the two propositions on
+   translations.  It cites the note `doc/undefinable.pdf` for them.  So does Remark 2.7, for the
+   translation `j` of Proposition B.7.  The abstract of the note is changed accordingly.
+   (c) Corollary A.3 is stated for a theory `𝓗` in the language of set theory.  Its statement
+   lists the three conditions which make `𝓗` Penrose.  It is still not formalized. (d) The
+   paragraph after Corollary A.3 on a sound, stably computable mathematician is removed, as is
+   the last clause of Remark 5.24.  The other changes are in wording.
+24. Release 0.4.11 (22 Nov 2026): the manuscript of 22 November 2026, later the same day.  New
+   numbers: Section A.2 (examples of Penrose theories), Lemma A.4 and Examples A.5–A.7.
+   (a) Lemma A.4: a set `F` of sentences of `𝓩` with `a* ∈ F` iff `ℕ ⊨ a` is not stably c.e.
+   Example A.5: a sound, deductively closed theory containing `ZFC` which is not stably c.e. is
+   Penrose, for the family of all theories which are not stably c.e.; there the sentence of axiom
+   (3) is logically valid.  Example A.6: `𝓗_ℕ`, that is `ZFC` with true arithmetic, is Penrose for
+   the family of the deductive closure of `ZFC` and of all arithmetically correct theories; there
+   the sentence of axiom (3) is equivalent in `ZFC` to `A*`, for a true sentence `A` of arithmetic.
+   Example A.7: in the family of the theories `𝓗_S`, `S` a set of true sentences of arithmetic, no
+   member is Penrose, by compactness and Corollary A.3. (b) New in Lean: the module
+   `Stable/PenroseExamples.lean`.  Truth in `𝒰` is the structure `Truth`, see "Trusted base".
+   Corollary A.3 is `corollary_penrose`, in the same form as Theorem A.2.  Lemma A.4 is
+   `not_stablyEnum_of_arithCorrect`.  Of the examples, the deductions are formalized
+   (`HN_not_stablyEnum`, `trueU_not_stablyEnum`, `HN_arithCorrect`, `pen_mem_HN`, `HS_compact`,
+   `no_penrose_member`); "Exceptions" lists what is not.  The audit has 68 lines.  No earlier
+   statement changes. (c) The footnote of the Introduction now says that Corollary A.3 is
+   verified with truth in `𝒰` as an abstract predicate, that Lemma A.4 is verified, and that of
+   the examples the deductions are verified.
+25. Release 0.4.12 (22 Nov 2026): the manuscript of 22 November 2026, later again.  No numbers
+   change.  Example A.7 has a new paragraph on how its family is related to that of Example A.6.
+   A set of sentences is arithmetically correct iff it is deductively closed, consistent and
+   contains `𝓗_ℕ` (`arithCorrect_iff`).  A theory `𝓗_S` is arithmetically correct only if it is
+   `𝓗_ℕ` (`HS_arithCorrect_iff`).  So the two families have exactly two common members, the
+   deductive closure of `ZFC` and `𝓗_ℕ`.  No earlier statement changes, and the audit is unchanged.
+26. Release 0.4.13 (22 Nov 2026): Appendix A in terms of Penrose pairs.  No numbers change.
+   (a) The manuscript no longer calls a theory "Penrose".  A *Penrose pair* is a pair `(𝓗, 𝓕)`, of
+   a set `𝓗` of sentences of `𝓩` and a family `𝓕` taken with its definition `Δ`, which satisfies
+   axioms (1)–(3).  Items 22 and 24 above keep the earlier wording: there "`𝓗` is Penrose" means
+   that `(𝓗, 𝓕)` is a Penrose pair for some family `𝓕`.  Theorem A.2 is stated for any set `𝓗` of
+   sentences satisfying axioms (1) and (3), without the mathematician `M`; `penrose_family` always
+   had this form.  Corollary A.3 reads: for a Penrose pair `(𝓗, 𝓕)`, `𝓗` is not stably c.e. or not
+   sound.  Section A.2 is "Examples of Penrose pairs". (b) The closing remark of Example A.7 now
+   holds for any family: the sentence of axiom (3) lies in no member which is sound, stably c.e.,
+   deductively closed and contains `ZFC`.  In particular, if this sentence is true, the deductive
+   closure of `ZFC` with it is not a member.  This is `closure_pen_not_member`, an instance of
+   `corollary_penrose`.  No earlier statement changes, and the audit is unchanged.
 
 ## Conventions used in the sources
 

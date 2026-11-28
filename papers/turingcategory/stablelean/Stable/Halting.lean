@@ -5,7 +5,7 @@ import Stable.Spec
 
 * `Omega : 𝒯 → 𝒯` (Lemma 4.1): `Ω T ∈ 𝒟_𝒯` and `(Ω T)' = T'` for every `T`.
 * `W ⊂ 𝒯 × ℕ × ℕ` (proof of Lemma 4.2): `T` is `Ω T`-decided iff `∃ u ∀ v, (T, u, v) ∈ W`.
-* `sigmaT : 𝒯 → 𝓐` (Lemma 4.2): a total computable map with `σ (T) ∈ Σ⁰₂` and
+* `sigmaT : 𝒯 → 𝓐` (Lemma 4.2): a total computable map with `σ (T) ∈ Σ₂` and
   `ℕ ⊨ σ (T)` iff `T` is `Ω T`-decided; obtained from the representability axiom of `Arith`.
 * `s T := ¬ σ (T)` (Definition 4.3); `ℕ ⊨ s T` iff `T` is not `Ω T`-decided.
 * Stable soundness and completeness (Definition 4.4), `Θ_{D,T}`, Lemma 4.5 and Theorem 4.6

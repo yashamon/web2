@@ -30,12 +30,12 @@ of the sentences `PA_r ∧ Con_{τ_ν}`, `ν ∈ V_n`; and `d_n` is the conjunct
   or a prime constituent of `ζ`, or a sentence `p` with `η* = ζ → p` or `η* = ζ ∧ p` for some
   `η ∈ 𝓑` (in the manuscript `p = η^ω` for an atomic sentence `η`);
 * `ZFC`: a c.e. set of sentences of `𝓩` proving `ζ` and `q*` for each axiom `q` of `Q`;
-* a true sentence `PA_r`; `Σ⁰₃`-definable theories in the language `𝓩` (an abstract type `Def3`), with
+* a true sentence `PA_r`; `Σ₃`-definable theories in the language `𝓩` (an abstract type `Def3`), with
   the definition `baseDef` of `ZFC ∪ Tr_𝓑*` (built from the partial truth definition `Sat_𝓑` of fact
   (1) and `Σ₁`-completeness), closed under adding finitely many sentences; the arithmetized
   completeness theorem for them (fact (2) for the language `𝓩`);
 * fact (3) in the form used: a theory `ZFC ∪ Tr_𝓑* ∪ l`, `l` finite, which proves `d*` only for true
-  `Π⁰₃` sentences `d`, does not prove `d*` for every true `Π⁰₃` sentence `d`.
+  `Π₃` sentences `d`, does not prove `d*` for every true `Π₃` sentence `d`.
 
 The incompleteness of `ZFC + w*` for true `w`, used in the construction, is derived from the
 formalized Theorem 1.5 (`first_incompleteness`) for the translation `i_{𝓐,𝓩}`.
@@ -81,7 +81,7 @@ structure UndefZData (A : Arith M) (Z : Language M) where
   /-- The conjunction of the axioms of a finite fragment of `PA`. -/
   PAr : A.Sent
   PAr_true : A.TrueN PAr
-  /-- `Σ⁰₃`-definable theories `τ` in the language `𝓩`; `tau τ β` is the sentence `τ (⌜β⌝)`. -/
+  /-- `Σ₃`-definable theories `τ` in the language `𝓩`; `tau τ β` is the sentence `τ (⌜β⌝)`. -/
   Def3 : Type
   tau : Def3 → Z.Sent → A.Sent
   /-- The sentence `Con_τ`. -/
@@ -306,7 +306,7 @@ variable {A : Arith M} {Z : Language M} (D : UndefZSound A Z)
 noncomputable def lTp (prev : List (LStage A)) : List Z.Sent :=
   prev.map (fun st => Z.neg (D.star.i st.eps))
 
-/-- `d_ν`: a true `Π⁰₃` sentence with `U⁰_ν ⊬ d_ν*`. -/
+/-- `d_ν`: a true `Π₃` sentence with `U⁰_ν ⊬ d_ν*`. -/
 noncomputable def dPsi (prev : List (LStage A)) (ψ : Z.Sent) : A.Sent :=
   pick A fun d => A.IsPi 3 d ∧ A.TrueN d ∧ ¬ Z.Deriv (D.U0 (ψ :: D.lTp prev)) (D.star.i d)
 
@@ -833,7 +833,7 @@ theorem iT_star_equiv (X : ℕ → Prop) {β : A.Sent} (hβ : A.InB β) :
   (D.iT_equiv_theta X _).trans
     (D.pert.theta_fix (YX X) (fun s hl => D.E_deriv_iff_act_star s.1 hl hβ))
 
-/-- `j = i ∘ i_{𝓐,𝓩}` is computable on `Σ⁰₂` sentences: there `i` replaces each prime constituent `p`
+/-- `j = i ∘ i_{𝓐,𝓩}` is computable on `Σ₂` sentences: there `i` replaces each prime constituent `p`
 of `a*` by `wrap p`. -/
 theorem jT_isN2 (X : ℕ → Prop) : ((D.iT X).comp D.star).IsNTranslation 2 := by
   obtain ⟨T, hT⟩ := D.wrapAll_comp.comp D.star_comp
