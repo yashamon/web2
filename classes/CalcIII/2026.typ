@@ -78,7 +78,7 @@ HW Set 2 for fri
 
 16.4: 1, 2
 
-= Hw set 11 (self reading)
+= Hw set 11 (self reading, not on the exam)
 
 16.5: 1, 2, 21, 22
 16.7: 2,3
