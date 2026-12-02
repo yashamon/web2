@@ -32,3 +32,4 @@ import Stable.NPlain
 import Stable.NReadings
 import Stable.Penrose
 import Stable.PenroseExamples
+import Stable.Noise

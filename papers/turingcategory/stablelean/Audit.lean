@@ -73,3 +73,8 @@ open Stable
 #print axioms Stable.corollary_penrose
 #print axioms Stable.not_stablyEnum_of_arithCorrect
 #print axioms Stable.no_penrose_member
+-- Section A.4: noise
+#print axioms Stable.exists_Dg
+#print axioms Stable.Tplus_Tdiag_Ts
+#print axioms Stable.penrose_noise
+#print axioms Stable.corollary_penrose_noise

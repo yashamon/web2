@@ -1,10 +1,10 @@
 # stablelean — a Lean 4 formalization of *Incompleteness theorems via stable computability*
 
 The manuscript: [turingcategory.pdf](https://yashamon.github.io/web2/papers/turingcategory.pdf).
-Section, theorem and definition numbers below refer to its latest version of 22 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of "Remarks on the manuscript"; labels (`lemma_closure`, …) are given where a number may drift.  The numbers which changed with respect to the version of 10 November 2026 are listed in "The restructured manuscript" below.  With respect to the version of 15 November 2026 the new numbers are Corollary A.3, Section A.2, Lemma A.4 and Examples A.5–A.7.  Notation follows the latest version: `Σₙ` is the class usually written `Σ⁰ₙ`, and `Σ̂ₙ` is the set written `𝓑ₙ` up to release 0.4.9.
+Section, theorem and definition numbers below refer to its latest version of 30 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of "Remarks on the manuscript"; labels (`lemma_closure`, …) are given where a number may drift.  The numbers which changed with respect to the version of 10 November 2026 are listed in "The restructured manuscript" below.  With respect to the version of 15 November 2026 the new numbers are Corollary A.3, Sections A.2–A.4, Lemma A.4 and Examples A.5–A.7.  Section A.2 is "Tying with physics".  Section A.3 has the examples; it was Section A.2 in the version of 22 November.  Section A.4 is on noise.  Notation follows the latest version: `Σₙ` is the class usually written `Σ⁰ₙ`, and `Σ̂ₙ` is the set written `𝓑ₙ` up to release 0.4.9.
 
-Release 0.4.13 (22 November 2026).  Hosted at <https://yashamon.github.io/web2/papers/turingcategory/>:
-this [README](README.md), the archive [stablelean-0.4.13.zip](stablelean-0.4.13.zip), and the files of
+Release 0.4.14 (30 November 2026).  Hosted at <https://yashamon.github.io/web2/papers/turingcategory/>:
+this [README](README.md), the archive [stablelean-0.4.14.zip](stablelean-0.4.14.zip), and the files of
 the archive, unpacked, under `stablelean/`.  To check everything, see "Building and checking".
 
 **Status.** Sections 2–6 are formalized: the category of encoded sets and its computability axioms
@@ -19,6 +19,7 @@ Theorem A.2 (Penrose), that `{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}` is not `1`-
 the same abstract form as the second incompleteness theorem, see "Second incompleteness".
 Corollary A.3 and Lemma A.4 are formalized with truth in the universe `𝒰` as an abstract predicate
 (`Truth`, in `Stable/PenroseExamples.lean`).  Of Examples A.5–A.7 the deductions are formalized.
+Section A.4 (noise) leaves its details to this project: see "Section A.4: relative to an oracle".
 
 **Appendix B is now a note.**  In the manuscript of 12 November 2026 the former Appendix B is
 replaced by Remark 5.25.  Up to 21 November 2026 that remark stated its two propositions and
@@ -66,7 +67,8 @@ halting and Diophantine examples); the comparison with experimental logics after
 notes on re-indexing and dovetailing in Remark 3.18; Remarks 5.14, 5.22 and 5.24; the first
 paragraph of Remark 5.25.  Of Examples A.5–A.7, not formalized: that the families have definitions
 in `𝒰`; that the sentence of axiom (3) is logically valid (Example A.5); and its equivalence in `ZFC`
-with `A*` (Example A.6).  Remarks 5.15 and 6.10 state an
+with `A*` (Example A.6).  For Section A.4 the oracle model is not constructed, see
+"Section A.4: relative to an oracle".  Remarks 5.15 and 6.10 state an
 expectation and facts from the literature.  Of Proposition 2.4, the computability of `Halt` in
 part (2), used only in Example 3.2, and part (4)(c) are not formalized.  The last claim of
 Theorem 1.5, that `𝒢` and a machine computing it are given explicitly, is not formalized:
@@ -109,6 +111,7 @@ five modules.
 | Example A.5 | `HN` = `𝓗_ℕ`, `HS_sound`, `HN_not_stablyEnum`, `trueU_not_stablyEnum`: the two theories are sound and not stably c.e.; the family and the validity of the sentence of axiom (3) are not formalized |
 | Example A.6 | `HN_arithCorrect`; `pen_mem_HN`: `𝓗_ℕ` contains the sentence of axiom (3), given `ZFC ∪ {A*} ⊢ pen` for a true `A`; that the deductive closure of `ZFC` does not contain it is `corollary_penrose` |
 | Example A.7 | `HS` = `𝓗_S`, `HS_compact`, `no_penrose_member`: no `𝓗_S` contains the sentence of axiom (3), when each `𝓗_m`, `m` a finite list, satisfies the hypotheses of `corollary_penrose`; the relation to the family of Example A.6: `arithCorrect_iff`, `HS_arithCorrect_iff`; the last remark: `closure_pen_not_member` |
+| Section A.4 (noise) | Theorem A.2 and Corollary A.3 with the diagram, for an arbitrary model of computation: `penrose_noise`, `corollary_penrose_noise`; `Tdiag` = a machine which stably enumerates the deductive closure of `𝓗 ∪ D*`, `exists_Dg`, `Tdiag_Ts`, `Tplus_Tdiag_Ts` (`Stable/Noise.lean`); the instance for machines with an oracle is described, not constructed, see "Section A.4: relative to an oracle" |
 | Remark A.3 of the versions up to 12 November (now removed), last paragraph | Corollary 5.13 for `H = 𝓗`: `second_incompleteness_H_corollary`; for a reading: `penrose_reading` |
 
 Four points.
@@ -153,14 +156,14 @@ Five commands, the first of which installs Lean's version manager `elan`:
 
 ```
 curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.13.zip
-unzip stablelean-0.4.13.zip && cd stablelean
+curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.14.zip
+unzip stablelean-0.4.14.zip && cd stablelean
 lake build                 # the whole library, kernel-checked (about a minute)
-lake env lean Audit.lean   # the axioms of the 68 headline statements
+lake env lean Audit.lean   # the axioms of the 72 headline statements
 ```
 
-On Windows, `tar -xf stablelean-0.4.13.zip` unpacks the archive.  The build prints no warning.  The
-audit prints 68 lines, one for each headline statement, all of the form
+On Windows, `tar -xf stablelean-0.4.14.zip` unpacks the archive.  The build prints no warning.  The
+audit prints 72 lines, one for each headline statement, all of the form
 
 ```
 'Stable.stable_halting' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -215,10 +218,11 @@ cd model && lake exe cache get && lake build
 | `Stable/NReadings.lean` | Section 6.3, readings at level `n`. `NSR_and_absorb` (conjunction of two `Σ_{m+2}` conditions), `IsNReadingOn`, `IsNReading`, `exists_nShadow`, `NShadow` = `Shⁿ_R`, `n_corollary_readingfirst`, `n_corollary_readingsecond`. |
 | `Stable/Penrose.lean` | Appendix A. `penrose_conditional` (the deduction of Theorem A.2 from Theorem 5.11), `isReadingOn_graph` (the graph of a map computable on `P` is a reading), `Tplus` = the machine `Sh_R (T₀)` of the proof of Theorem A.2, `Tplus_Ts`, `Tplus_Ts_closed`, **Theorem A.2**: `penrose_family`; for a family with one member: `penrose_two_way_delta`; with `Con₁ (Sh_R (T₀))*` in axiom (3): `penrose_two_way`. |
 | `Stable/PenroseExamples.lean` | Appendix A, continued. `Truth` (truth in `𝒰`: closed under derivations, `a*` true iff `ℕ ⊨ a`); **Corollary A.3** `corollary_penrose`; **Lemma A.4** `not_stablyEnum_of_arithCorrect`; `HS` = `𝓗_S`, `HN` = `𝓗_ℕ`, `HS_sound`, `HN_arithCorrect`, `HN_not_stablyEnum`, `trueU_not_stablyEnum` (Example A.5); `pen_mem_HN` (Example A.6); `HS_compact`, `no_penrose_member`, `arithCorrect_iff`, `HS_arithCorrect_iff`, `closure_pen_not_member` (Example A.7). |
+| `Stable/Noise.lean` | Section A.4. `RD`, `SR_RD_iff`, `exists_Dg`, `Tdiag` = a total computable `𝒯 → 𝒯` whose value at `T` stably enumerates the deductive closure of `T^s ∪ Dz`, for `Dz` computable in the model; `Tdiag_Ts`, `Tdiag_closed`, `Tplus_Tdiag_Ts`; **Theorem A.2 with the diagram** `penrose_noise`; **Corollary A.3 with the diagram** `corollary_penrose_noise`. |
 | `model/StableModel/Basic.lean` | `StableModel.mathlibModel : Stable.TuringModel` from `Nat.Partrec.Code` (`run := evaln`, `eval` the `Option`-valued `Code.eval`, `code := encode`, `pair := Nat.pair`); every field proved from Mathlib (`Nat.Partrec.prec`, `rfind`, `Partrec.cond`, `primrec_evaln`, `eval_part`, `smn`, …). |
 | `Audit.lean` | `#print axioms` for the headline statements. |
 
-Statistics: 34 files, ≈ 11 400 lines, ≈ 840 theorems (plus 280 lines for the Mathlib model).
+Statistics: 35 files, ≈ 11 600 lines, ≈ 850 theorems (plus 280 lines for the Mathlib model).
 
 ## How the paper's objects are modelled
 
@@ -322,6 +326,48 @@ is derived from `first_incompleteness` for the translation `i_{𝓐,𝓩}`.
 which is closed under derivations (`sound`), with `a*` true iff `ℕ ⊨ a` (`star`).  This is what
 Corollary A.3 and Examples A.5–A.7 use of `𝒰`.  Two further standard facts are explicit hypotheses
 there: the axioms of `Q` are true in `ℕ` (`hQ`), and `ZFC ⊢ q*` for the axioms `q` of `Q` (`hZQ`).
+
+## Section A.4: relative to an oracle
+
+Section A.4 of the manuscript is about a source of true noise.  Let `Ξ ⊂ ℕ` be its record, and `D`
+its diagram: the sentences which say, for each `n`, whether `n ∈ Ξ`.  The section says that
+Theorem A.2 and Corollary A.3 hold relative to the noise, and leaves the details to this project.
+They are as follows.
+
+**The instance.**  All theorems here are proved for an arbitrary `M : TuringModel`, an arbitrary
+`A : Arith M`, an arbitrary language `Z` and an arbitrary set `ZFC` of sentences of `Z`.  The
+statements relative to the noise are the instances with:
+
+* `M`: Turing machines with oracle `Ξ`.  A map is computable in `M` iff it is computable from `Ξ`.
+* `A`: the language `𝓐` with a predicate symbol for `Ξ`; `A.TrueN` is truth in `(ℕ, Ξ)`, and `A.Q`
+  is `Q ∪ D`.  So `1`-consistency in `A` asks that the theory proves `Q ∪ D`.
+* `Z`: the language `𝓩` with a constant symbol for `Ξ`; `iAZ` is the standard interpretation, with
+  the predicate read through the constant.
+* `Dz`: the diagram read in set theory, `D* = {d* | d ∈ D}`.  It is computable in `M`.
+
+**What is verified** (`Stable/Noise.lean`).  The mathematician is not asked to know the outcomes,
+so `𝓗 = T₀^s` need not contain `D*`.  For a set `Dz` of sentences of `Z` which is computable in `M`:
+there is a total computable map `T ↦ Dg (T)` s.t. `Dg (T)` stably enumerates the deductive closure
+of `T^s ∪ Dz` (`exists_Dg`, `Tdiag`).  `penrose_noise` is Theorem A.2 with the diagram: if `T₀`
+stably enumerates `𝓗 ⊇ ZFC`, and `𝓗` contains the sentence of axiom (3), then
+`{b ∈ Σ̂₂ | 𝓗 ∪ Dz ∪ {ε} ⊢ b*}` is not `1`-consistent (this set is `((Dg T₀)⁺)^s`, by
+`Tplus_Tdiag_Ts`).  `corollary_penrose_noise` is Corollary A.3 with the diagram: if moreover `𝓗`
+is sound and the sentences of `Dz` are true, then `𝓗` does not contain the sentence of axiom (3).
+Both are `penrose_family` and `corollary_penrose` for the machine `Dg (T₀)`, with `ZFC ∪ Dz` in
+place of `ZFC`.  The claims of `ZFC`-provability are hypotheses (`hcon`, `hpen`), as in
+`penrose_family`; in the instance they are claims about all subsets of `ω`, applied to the constant.
+
+**What is not verified.**  That the instance exists.  That is: that Turing machines with oracle
+`Ξ` satisfy the fields of `TuringModel`, and that arithmetic with a predicate for `Ξ`, with
+`Q ∪ D`, satisfies the fields of `Arith`.  These are classical facts: computability relative to
+an oracle has a universal machine and the s-m-n property; relations computable from `Ξ` are
+represented in `(ℕ, Ξ)`; the truth of a bounded sentence is decidable from `Ξ`; and `Q ∪ D`
+proves the true bounded sentences and refutes the false ones.  The package `model/` discharges
+`TuringModel` for Mathlib's partial recursive functions only, with no oracle.
+
+**The route.**  The manuscript sketches the statement through Corollary 5.21, with the relation
+`R' = {(z, ε ∧ d → z)}`, `d` a finite conjunction of sentences of `D*`.  Here the diagram is added
+to the theory instead, through the machine `Dg (T₀)`.  The set in the conclusion is the same.
 
 ## Second incompleteness: what is and is not formalized
 
@@ -684,6 +730,17 @@ Theorem 5.11 came out of subsequent proofreading and is consistent with what is 
    deductively closed and contains `ZFC`.  In particular, if this sentence is true, the deductive
    closure of `ZFC` with it is not a member.  This is `closure_pen_not_member`, an instance of
    `corollary_penrose`.  No earlier statement changes, and the audit is unchanged.
+27. Release 0.4.14 (30 Nov 2026): Section A.4 on noise.  No statement number changes.  (a) Since
+   26 Nov the appendix has a Section A.2, "Tying with physics"; the examples are now Section A.3.
+   Item 26 above keeps the earlier number. (b) The new Section A.4, "Noise", has no numbered
+   statement.  It says: a source of true noise is itself not computable, in the sense that its
+   record is not; and the arguments relativize to the record `Ξ` as an oracle, so that a sound
+   mathematician who asserts axiom (3) relative to the noise is not stably enumerated by any machine
+   with oracle `Ξ`.  It leaves the details to this project. (c) They are in the new module
+   `Stable/Noise.lean` and in "Section A.4: relative to an oracle" above: `penrose_noise` and
+   `corollary_penrose_noise` are Theorem A.2 and Corollary A.3 with the diagram, for an arbitrary
+   model; the instance for machines with an oracle is described and not constructed.  The
+   footnote of the Introduction says so.  The audit has 72 lines.  No earlier statement changes.
 
 ## Conventions used in the sources
 

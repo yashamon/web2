@@ -167,9 +167,9 @@
 <body>
 <h1 id="stablelean--a-lean-4-formalization-of-incompleteness-theorems-via-stable-computability">stablelean — a Lean 4 formalization of <em>Incompleteness theorems via stable computability</em></h1>
 <p>The manuscript: <a href="https://yashamon.github.io/web2/papers/turingcategory.pdf">turingcategory.pdf</a>.
-Section, theorem and definition numbers below refer to its latest version of 22 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of “Remarks on the manuscript”; labels (<code>lemma_closure</code>, …) are given where a number may drift. The numbers which changed with respect to the version of 10 November 2026 are listed in “The restructured manuscript” below. With respect to the version of 15 November 2026 the new numbers are Corollary A.3, Section A.2, Lemma A.4 and Examples A.5–A.7. Notation follows the latest version: <code>Σₙ</code> is the class usually written <code>Σ⁰ₙ</code>, and <code>Σ̂ₙ</code> is the set written <code>𝓑ₙ</code> up to release 0.4.9.</p>
-<p>Release 0.4.13 (22 November 2026). Hosted at <a href="https://yashamon.github.io/web2/papers/turingcategory/">https://yashamon.github.io/web2/papers/turingcategory/</a>:
-this <a href="README.md">README</a>, the archive <a href="stablelean-0.4.13.zip">stablelean-0.4.13.zip</a>, and the files of
+Section, theorem and definition numbers below refer to its latest version of 30 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of “Remarks on the manuscript”; labels (<code>lemma_closure</code>, …) are given where a number may drift. The numbers which changed with respect to the version of 10 November 2026 are listed in “The restructured manuscript” below. With respect to the version of 15 November 2026 the new numbers are Corollary A.3, Sections A.2–A.4, Lemma A.4 and Examples A.5–A.7. Section A.2 is “Tying with physics”. Section A.3 has the examples; it was Section A.2 in the version of 22 November. Section A.4 is on noise. Notation follows the latest version: <code>Σₙ</code> is the class usually written <code>Σ⁰ₙ</code>, and <code>Σ̂ₙ</code> is the set written <code>𝓑ₙ</code> up to release 0.4.9.</p>
+<p>Release 0.4.14 (30 November 2026). Hosted at <a href="https://yashamon.github.io/web2/papers/turingcategory/">https://yashamon.github.io/web2/papers/turingcategory/</a>:
+this <a href="README.md">README</a>, the archive <a href="stablelean-0.4.14.zip">stablelean-0.4.14.zip</a>, and the files of
 the archive, unpacked, under <code>stablelean/</code>. To check everything, see “Building and checking”.</p>
 <p><strong>Status.</strong> Sections 2–6 are formalized: the category of encoded sets and its computability axioms
 (Section 2.1), first order theories and translations (2.2), stability, decision maps and the
@@ -182,7 +182,8 @@ Theorem 5.11.
 Theorem A.2 (Penrose), that <code>{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}</code> is not <code>1</code>-consistent, is formalized in
 the same abstract form as the second incompleteness theorem, see “Second incompleteness”.
 Corollary A.3 and Lemma A.4 are formalized with truth in the universe <code>𝒰</code> as an abstract predicate
-(<code>Truth</code>, in <code>Stable/PenroseExamples.lean</code>). Of Examples A.5–A.7 the deductions are formalized.</p>
+(<code>Truth</code>, in <code>Stable/PenroseExamples.lean</code>). Of Examples A.5–A.7 the deductions are formalized.
+Section A.4 (noise) leaves its details to this project: see “Section A.4: relative to an oracle”.</p>
 <p><strong>Appendix B is now a note.</strong> In the manuscript of 12 November 2026 the former Appendix B is
 replaced by Remark 5.25. Up to 21 November 2026 that remark stated its two propositions and
 referred here for the proofs. It now cites the note for both. The
@@ -227,7 +228,8 @@ halting and Diophantine examples); the comparison with experimental logics after
 notes on re-indexing and dovetailing in Remark 3.18; Remarks 5.14, 5.22 and 5.24; the first
 paragraph of Remark 5.25. Of Examples A.5–A.7, not formalized: that the families have definitions
 in <code>𝒰</code>; that the sentence of axiom (3) is logically valid (Example A.5); and its equivalence in <code>ZFC</code>
-with <code>A*</code> (Example A.6). Remarks 5.15 and 6.10 state an
+with <code>A*</code> (Example A.6). For Section A.4 the oracle model is not constructed, see
+“Section A.4: relative to an oracle”. Remarks 5.15 and 6.10 state an
 expectation and facts from the literature. Of Proposition 2.4, the computability of <code>Halt</code> in
 part (2), used only in Example 3.2, and part (4)(c) are not formalized. The last claim of
 Theorem 1.5, that <code>𝒢</code> and a machine computing it are given explicitly, is not formalized:
@@ -349,6 +351,10 @@ five modules.</p>
 <td><code>HS</code> = <code>𝓗_S</code>, <code>HS_compact</code>, <code>no_penrose_member</code>: no <code>𝓗_S</code> contains the sentence of axiom (3), when each <code>𝓗_m</code>, <code>m</code> a finite list, satisfies the hypotheses of <code>corollary_penrose</code>; the relation to the family of Example A.6: <code>arithCorrect_iff</code>, <code>HS_arithCorrect_iff</code>; the last remark: <code>closure_pen_not_member</code></td>
 </tr>
 <tr class="even">
+<td>Section A.4 (noise)</td>
+<td>Theorem A.2 and Corollary A.3 with the diagram, for an arbitrary model of computation: <code>penrose_noise</code>, <code>corollary_penrose_noise</code>; <code>Tdiag</code> = a machine which stably enumerates the deductive closure of <code>𝓗 ∪ D*</code>, <code>exists_Dg</code>, <code>Tdiag_Ts</code>, <code>Tplus_Tdiag_Ts</code> (<code>Stable/Noise.lean</code>); the instance for machines with an oracle is described, not constructed, see “Section A.4: relative to an oracle”</td>
+</tr>
+<tr class="odd">
 <td>Remark A.3 of the versions up to 12 November (now removed), last paragraph</td>
 <td>Corollary 5.13 for <code>H = 𝓗</code>: <code>second_incompleteness_H_corollary</code>; for a reading: <code>penrose_reading</code></td>
 </tr>
@@ -391,12 +397,12 @@ see above. Remark A.3 was removed.</p>
 <p>Lean 4.35.0 (pinned by <code>lean-toolchain</code>), no dependencies: core Lean only, no Mathlib, no Batteries.
 Five commands, the first of which installs Lean’s version manager <code>elan</code>:</p>
 <pre><code>curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.13.zip
-unzip stablelean-0.4.13.zip &amp;&amp; cd stablelean
+curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.14.zip
+unzip stablelean-0.4.14.zip &amp;&amp; cd stablelean
 lake build                 # the whole library, kernel-checked (about a minute)
-lake env lean Audit.lean   # the axioms of the 68 headline statements</code></pre>
-<p>On Windows, <code>tar -xf stablelean-0.4.13.zip</code> unpacks the archive. The build prints no warning. The
-audit prints 68 lines, one for each headline statement, all of the form</p>
+lake env lean Audit.lean   # the axioms of the 72 headline statements</code></pre>
+<p>On Windows, <code>tar -xf stablelean-0.4.14.zip</code> unpacks the archive. The build prints no warning. The
+audit prints 72 lines, one for each headline statement, all of the form</p>
 <pre><code>&#39;Stable.stable_halting&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
 <p>So no headline statement depends on <code>sorryAx</code> (an incomplete proof), on an <code>axiom</code> declared by this
 project (there is none), or on <code>Lean.ofReduceBool</code> (trust in the compiler). The workflow
@@ -547,16 +553,20 @@ Its build prints the axioms of <code>StableModel.mathlibModel</code>:</p>
 <td>Appendix A, continued. <code>Truth</code> (truth in <code>𝒰</code>: closed under derivations, <code>a*</code> true iff <code>ℕ ⊨ a</code>); <strong>Corollary A.3</strong> <code>corollary_penrose</code>; <strong>Lemma A.4</strong> <code>not_stablyEnum_of_arithCorrect</code>; <code>HS</code> = <code>𝓗_S</code>, <code>HN</code> = <code>𝓗_ℕ</code>, <code>HS_sound</code>, <code>HN_arithCorrect</code>, <code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code> (Example A.5); <code>pen_mem_HN</code> (Example A.6); <code>HS_compact</code>, <code>no_penrose_member</code>, <code>arithCorrect_iff</code>, <code>HS_arithCorrect_iff</code>, <code>closure_pen_not_member</code> (Example A.7).</td>
 </tr>
 <tr class="even">
+<td><code>Stable/Noise.lean</code></td>
+<td>Section A.4. <code>RD</code>, <code>SR_RD_iff</code>, <code>exists_Dg</code>, <code>Tdiag</code> = a total computable <code>𝒯 → 𝒯</code> whose value at <code>T</code> stably enumerates the deductive closure of <code>T^s ∪ Dz</code>, for <code>Dz</code> computable in the model; <code>Tdiag_Ts</code>, <code>Tdiag_closed</code>, <code>Tplus_Tdiag_Ts</code>; <strong>Theorem A.2 with the diagram</strong> <code>penrose_noise</code>; <strong>Corollary A.3 with the diagram</strong> <code>corollary_penrose_noise</code>.</td>
+</tr>
+<tr class="odd">
 <td><code>model/StableModel/Basic.lean</code></td>
 <td><code>StableModel.mathlibModel : Stable.TuringModel</code> from <code>Nat.Partrec.Code</code> (<code>run := evaln</code>, <code>eval</code> the <code>Option</code>-valued <code>Code.eval</code>, <code>code := encode</code>, <code>pair := Nat.pair</code>); every field proved from Mathlib (<code>Nat.Partrec.prec</code>, <code>rfind</code>, <code>Partrec.cond</code>, <code>primrec_evaln</code>, <code>eval_part</code>, <code>smn</code>, …).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Audit.lean</code></td>
 <td><code>#print axioms</code> for the headline statements.</td>
 </tr>
 </tbody>
 </table>
-<p>Statistics: 34 files, ≈ 11 400 lines, ≈ 840 theorems (plus 280 lines for the Mathlib model).</p>
+<p>Statistics: 35 files, ≈ 11 600 lines, ≈ 850 theorems (plus 280 lines for the Mathlib model).</p>
 <h2 id="how-the-papers-objects-are-modelled">How the paper’s objects are modelled</h2>
 <ul>
 <li>A partial map <code>f : A → B</code> is <code>f : A → Option B</code>; <code>none</code> is “undefined”. <code>{±}</code> is <code>Bool</code>, <code>+ = true</code>.</li>
@@ -652,6 +662,43 @@ is derived from <code>first_incompleteness</code> for the translation <code>i_{�
 which is closed under derivations (<code>sound</code>), with <code>a*</code> true iff <code>ℕ ⊨ a</code> (<code>star</code>). This is what
 Corollary A.3 and Examples A.5–A.7 use of <code>𝒰</code>. Two further standard facts are explicit hypotheses
 there: the axioms of <code>Q</code> are true in <code>ℕ</code> (<code>hQ</code>), and <code>ZFC ⊢ q*</code> for the axioms <code>q</code> of <code>Q</code> (<code>hZQ</code>).</p>
+<h2 id="section-a4-relative-to-an-oracle">Section A.4: relative to an oracle</h2>
+<p>Section A.4 of the manuscript is about a source of true noise. Let <code>Ξ ⊂ ℕ</code> be its record, and <code>D</code>
+its diagram: the sentences which say, for each <code>n</code>, whether <code>n ∈ Ξ</code>. The section says that
+Theorem A.2 and Corollary A.3 hold relative to the noise, and leaves the details to this project.
+They are as follows.</p>
+<p><strong>The instance.</strong> All theorems here are proved for an arbitrary <code>M : TuringModel</code>, an arbitrary
+<code>A : Arith M</code>, an arbitrary language <code>Z</code> and an arbitrary set <code>ZFC</code> of sentences of <code>Z</code>. The
+statements relative to the noise are the instances with:</p>
+<ul>
+<li><code>M</code>: Turing machines with oracle <code>Ξ</code>. A map is computable in <code>M</code> iff it is computable from <code>Ξ</code>.</li>
+<li><code>A</code>: the language <code>𝓐</code> with a predicate symbol for <code>Ξ</code>; <code>A.TrueN</code> is truth in <code>(ℕ, Ξ)</code>, and <code>A.Q</code>
+is <code>Q ∪ D</code>. So <code>1</code>-consistency in <code>A</code> asks that the theory proves <code>Q ∪ D</code>.</li>
+<li><code>Z</code>: the language <code>𝓩</code> with a constant symbol for <code>Ξ</code>; <code>iAZ</code> is the standard interpretation, with
+the predicate read through the constant.</li>
+<li><code>Dz</code>: the diagram read in set theory, <code>D* = {d* | d ∈ D}</code>. It is computable in <code>M</code>.</li>
+</ul>
+<p><strong>What is verified</strong> (<code>Stable/Noise.lean</code>). The mathematician is not asked to know the outcomes,
+so <code>𝓗 = T₀^s</code> need not contain <code>D*</code>. For a set <code>Dz</code> of sentences of <code>Z</code> which is computable in <code>M</code>:
+there is a total computable map <code>T ↦ Dg (T)</code> s.t. <code>Dg (T)</code> stably enumerates the deductive closure
+of <code>T^s ∪ Dz</code> (<code>exists_Dg</code>, <code>Tdiag</code>). <code>penrose_noise</code> is Theorem A.2 with the diagram: if <code>T₀</code>
+stably enumerates <code>𝓗 ⊇ ZFC</code>, and <code>𝓗</code> contains the sentence of axiom (3), then
+<code>{b ∈ Σ̂₂ | 𝓗 ∪ Dz ∪ {ε} ⊢ b*}</code> is not <code>1</code>-consistent (this set is <code>((Dg T₀)⁺)^s</code>, by
+<code>Tplus_Tdiag_Ts</code>). <code>corollary_penrose_noise</code> is Corollary A.3 with the diagram: if moreover <code>𝓗</code>
+is sound and the sentences of <code>Dz</code> are true, then <code>𝓗</code> does not contain the sentence of axiom (3).
+Both are <code>penrose_family</code> and <code>corollary_penrose</code> for the machine <code>Dg (T₀)</code>, with <code>ZFC ∪ Dz</code> in
+place of <code>ZFC</code>. The claims of <code>ZFC</code>-provability are hypotheses (<code>hcon</code>, <code>hpen</code>), as in
+<code>penrose_family</code>; in the instance they are claims about all subsets of <code>ω</code>, applied to the constant.</p>
+<p><strong>What is not verified.</strong> That the instance exists. That is: that Turing machines with oracle
+<code>Ξ</code> satisfy the fields of <code>TuringModel</code>, and that arithmetic with a predicate for <code>Ξ</code>, with
+<code>Q ∪ D</code>, satisfies the fields of <code>Arith</code>. These are classical facts: computability relative to
+an oracle has a universal machine and the s-m-n property; relations computable from <code>Ξ</code> are
+represented in <code>(ℕ, Ξ)</code>; the truth of a bounded sentence is decidable from <code>Ξ</code>; and <code>Q ∪ D</code>
+proves the true bounded sentences and refutes the false ones. The package <code>model/</code> discharges
+<code>TuringModel</code> for Mathlib’s partial recursive functions only, with no oracle.</p>
+<p><strong>The route.</strong> The manuscript sketches the statement through Corollary 5.21, with the relation
+<code>R' = {(z, ε ∧ d → z)}</code>, <code>d</code> a finite conjunction of sentences of <code>D*</code>. Here the diagram is added
+to the theory instead, through the machine <code>Dg (T₀)</code>. The set in the conclusion is the same.</p>
 <h2 id="second-incompleteness-what-is-and-is-not-formalized">Second incompleteness: what is and is not formalized</h2>
 <p>In its present form Theorem 5.11 is <code>second_incompleteness_H</code> (<code>Stable/Plain.lean</code>): for <code>iAZ : 𝓐 → 𝓩</code>,
 <code>F = T^s</code> <code>1</code>-consistent, <code>H ⊂ 𝓩</code> deductively closed and containing <code>ZFC</code>, with <code>F ⊢ b</code> for every
@@ -1000,6 +1047,17 @@ holds for any family: the sentence of axiom (3) lies in no member which is sound
 deductively closed and contains <code>ZFC</code>. In particular, if this sentence is true, the deductive
 closure of <code>ZFC</code> with it is not a member. This is <code>closure_pen_not_member</code>, an instance of
 <code>corollary_penrose</code>. No earlier statement changes, and the audit is unchanged.</p></li>
+<li><p>Release 0.4.14 (30 Nov 2026): Section A.4 on noise. No statement number changes. (a) Since
+26 Nov the appendix has a Section A.2, “Tying with physics”; the examples are now Section A.3.
+Item 26 above keeps the earlier number. (b) The new Section A.4, “Noise”, has no numbered
+statement. It says: a source of true noise is itself not computable, in the sense that its
+record is not; and the arguments relativize to the record <code>Ξ</code> as an oracle, so that a sound
+mathematician who asserts axiom (3) relative to the noise is not stably enumerated by any machine
+with oracle <code>Ξ</code>. It leaves the details to this project. (c) They are in the new module
+<code>Stable/Noise.lean</code> and in “Section A.4: relative to an oracle” above: <code>penrose_noise</code> and
+<code>corollary_penrose_noise</code> are Theorem A.2 and Corollary A.3 with the diagram, for an arbitrary
+model; the instance for machines with an oracle is described and not constructed. The
+footnote of the Introduction says so. The audit has 72 lines. No earlier statement changes.</p></li>
 </ol>
 <h2 id="conventions-used-in-the-sources">Conventions used in the sources</h2>
 <p>See <code>CONVENTIONS.md</code> (toolchain, core-Lean idioms, pitfalls recorded during the development).</p>

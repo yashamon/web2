@@ -50,3 +50,13 @@ import SgoZeroWit
 import SgoBisim
 import SgoBisimThm
 import SgoGoMin
+import SgoLife
+import SgoLifeEx
+import SgoSolo
+import SgoMate
+import SgoMateQ
+import SgoMateZ
+import SgoDeco
+import SgoScore
+import SgoSite
+import SgoAliveG

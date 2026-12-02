@@ -3,10 +3,12 @@
 The manuscript: [sgo.pdf](https://yashamon.github.io/web2/papers/sgo.pdf).
 Section, theorem and definition numbers below refer to it.
 
-Play SGo in the browser: [SGo Arena](https://claude.ai/artifact/SVrxvsBVMGSEYUu9ZyJyrw).
-Its opponents are the self-play networks of Section 2.1 (9×9, generations 1 to
-48) and the Monte Carlo agents, with their ladder ratings; it also has an
-illustrated rules sheet and play against a person online.
+Play SGo: [redstonego.org](https://redstonego.org). Its opponents are self-play
+networks as in Section 2.1 and Monte Carlo agents; it has an illustrated rules
+sheet and play against a person online. The game played there adds three rules
+to the paper's: a suicide clause at a conflict, decoherence, and checkmate.
+Release 1.7 formalizes its checkmate rule: [The game's rules:
+checkmate](#the-games-rules-checkmate).
 
 The sequential-game layer is the paper's `def_sequential` (Definition 4.3): a
 game is presented by its cores, its states are `C(G) × Z₂ × Z₃` — here
@@ -80,16 +82,23 @@ STATUS: COMPLETE. All results below are fully proved, sorry-free, in Lean
   clause of the main theorem (6.3): every element of ℕ ⊔ {∞} lies in the
   radius spectrum of Go (`SgoThm.go_radius_spectrum_full` is the same
   clause with the minimality as an explicit hypothesis).
+- `SgoDeco.noRobZ_app`, `SgoScore.mate_safe` (release 1.7) — the checkmate
+  rule of the game as played on the site never robs the defender: a stone
+  he could keep lies in a zone the count gives him, and a checkmate never
+  takes a win he could still secure. On a board of any size, q-stones
+  included, under the site's turns (its suicide clause and decoherence).
+  See [The game's rules: checkmate](#the-games-rules-checkmate).
 
 Axiom footprint of every theorem above: `[propext, Classical.choice,
-Quot.sound]` — the standard trio. No `sorryAx` (no incomplete proof) and no
+Quot.sound]` — the standard trio (seven auxiliary lines of release 1.7, the
+life examples and checkers, need only part of it). No `sorryAx` (no incomplete proof) and no
 `Lean.ofReduceBool` (no `native_decide`, i.e. no trust in the compiler) in
 their dependency cones.
 
-Release 1.6. Hosted at
+Release 1.7. Hosted at
 <https://yashamon.github.io/web2/papers/sgoleanformalization/> — the files
 below, this [README](README.md), and the archive
-[sgoleanformalization-1.6.zip](sgoleanformalization-1.6.zip). (Release 1.0
+[sgoleanformalization-1.7.zip](sgoleanformalization-1.7.zip). (Release 1.0
 carried the main theorem and the one-stage lemma; 1.1 added `lem_symmetric`
 and `lem_dynamics`; 1.2 added `thm_zero`, `lem_familysymmetric` and
 `lem_universal`, with the sequential-game layer as the paper's def_sequential;
@@ -103,20 +112,26 @@ capture, with the notions of def_trapped without a turn — statement audit
 item 14; 1.6 formalizes the game exactly as printed in the paper's
 `reduce2` branch: the stone placement rule of Section 2.3 with its rule
 (2), and def_captured in the printed numbering, Conditions 1–5 — items 14
-and 15. Releases 1.5 and 1.4, with a q-stone at every conflict, stay
-available as [sgoleanformalization-1.5.zip](sgoleanformalization-1.5.zip)
-and [sgoleanformalization-1.4.zip](sgoleanformalization-1.4.zip).)
+and 15; 1.7 adds the checkmate rule of the game as played on the site,
+which the paper does not have: life and its converse, the count's
+no-robbery theorem with q-stones, clean zones and decoherence, the score,
+and the site's turn and alive-set computation as functions the kernel runs.
+The paper's part is unchanged from 1.6. Release 1.6 stays available as
+[sgoleanformalization-1.6.zip](sgoleanformalization-1.6.zip); releases 1.5
+and 1.4, with a q-stone at every conflict, as
+[sgoleanformalization-1.5.zip](sgoleanformalization-1.5.zip) and
+[sgoleanformalization-1.4.zip](sgoleanformalization-1.4.zip).)
 
 ## Verifying this development
 
 Four commands; no dependency beyond Lean itself:
 
     curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-    curl -LO https://yashamon.github.io/web2/papers/sgoleanformalization/sgoleanformalization-1.6.zip
-    unzip sgoleanformalization-1.6.zip && cd sgoleanformalization
-    lake build          # kernel-checks the complete chain (lean-toolchain pins v4.15.0; ~2 min)
+    curl -LO https://yashamon.github.io/web2/papers/sgoleanformalization/sgoleanformalization-1.7.zip
+    unzip sgoleanformalization-1.7.zip && cd sgoleanformalization
+    lake build          # kernel-checks the complete chain (lean-toolchain pins v4.15.0; ~3 min)
 
-On Windows, `tar -xf sgoleanformalization-1.6.zip` unpacks the archive in
+On Windows, `tar -xf sgoleanformalization-1.7.zip` unpacks the archive in
 place (PowerShell's Extract-All wraps it in a second folder of the same
 name, and `lake build` then finds no lakefile); on Linux use `unzip`, GNU
 tar not reading zip archives.
@@ -125,7 +140,9 @@ Then the axiom certificate:
 
     lake env lean Audit.lean
 
-Expected output, exactly these fifteen lines:
+Expected output, exactly these fifty-eight lines. The first fifteen are the
+paper's theorems; the other forty-three are the checkmate rule of the game
+(release 1.7):
 
     'lem_onestage_final' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SgoThm.thm52' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -142,10 +159,53 @@ Expected output, exactly these fifteen lines:
     'SgoThm.go_radius_spectrum_full' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SgoGoMin.go_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SgoGoMin.go_radius_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoLife.alive_white_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoLife.alive_white_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoLife.alive_black_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoLife.aliveB_sound' depends on axioms: [propext, Quot.sound]
+    'SgoLife.twoHalves_taken' depends on axioms: [propext]
+    'SgoLife.twoRooms_alive' depends on axioms: [propext, Quot.sound]
+    'SgoLife.bentThree_taken' depends on axioms: [propext]
+    'SgoLife.twoRings_taken' depends on axioms: [propext]
+    'SgoLife.plusAndEye_taken' depends on axioms: [propext]
+    'SgoLife.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoLife.build_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSolo.exists_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSolo.Min.two_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSolo.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSolo.converse_sgo' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSolo.safe_iff_alive' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSolo.safe_iff_alive_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.noRob' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.noRob_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.noRob_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.adjI_par' depends on axioms: [propext, Quot.sound]
+    'SgoMate.nestQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.noRobQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMate.noRobQ_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoZone.ZoneMove.resolve_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoZoneRun.zrun_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSoloZ.zconverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSafeZ.zsafe_alive' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMateZ.BInv.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoMateZ.noRobZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoDeco.alive_deco' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoDeco.alive_white_run_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoDeco.zsafe_alive_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoDeco.noRobZ_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoScore.board_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoScore.score_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoScore.mate_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSite.decohereC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSite.siteBlackRun_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoSite.siteWhiteRun_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoAliveG.aliveG_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoAliveG.aliveG_alive' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Gold-standard extra: replay the build through an external kernel with
 lean4checker. The CI workflow (`.github/workflows/ci.yml`, for a git
-hosting of the same files) runs the build and greps the fifteen lines.
+hosting of the same files) runs the build and checks the fifty-eight lines.
 
 ## What is checked: where the printed notions live
 
@@ -255,6 +315,70 @@ The proof of the main theorem (6.3):
   is symmetric, `GoOK`), `SgoSym` (the four games are symmetric).
 - `SgoThm` — the assembly: `thm52_SGo`, `thm52_DSGo`, `thm52_kDSGo`,
   `thm52`, `spectrum_full`.
+
+## The game's rules: checkmate
+
+Release 1.7. The game played on [redstonego.org](https://redstonego.org) adds three
+rules to the paper's (its rules sheet, rules 2.2, 5.5 and 6.4): a suicide clause
+at a conflict, decoherence at the end of a turn, and checkmate. A player is
+checkmated when the other player would win even by passing on every turn from
+now on; the site decides it by a fixed count. The count and the claims below
+are explained for players in
+[checkmate in detail](https://github.com/yashamon/sgo/blob/main/docs/checkmate.md).
+In the files White is the attacker and Black the defender.
+
+Life and its converse:
+- `SgoLife` — holes (eyes in a wide sense, possibly large, possibly holding
+  the other color's stones) and alive sets. `alive_white_run`: White alone
+  never captures a black stone of an alive set; `build`, `build_white`:
+  filling chosen points keeps a set alive; `aliveB_sound`: a checker for
+  given lists, with examples (`twoRooms_alive`, `twoHalves_taken`,
+  `bentThree_taken`). `SgoLifeEx`: two shapes with two cycles that are not
+  alive (`twoRings_taken`, `plusAndEye_taken`).
+- `SgoSolo` — the converse, in a legal position without q-stones: a stone
+  White alone never captures lies in an alive set (`safe_iff_alive`,
+  `safe_iff_alive_white`; `converse`, `converse_sgo`, through minimal
+  positions, `exists_min`, `Min.two_thin`). `CONVERSE_PLAN.md` is its plan.
+
+The count never robs the defender:
+- `SgoMate` — zones, open zones (`Open`: a filling of the zone by the
+  defender, some inner points left empty, holds an alive stone), and
+  `noRob`: without q-stones, a stone Black keeps lies in an open zone.
+- `SgoMateQ` — `noRobQ`, `noRobQ_run`: the same with q-stones, on a board
+  of any size, for the stones of alive sets.
+- `SgoZoneTurn`, `SgoZoneRun`, `SgoSoloZ`, `SgoSafeZ` — a clean zone (no
+  q-stone; every chain meeting it has a liberty) sealed by the attacker's
+  alive stones is plain Go inside (`zrun_agree`, `zconverse`); there a
+  stone the attacker alone never captures lies in an alive set
+  (`zsafe_alive`). `PLAN_MATEZ.md` is the plan.
+- `SgoMateZ` — `noRobZ`: every such safe stone of a clean zone lies in an
+  open zone. Zones that are not clean the count gives to the defender
+  whole; there a stone can be safe without being alive.
+- `SgoDeco` — the site's decoherence (`decohere`); life survives it
+  (`alive_deco`, `alive_white_run_app`); `noRobZ_app`: `noRobZ` under the
+  site's turns.
+- `SgoScore` — the areas: after any run of the defender alone and the
+  removal of his stones the attacker alone could capture, his area is at
+  most the count's and the attacker's at least the count's (`score_app`);
+  so a checkmate never takes a win he could secure (`mate_safe`).
+
+The engine's side:
+- `SgoSite` — the site's turn as a function the kernel runs
+  (`resolveTurnSite`: the suicide clause, the paper's stages, decoherence);
+  `decohereC_eq`; a turn with one player passing is the turn of `SgoDeco`
+  (`siteBlackRun_eq`, `siteWhiteRun_eq`), so the theorems above speak of it.
+- `SgoAliveG` — the largest alive set, computed by the engine's pruning
+  (`aliveG`), proved the largest (`aliveG_max`) and alive (`aliveG_alive`).
+
+Not formalized. The site's engine (Rust: `engine/` of
+[github.com/yashamon/sgo](https://github.com/yashamon/sgo)) is tested
+against these functions, not proved equal to them: `TestSite.lean` replays
+748 of its games through `resolveTurnSite`, and `TestAlive.lean` checks its
+alive sets against `aliveG` on 222 positions (both native_decide; see
+Separate artifacts). The count's search for open zones (a filling of at most
+twelve inner points; larger zones count as open) is tested only.
+`mate_safe` assumes the attacker has an alive stone; without one the single
+zone is the whole board, which the count calls open on the site's boards.
 
 ## Statement audit — what the kernel cannot check for you
 
@@ -465,6 +589,12 @@ Not in the default target; build or run individually.
   the engine (`famStep`, written from the print, the Python one being
   lost); before the regeneration it replays the original sheet exactly.
   Every sheet passes.
+- The game's rules (release 1.7; `lake env lean <file>`): `TestSite.lean`
+  (748 games of the site's engine on 3×3 to 5×5, 12,969 turns; the suicide
+  clause acts 1,492 times, decoherence turns 182 q-stones; every display
+  replayed by `SgoSite.resolveTurnSite`) and `TestAlive.lean` (222 positions on 5×5 to
+  7×7, the engine's largest alive sets equal to `SgoAliveG.aliveG`; about
+  eight minutes).
 - `EvalKWit.lean` — an `#eval` replay of the k-DSGo witness (side 5 for
   k = 1..4, and sides 6, 7, 8 for k = 3, 5, 8): the violation at A3 each
   time; a sanity check of the construction that `SgoKFin` proves.
@@ -484,8 +614,7 @@ board, for SGo and for Go. They were run with `sgoz`, a self-play trainer.
 The paper's rules engine (below) plays many games at once. A PyTorch network
 (10 residual blocks of 128 channels with global pooling, after KataGo)
 evaluates their positions on a GPU. Section 7 of the paper gives the method.
-The networks also play in [SGo Arena](https://claude.ai/artifact/SVrxvsBVMGSEYUu9ZyJyrw),
-in the browser.
+The networks also play on [redstonego.org](https://redstonego.org), in the browser.
 
 - [sgoz_experiments.zip](sgoz_experiments.zip) — the trainer, the
   configurations, every game of Table 1 (the scores, one file per pair), the
@@ -528,6 +657,13 @@ games on the boards 3×3 to 9×9 comparing the two, cell by cell, and
 
     unzip sgo_engine.zip && cd sgo_engine
     g++ -O2 -std=c++17 sgo.cpp -o sgo && SGO_ORPHAN=1 SGO_PLACE=4 ./sgo test
+
+The site's engine is in Rust (`engine/` of
+[github.com/yashamon/sgo](https://github.com/yashamon/sgo)). It replays the
+sheets the kernel checks: `TestsDAll` and `TestSerial` under the paper's
+rules, `TestSite` and `TestAlive` under the game's rules
+(`engine/tests/lean_sheets.rs`; `cargo test --release --features trainer`
+in `engine/`).
 
 ## Notes on core Lean (for readers of the proofs)
 
