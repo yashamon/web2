@@ -177,9 +177,9 @@ Section, theorem and definition numbers below refer to it.</p>
 opponents are self-play networks as in Section 2.1 and Monte Carlo
 agents; it has an illustrated rules sheet and play against a person
 online. The game played there adds three rules to the paper’s: a suicide
-clause at a conflict, decoherence, and checkmate. Release 1.7 formalizes
-its checkmate rule: <a href="#the-games-rules-checkmate">The game’s
-rules: checkmate</a>.</p>
+clause at a conflict, decoherence, and checkmate. Releases 1.7 and 1.8
+formalize its checkmate rule: <a href="#the-games-rules-checkmate">The
+game’s rules: checkmate</a>.</p>
 <p>The sequential-game layer is the paper’s <code>def_sequential</code>
 (Definition 4.3): a game is presented by its cores, its states are
 <code>C(G) × Z₂ × Z₃</code> — here <code>PState.live c g j</code> for
@@ -278,6 +278,12 @@ gives him, and a checkmate never takes a win he could still secure. On a
 board of any size, q-stones included, under the site’s turns (its
 suicide clause and decoherence). See <a
 href="#the-games-rules-checkmate">The game’s rules: checkmate</a>.</li>
+<li><code>SgoFrozen.mate_safe_frz</code> (release 1.8) — the same with
+the count sharpened by frozen zones (a zone without an empty point that
+nothing can change counts as it stands).</li>
+<li><code>SgoCluster.mate_safe_clu</code> (release 1.8) — and by
+clusters (stones without liberties held by one chain of the defender
+count as they stand).</li>
 </ul>
 <p>Axiom footprint of every theorem above:
 <code>[propext, Classical.choice, Quot.sound]</code> — the standard trio
@@ -285,11 +291,11 @@ href="#the-games-rules-checkmate">The game’s rules: checkmate</a>.</li>
 need only part of it). No <code>sorryAx</code> (no incomplete proof) and
 no <code>Lean.ofReduceBool</code> (no <code>native_decide</code>,
 i.e. no trust in the compiler) in their dependency cones.</p>
-<p>Release 1.7. Hosted at <a
+<p>Release 1.8. Hosted at <a
 href="https://yashamon.github.io/web2/papers/sgoleanformalization/"
 class="uri">https://yashamon.github.io/web2/papers/sgoleanformalization/</a>
 — the files below, this <a href="README.md">README</a>, and the archive
-<a href="sgoleanformalization-1.7.zip">sgoleanformalization-1.7.zip</a>.
+<a href="sgoleanformalization-1.8.zip">sgoleanformalization-1.8.zip</a>.
 (Release 1.0 carried the main theorem and the one-stage lemma; 1.1 added
 <code>lem_symmetric</code> and <code>lem_dynamics</code>; 1.2 added
 <code>thm_zero</code>, <code>lem_familysymmetric</code> and
@@ -309,9 +315,13 @@ printed numbering, Conditions 1–5 — items 14 and 15; 1.7 adds the
 checkmate rule of the game as played on the site, which the paper does
 not have: life and its converse, the count’s no-robbery theorem with
 q-stones, clean zones and decoherence, the score, and the site’s turn
-and alive-set computation as functions the kernel runs. The paper’s part
-is unchanged from 1.6. Release 1.6 stays available as <a
-href="sgoleanformalization-1.6.zip">sgoleanformalization-1.6.zip</a>;
+and alive-set computation as functions the kernel runs; 1.8 sharpens the
+count, as the site’s count now does: frozen zones
+(<code>SgoFrozen</code>) and clusters (<code>SgoCluster</code>) count as
+they stand. The paper’s part is unchanged from 1.6. Releases 1.7 and 1.6
+stay available as <a
+href="sgoleanformalization-1.7.zip">sgoleanformalization-1.7.zip</a> and
+<a href="sgoleanformalization-1.6.zip">sgoleanformalization-1.6.zip</a>;
 releases 1.5 and 1.4, with a q-stone at every conflict, as <a
 href="sgoleanformalization-1.5.zip">sgoleanformalization-1.5.zip</a> and
 <a
@@ -319,19 +329,19 @@ href="sgoleanformalization-1.4.zip">sgoleanformalization-1.4.zip</a>.)</p>
 <h2 id="verifying-this-development">Verifying this development</h2>
 <p>Four commands; no dependency beyond Lean itself:</p>
 <pre><code>curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-curl -LO https://yashamon.github.io/web2/papers/sgoleanformalization/sgoleanformalization-1.7.zip
-unzip sgoleanformalization-1.7.zip &amp;&amp; cd sgoleanformalization
+curl -LO https://yashamon.github.io/web2/papers/sgoleanformalization/sgoleanformalization-1.8.zip
+unzip sgoleanformalization-1.8.zip &amp;&amp; cd sgoleanformalization
 lake build          # kernel-checks the complete chain (lean-toolchain pins v4.15.0; ~3 min)</code></pre>
-<p>On Windows, <code>tar -xf sgoleanformalization-1.7.zip</code> unpacks
+<p>On Windows, <code>tar -xf sgoleanformalization-1.8.zip</code> unpacks
 the archive in place (PowerShell’s Extract-All wraps it in a second
 folder of the same name, and <code>lake build</code> then finds no
 lakefile); on Linux use <code>unzip</code>, GNU tar not reading zip
 archives.</p>
 <p>Then the axiom certificate:</p>
 <pre><code>lake env lean Audit.lean</code></pre>
-<p>Expected output, exactly these fifty-eight lines. The first fifteen
-are the paper’s theorems; the other forty-three are the checkmate rule
-of the game (release 1.7):</p>
+<p>Expected output, exactly these sixty-four lines. The first fifteen
+are the paper’s theorems; the other forty-nine are the checkmate rule of
+the game (releases 1.7 and 1.8):</p>
 <pre><code>&#39;lem_onestage_final&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
 &#39;SgoThm.thm52&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
 &#39;SgoThm.spectrum_full&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -389,11 +399,17 @@ of the game (release 1.7):</p>
 &#39;SgoSite.siteBlackRun_eq&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
 &#39;SgoSite.siteWhiteRun_eq&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
 &#39;SgoAliveG.aliveG_max&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;SgoAliveG.aliveG_alive&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+&#39;SgoAliveG.aliveG_alive&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;SgoFrozen.frozen_run&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;SgoFrozen.score_frz&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;SgoFrozen.mate_safe_frz&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;SgoCluster.cluster_run&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;SgoCluster.score_clu&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;SgoCluster.mate_safe_clu&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
 <p>Gold-standard extra: replay the build through an external kernel with
 lean4checker. The CI workflow (<code>.github/workflows/ci.yml</code>,
 for a git hosting of the same files) runs the build and checks the
-fifty-eight lines.</p>
+sixty-four lines.</p>
 <h2 id="what-is-checked-where-the-printed-notions-live">What is checked:
 where the printed notions live</h2>
 <p>The default target <code>Sgolean</code> (lakefile.toml) builds the
@@ -532,7 +548,7 @@ through the whole capture stack; Go is symmetric, <code>GoOK</code>),
 <code>thm52_DSGo</code>, <code>thm52_kDSGo</code>, <code>thm52</code>,
 <code>spectrum_full</code>.</p>
 <h2 id="the-games-rules-checkmate">The game’s rules: checkmate</h2>
-<p>Release 1.7. The game played on <a
+<p>Releases 1.7 and 1.8. The game played on <a
 href="https://redstonego.org">redstonego.org</a> adds three rules to the
 paper’s (its rules sheet, rules 2.2, 5.5 and 6.4): a suicide clause at a
 conflict, decoherence at the end of a turn, and checkmate. A player is
@@ -581,8 +597,29 @@ alive. - <code>SgoDeco</code> — the site’s decoherence
 the areas: after any run of the defender alone and the removal of his
 stones the attacker alone could capture, his area is at most the count’s
 and the attacker’s at least the count’s (<code>score_app</code>); so a
-checkmate never takes a win he could secure
-(<code>mate_safe</code>).</p>
+checkmate never takes a win he could secure (<code>mate_safe</code>). -
+<code>SgoFrozen</code> — frozen zones (release 1.8; the count
+sharpened): a zone of the attacker’s alive set with no empty point,
+where no chain is captured at any reading of the turn and no q-group
+decoheres, never changes while the defender plays alone
+(<code>frozen_run</code>); so the count may take it as it stands, each
+stone for its owner and q-stones for neither (<code>score_frz</code>,
+<code>mate_safe_frz</code>). The proof: the rules read a chain of the
+zone through the zone, the points next to it and the liberties of the
+chains there, and the wall of the attacker’s alive stones always keeps
+one (<code>isCaptured_agree</code>). - <code>SgoCluster</code> —
+clusters (release 1.8; the count sharpened once more): a set of stones
+without liberties held by one chain L of the defender, which touches its
+q-stones and its stones of the attacker; every q-stone of it touches L
+and its q-group touches the attacker’s alive stones; every chain of the
+attacker in it touches a q-stone of it; no chain of it is captured at
+any reading. Whatever the defender plays alone, the attacker’s stones
+there stay, and its q-stones turn only to the attacker’s color
+(<code>cluster_run</code>): while L stands nothing in it changes (a
+chain of the attacker there is held by Condition 2 once L has no
+liberty); when L is captured, every q-stone turns the attacker’s color
+at once and joins his alive stones. So the count may take it as it
+stands (<code>score_clu</code>, <code>mate_safe_clu</code>).</p>
 <p>The engine’s side: - <code>SgoSite</code> — the site’s turn as a
 function the kernel runs (<code>resolveTurnSite</code>: the suicide
 clause, the paper’s stages, decoherence); <code>decohereC_eq</code>; a

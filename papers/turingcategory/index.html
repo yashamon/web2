@@ -167,9 +167,9 @@
 <body>
 <h1 id="stablelean--a-lean-4-formalization-of-incompleteness-theorems-via-stable-computability">stablelean — a Lean 4 formalization of <em>Incompleteness theorems via stable computability</em></h1>
 <p>The manuscript: <a href="https://yashamon.github.io/web2/papers/turingcategory.pdf">turingcategory.pdf</a>.
-Section, theorem and definition numbers below refer to its latest version of 30 November 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of “Remarks on the manuscript”; labels (<code>lemma_closure</code>, …) are given where a number may drift. The numbers which changed with respect to the version of 10 November 2026 are listed in “The restructured manuscript” below. With respect to the version of 15 November 2026 the new numbers are Corollary A.3, Sections A.2–A.4, Lemma A.4 and Examples A.5–A.7. Section A.2 is “Tying with physics”. Section A.3 has the examples; it was Section A.2 in the version of 22 November. Section A.4 is on noise. Notation follows the latest version: <code>Σₙ</code> is the class usually written <code>Σ⁰ₙ</code>, and <code>Σ̂ₙ</code> is the set written <code>𝓑ₙ</code> up to release 0.4.9.</p>
-<p>Release 0.4.14 (30 November 2026). Hosted at <a href="https://yashamon.github.io/web2/papers/turingcategory/">https://yashamon.github.io/web2/papers/turingcategory/</a>:
-this <a href="README.md">README</a>, the archive <a href="stablelean-0.4.14.zip">stablelean-0.4.14.zip</a>, and the files of
+Section, theorem and definition numbers below refer to its latest version of 5 December 2026, in which the second incompleteness theorem is Theorem 1.1, except in the dated items of “Remarks on the manuscript”; labels (<code>lemma_closure</code>, …) are given where a number may drift. The numbers which changed with respect to the version of 10 November 2026 are listed in “The restructured manuscript” below. With respect to the version of 15 November 2026 the new numbers are Sections A.2–A.4 and all the statements of Appendix A after Question A.1: Lemma A.2, Theorem A.3, Remark A.4, Lemmas A.5 and A.6, Examples A.7–A.9. Section A.2 is “Tying with physics”. Section A.3 has the examples; it was Section A.2 in the version of 22 November. Section A.4 is on noise. In the version of 4 December a set of sentences of <code>𝓛</code> is an <em><code>𝓛</code>-theory</em>, and the term “arithmetically correct” is “arithmetically full”. In the version of 5 December the former Theorem A.2 and Corollary A.3 are one theorem, Theorem A.3, and the former statement of Theorem A.2 is in Remark A.4; Lemmas A.2 and A.6 are new; the former Lemma A.4 is Lemma A.5, and the former Examples A.5–A.7 are Examples A.7–A.9. The Lean names are kept: <code>corollary_penrose</code> is Theorem A.3. Notation follows the latest version: <code>Σₙ</code> is the class usually written <code>Σ⁰ₙ</code>, and <code>Σ̂ₙ</code> is the set written <code>𝓑ₙ</code> up to release 0.4.9.</p>
+<p>Release 0.4.16 (5 December 2026). Hosted at <a href="https://yashamon.github.io/web2/papers/turingcategory/">https://yashamon.github.io/web2/papers/turingcategory/</a>:
+this <a href="README.md">README</a>, the archive <a href="stablelean-0.4.16.zip">stablelean-0.4.16.zip</a>, and the files of
 the archive, unpacked, under <code>stablelean/</code>. To check everything, see “Building and checking”.</p>
 <p><strong>Status.</strong> Sections 2–6 are formalized: the category of encoded sets and its computability axioms
 (Section 2.1), first order theories and translations (2.2), stability, decision maps and the
@@ -179,10 +179,12 @@ including <code>Dec^n</code>, <code>C^n</code>, <code>Spec^n</code>, the level-<
 Theorem 1.1, the second incompleteness theorem for a <code>Σ₂</code>-definable theory, is
 <code>second_incompleteness_sigma</code>; it is deduced from its form for a theory presented by a machine,
 Theorem 5.11.
-Theorem A.2 (Penrose), that <code>{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}</code> is not <code>1</code>-consistent, is formalized in
-the same abstract form as the second incompleteness theorem, see “Second incompleteness”.
-Corollary A.3 and Lemma A.4 are formalized with truth in the universe <code>𝒰</code> as an abstract predicate
-(<code>Truth</code>, in <code>Stable/PenroseExamples.lean</code>). Of Examples A.5–A.7 the deductions are formalized.
+Theorem A.3 (Penrose) is formalized in the same abstract form as the second incompleteness theorem,
+see “Second incompleteness”, with truth in the universe <code>𝒰</code> as an abstract predicate (<code>Truth</code>, in
+<code>Stable/PenroseExamples.lean</code>). So is the statement of Remark A.4, that
+<code>𝓗 + ε = {b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}</code> is not <code>1</code>-consistent; it involves no truth. Lemmas A.2 and A.5
+are formalized, with the same predicate. Lemma A.6 is not: the sentence of axiom (3) is not
+constructed. Of Examples A.7–A.9 the deductions are formalized.
 Section A.4 (noise) leaves its details to this project: see “Section A.4: relative to an oracle”.</p>
 <p><strong>Appendix B is now a note.</strong> In the manuscript of 12 November 2026 the former Appendix B is
 replaced by Remark 5.25. Up to 21 November 2026 that remark stated its two propositions and
@@ -226,9 +228,10 @@ hypotheses. The remarks and examples which are not formalized: Remark 2.5 (<code
 category); Remark 2.7 (interpretations and guards); Example 3.2, Remark 3.3 and Example 3.19 (the
 halting and Diophantine examples); the comparison with experimental logics after Corollary 3.7; the
 notes on re-indexing and dovetailing in Remark 3.18; Remarks 5.14, 5.22 and 5.24; the first
-paragraph of Remark 5.25. Of Examples A.5–A.7, not formalized: that the families have definitions
-in <code>𝒰</code>; that the sentence of axiom (3) is logically valid (Example A.5); and its equivalence in <code>ZFC</code>
-with <code>A*</code> (Example A.6). For Section A.4 the oracle model is not constructed, see
+paragraph of Remark 5.25. Lemma A.6, on the truth of the sentence of axiom (3), is not formalized: this
+sentence is not constructed. Of Examples A.7–A.9, not formalized: that the families have definitions
+in <code>𝒰</code>; that the sentence of axiom (3) is logically valid (Example A.7); and its equivalence in <code>ZFC</code>
+with <code>A*</code> (Example A.8). For Section A.4 the oracle model is not constructed, see
 “Section A.4: relative to an oracle”. Remarks 5.15 and 6.10 state an
 expectation and facts from the literature. Of Proposition 2.4, the computability of <code>Halt</code> in
 part (2), used only in Example 3.2, and part (4)(c) are not formalized. The last claim of
@@ -327,32 +330,40 @@ five modules.</p>
 <td><code>NSR_and_absorb</code>, <code>IsNReadingOn</code>, <code>IsNReading</code>, <code>exists_nShadow</code>, <code>NShadow</code>, <code>NShadow_NTs</code>, <code>n_corollary_readingfirst</code>, <code>n_corollary_readingsecond</code> (<code>Stable/NReadings.lean</code>); <code>n_reading_first</code>, <code>n_reading_second</code> (<code>Stable/NPlain.lean</code>)</td>
 </tr>
 <tr class="even">
-<td>Theorem A.2</td>
+<td>Remark A.4, that is the proof of Theorem A.3 before its last paragraph (Theorem A.2 up to 4 December)</td>
 <td><code>penrose_family</code>, deduced from Corollary 5.21 as in the manuscript; for a family with one member, with the sentence <code>ε → Con₁ (δ + ε)</code> in axiom (3): <code>penrose_two_way_delta</code>; with <code>Con₁ (Sh_R (T₀))*</code> in place of <code>Con₁ (δ + ε)</code>: <code>penrose_two_way</code>; <code>Tplus</code> = the machine <code>Sh_R (T₀)</code> of the proof, <code>Tplus_Ts</code>, <code>Tplus_Ts_closed</code>, <code>isReadingOn_graph</code>; the deduction from Theorem 5.11: <code>penrose_conditional</code> (<code>Stable/Penrose.lean</code>)</td>
 </tr>
 <tr class="odd">
-<td>Corollary A.3 (for a Penrose pair <code>(𝓗, 𝓕)</code>)</td>
-<td><code>corollary_penrose</code>, deduced from <code>penrose_family</code>: a sound <code>𝓗</code>, stably enumerated by <code>T₀</code> and satisfying axioms (1) and (2), does not contain the sentence of axiom (3); truth in <code>𝒰</code> is the structure <code>Truth</code> (<code>Stable/PenroseExamples.lean</code>)</td>
+<td>Lemma A.2</td>
+<td><code>plus_oneConsistent</code>: for <code>F</code> sound, deductively closed and containing <code>ZFC</code>, and <code>ε</code> true, the set <code>F + ε</code> of the <code>b ∈ Σ̂₂</code> with <code>(ε → b*) ∈ F</code> is <code>1</code>-consistent; from <code>Arith.oneConsistent_of_true</code> (<code>Stable/PenroseExamples.lean</code>)</td>
 </tr>
 <tr class="even">
-<td>Lemma A.4</td>
-<td><code>not_stablyEnum_of_arithCorrect</code>, from Corollary 5.20 (<code>reading_first</code>) as in the manuscript</td>
+<td>Theorem A.3 (for a Penrose pair <code>(𝓗, 𝓕)</code>; Corollary A.3 up to 4 December)</td>
+<td><code>corollary_penrose</code>, deduced from <code>penrose_family</code> and <code>plus_oneConsistent</code>: a sound <code>𝓗</code>, stably enumerated by <code>T₀</code> and satisfying axioms (1) and (2), does not contain the sentence of axiom (3); truth in <code>𝒰</code> is the structure <code>Truth</code> (<code>Stable/PenroseExamples.lean</code>)</td>
 </tr>
 <tr class="odd">
-<td>Example A.5</td>
-<td><code>HN</code> = <code>𝓗_ℕ</code>, <code>HS_sound</code>, <code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code>: the two theories are sound and not stably c.e.; the family and the validity of the sentence of axiom (3) are not formalized</td>
+<td>Lemma A.5</td>
+<td><code>not_stablyEnum_of_arithFull</code>, from Corollary 5.20 (<code>reading_first</code>) as in the manuscript</td>
 </tr>
 <tr class="even">
-<td>Example A.6</td>
-<td><code>HN_arithCorrect</code>; <code>pen_mem_HN</code>: <code>𝓗_ℕ</code> contains the sentence of axiom (3), given <code>ZFC ∪ {A*} ⊢ pen</code> for a true <code>A</code>; that the deductive closure of <code>ZFC</code> does not contain it is <code>corollary_penrose</code></td>
+<td>Lemma A.6</td>
+<td>not formalized: the sentence of axiom (3) is not constructed; its step for one machine is Lemma A.2</td>
 </tr>
 <tr class="odd">
 <td>Example A.7</td>
-<td><code>HS</code> = <code>𝓗_S</code>, <code>HS_compact</code>, <code>no_penrose_member</code>: no <code>𝓗_S</code> contains the sentence of axiom (3), when each <code>𝓗_m</code>, <code>m</code> a finite list, satisfies the hypotheses of <code>corollary_penrose</code>; the relation to the family of Example A.6: <code>arithCorrect_iff</code>, <code>HS_arithCorrect_iff</code>; the last remark: <code>closure_pen_not_member</code></td>
+<td><code>HN</code> = <code>𝓗_ℕ</code>, <code>HS_sound</code>, <code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code>: the two theories are sound and not stably c.e.; the family and the validity of the sentence of axiom (3) are not formalized</td>
+</tr>
+<tr class="even">
+<td>Example A.8</td>
+<td><code>HN_arithFull</code>; <code>pen_mem_HN</code>: <code>𝓗_ℕ</code> contains the sentence of axiom (3), given <code>ZFC ∪ {A*} ⊢ pen</code> for a true <code>A</code>; that the deductive closure of <code>ZFC</code> does not contain it is <code>corollary_penrose</code></td>
+</tr>
+<tr class="odd">
+<td>Example A.9</td>
+<td><code>HS</code> = <code>𝓗_S</code>, <code>HS_compact</code>, <code>no_penrose_member</code>: no <code>𝓗_S</code> contains the sentence of axiom (3), when each <code>𝓗_m</code>, <code>m</code> a finite list, satisfies the hypotheses of <code>corollary_penrose</code>; the relation to the family of Example A.8: <code>arithFull_iff</code>, <code>HS_arithFull_iff</code>; the last remark: <code>closure_pen_not_member</code></td>
 </tr>
 <tr class="even">
 <td>Section A.4 (noise)</td>
-<td>Theorem A.2 and Corollary A.3 with the diagram, for an arbitrary model of computation: <code>penrose_noise</code>, <code>corollary_penrose_noise</code>; <code>Tdiag</code> = a machine which stably enumerates the deductive closure of <code>𝓗 ∪ D*</code>, <code>exists_Dg</code>, <code>Tdiag_Ts</code>, <code>Tplus_Tdiag_Ts</code> (<code>Stable/Noise.lean</code>); the instance for machines with an oracle is described, not constructed, see “Section A.4: relative to an oracle”</td>
+<td>Remark A.4 and Theorem A.3 with the diagram, for an arbitrary model of computation: <code>penrose_noise</code>, <code>corollary_penrose_noise</code>; <code>Tdiag</code> = a machine which stably enumerates the deductive closure of <code>𝓗 ∪ D*</code>, <code>exists_Dg</code>, <code>Tdiag_Ts</code>, <code>Tplus_Tdiag_Ts</code> (<code>Stable/Noise.lean</code>); the instance for machines with an oracle is described, not constructed, see “Section A.4: relative to an oracle”</td>
 </tr>
 <tr class="odd">
 <td>Remark A.3 of the versions up to 12 November (now removed), last paragraph</td>
@@ -397,16 +408,16 @@ see above. Remark A.3 was removed.</p>
 <p>Lean 4.35.0 (pinned by <code>lean-toolchain</code>), no dependencies: core Lean only, no Mathlib, no Batteries.
 Five commands, the first of which installs Lean’s version manager <code>elan</code>:</p>
 <pre><code>curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.14.zip
-unzip stablelean-0.4.14.zip &amp;&amp; cd stablelean
+curl -LO https://yashamon.github.io/web2/papers/turingcategory/stablelean-0.4.16.zip
+unzip stablelean-0.4.16.zip &amp;&amp; cd stablelean
 lake build                 # the whole library, kernel-checked (about a minute)
-lake env lean Audit.lean   # the axioms of the 72 headline statements</code></pre>
-<p>On Windows, <code>tar -xf stablelean-0.4.14.zip</code> unpacks the archive. The build prints no warning. The
-audit prints 72 lines, one for each headline statement, all of the form</p>
+lake env lean Audit.lean   # the axioms of the 73 headline statements</code></pre>
+<p>On Windows, <code>tar -xf stablelean-0.4.16.zip</code> unpacks the archive. The build prints no warning. The
+audit prints 73 lines, one for each headline statement, all of the form</p>
 <pre><code>&#39;Stable.stable_halting&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
 <p>So no headline statement depends on <code>sorryAx</code> (an incomplete proof), on an <code>axiom</code> declared by this
 project (there is none), or on <code>Lean.ofReduceBool</code> (trust in the compiler). The workflow
-<code>.github/workflows/ci.yml</code>, for a git hosting of the same files, runs the build and counts the 68
+<code>.github/workflows/ci.yml</code>, for a git hosting of the same files, runs the build and counts the 73
 lines.</p>
 <p><code>model/</code> is a separate Lake project depending on Mathlib (<code>v4.35.0</code>) and on this library (path <code>..</code>).
 Its build prints the axioms of <code>StableModel.mathlibModel</code>:</p>
@@ -546,15 +557,15 @@ Its build prints the axioms of <code>StableModel.mathlibModel</code>:</p>
 </tr>
 <tr class="even">
 <td><code>Stable/Penrose.lean</code></td>
-<td>Appendix A. <code>penrose_conditional</code> (the deduction of Theorem A.2 from Theorem 5.11), <code>isReadingOn_graph</code> (the graph of a map computable on <code>P</code> is a reading), <code>Tplus</code> = the machine <code>Sh_R (T₀)</code> of the proof of Theorem A.2, <code>Tplus_Ts</code>, <code>Tplus_Ts_closed</code>, <strong>Theorem A.2</strong>: <code>penrose_family</code>; for a family with one member: <code>penrose_two_way_delta</code>; with <code>Con₁ (Sh_R (T₀))*</code> in axiom (3): <code>penrose_two_way</code>.</td>
+<td>Appendix A. <code>penrose_conditional</code> (the deduction of Remark A.4 from Theorem 5.11), <code>isReadingOn_graph</code> (the graph of a map computable on <code>P</code> is a reading), <code>Tplus</code> = the machine <code>Sh_R (T₀)</code> of the proof of Theorem A.3, <code>Tplus_Ts</code>, <code>Tplus_Ts_closed</code>, <strong>Remark A.4</strong>: <code>penrose_family</code>; for a family with one member: <code>penrose_two_way_delta</code>; with <code>Con₁ (Sh_R (T₀))*</code> in axiom (3): <code>penrose_two_way</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>Stable/PenroseExamples.lean</code></td>
-<td>Appendix A, continued. <code>Truth</code> (truth in <code>𝒰</code>: closed under derivations, <code>a*</code> true iff <code>ℕ ⊨ a</code>); <strong>Corollary A.3</strong> <code>corollary_penrose</code>; <strong>Lemma A.4</strong> <code>not_stablyEnum_of_arithCorrect</code>; <code>HS</code> = <code>𝓗_S</code>, <code>HN</code> = <code>𝓗_ℕ</code>, <code>HS_sound</code>, <code>HN_arithCorrect</code>, <code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code> (Example A.5); <code>pen_mem_HN</code> (Example A.6); <code>HS_compact</code>, <code>no_penrose_member</code>, <code>arithCorrect_iff</code>, <code>HS_arithCorrect_iff</code>, <code>closure_pen_not_member</code> (Example A.7).</td>
+<td>Appendix A, continued. <code>Truth</code> (truth in <code>𝒰</code>: closed under derivations, <code>a*</code> true iff <code>ℕ ⊨ a</code>); <strong>Lemma A.2</strong> <code>plus_oneConsistent</code>; <strong>Theorem A.3</strong> <code>corollary_penrose</code>; <strong>Lemma A.5</strong> <code>not_stablyEnum_of_arithFull</code>; <code>HS</code> = <code>𝓗_S</code>, <code>HN</code> = <code>𝓗_ℕ</code>, <code>HS_sound</code>, <code>HN_arithFull</code>, <code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code> (Example A.7); <code>pen_mem_HN</code> (Example A.8); <code>HS_compact</code>, <code>no_penrose_member</code>, <code>arithFull_iff</code>, <code>HS_arithFull_iff</code>, <code>closure_pen_not_member</code> (Example A.9).</td>
 </tr>
 <tr class="even">
 <td><code>Stable/Noise.lean</code></td>
-<td>Section A.4. <code>RD</code>, <code>SR_RD_iff</code>, <code>exists_Dg</code>, <code>Tdiag</code> = a total computable <code>𝒯 → 𝒯</code> whose value at <code>T</code> stably enumerates the deductive closure of <code>T^s ∪ Dz</code>, for <code>Dz</code> computable in the model; <code>Tdiag_Ts</code>, <code>Tdiag_closed</code>, <code>Tplus_Tdiag_Ts</code>; <strong>Theorem A.2 with the diagram</strong> <code>penrose_noise</code>; <strong>Corollary A.3 with the diagram</strong> <code>corollary_penrose_noise</code>.</td>
+<td>Section A.4. <code>RD</code>, <code>SR_RD_iff</code>, <code>exists_Dg</code>, <code>Tdiag</code> = a total computable <code>𝒯 → 𝒯</code> whose value at <code>T</code> stably enumerates the deductive closure of <code>T^s ∪ Dz</code>, for <code>Dz</code> computable in the model; <code>Tdiag_Ts</code>, <code>Tdiag_closed</code>, <code>Tplus_Tdiag_Ts</code>; <strong>Remark A.4 with the diagram</strong> <code>penrose_noise</code>; <strong>Theorem A.3 with the diagram</strong> <code>corollary_penrose_noise</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>model/StableModel/Basic.lean</code></td>
@@ -660,12 +671,12 @@ Proposition B.10, <code>∀ a, ZFC ⊢ a* → ℕ ⊨ a</code>, is an explicit h
 is derived from <code>first_incompleteness</code> for the translation <code>i_{𝓐,𝓩}</code>.</p>
 <p><strong><code>Truth</code></strong> (Appendix A; truth in the Grothendieck universe <code>𝒰</code>): a set <code>TrueU</code> of sentences of <code>𝓩</code>
 which is closed under derivations (<code>sound</code>), with <code>a*</code> true iff <code>ℕ ⊨ a</code> (<code>star</code>). This is what
-Corollary A.3 and Examples A.5–A.7 use of <code>𝒰</code>. Two further standard facts are explicit hypotheses
+Lemma A.2, Theorem A.3 and Examples A.7–A.9 use of <code>𝒰</code>. Two further standard facts are explicit hypotheses
 there: the axioms of <code>Q</code> are true in <code>ℕ</code> (<code>hQ</code>), and <code>ZFC ⊢ q*</code> for the axioms <code>q</code> of <code>Q</code> (<code>hZQ</code>).</p>
 <h2 id="section-a4-relative-to-an-oracle">Section A.4: relative to an oracle</h2>
 <p>Section A.4 of the manuscript is about a source of true noise. Let <code>Ξ ⊂ ℕ</code> be its record, and <code>D</code>
 its diagram: the sentences which say, for each <code>n</code>, whether <code>n ∈ Ξ</code>. The section says that
-Theorem A.2 and Corollary A.3 hold relative to the noise, and leaves the details to this project.
+Theorem A.3 holds relative to the noise, and leaves the details to this project.
 They are as follows.</p>
 <p><strong>The instance.</strong> All theorems here are proved for an arbitrary <code>M : TuringModel</code>, an arbitrary
 <code>A : Arith M</code>, an arbitrary language <code>Z</code> and an arbitrary set <code>ZFC</code> of sentences of <code>Z</code>. The
@@ -681,10 +692,10 @@ the predicate read through the constant.</li>
 <p><strong>What is verified</strong> (<code>Stable/Noise.lean</code>). The mathematician is not asked to know the outcomes,
 so <code>𝓗 = T₀^s</code> need not contain <code>D*</code>. For a set <code>Dz</code> of sentences of <code>Z</code> which is computable in <code>M</code>:
 there is a total computable map <code>T ↦ Dg (T)</code> s.t. <code>Dg (T)</code> stably enumerates the deductive closure
-of <code>T^s ∪ Dz</code> (<code>exists_Dg</code>, <code>Tdiag</code>). <code>penrose_noise</code> is Theorem A.2 with the diagram: if <code>T₀</code>
+of <code>T^s ∪ Dz</code> (<code>exists_Dg</code>, <code>Tdiag</code>). <code>penrose_noise</code> is the statement of Remark A.4 with the diagram: if <code>T₀</code>
 stably enumerates <code>𝓗 ⊇ ZFC</code>, and <code>𝓗</code> contains the sentence of axiom (3), then
 <code>{b ∈ Σ̂₂ | 𝓗 ∪ Dz ∪ {ε} ⊢ b*}</code> is not <code>1</code>-consistent (this set is <code>((Dg T₀)⁺)^s</code>, by
-<code>Tplus_Tdiag_Ts</code>). <code>corollary_penrose_noise</code> is Corollary A.3 with the diagram: if moreover <code>𝓗</code>
+<code>Tplus_Tdiag_Ts</code>). <code>corollary_penrose_noise</code> is Theorem A.3 with the diagram: if moreover <code>𝓗</code>
 is sound and the sentences of <code>Dz</code> are true, then <code>𝓗</code> does not contain the sentence of axiom (3).
 Both are <code>penrose_family</code> and <code>corollary_penrose</code> for the machine <code>Dg (T₀)</code>, with <code>ZFC ∪ Dz</code> in
 place of <code>ZFC</code>. The claims of <code>ZFC</code>-provability are hypotheses (<code>hcon</code>, <code>hpen</code>), as in
@@ -704,16 +715,16 @@ to the theory instead, through the machine <code>Dg (T₀)</code>. The set in th
 <code>F = T^s</code> <code>1</code>-consistent, <code>H ⊂ 𝓩</code> deductively closed and containing <code>ZFC</code>, with <code>F ⊢ b</code> for every
 <code>b ∈ Σ̂₂</code> with <code>iAZ b ∈ H</code>, and <strong>any</strong> sentence <code>con ∈ 𝓩</code> such that <code>ZFC ∪ {con} ⊢ iAZ (𝒢 (T))</code>, we have
 <code>con ∉ H</code>. Applied to <code>con = Con₁ (T)*</code>, the hypothesis is equation (5.12). Corollary 5.13, the
-simplest case, Corollary 5.21 and Theorem 6.9 are proved in the same way. Theorem A.2
+simplest case, Corollary 5.21 and Theorem 6.9 are proved in the same way. The statement of Remark A.4
 (<code>penrose_family</code>) is deduced from Corollary 5.21, as in the manuscript. In it the sentence of
 axiom (3) is an arbitrary sentence <code>pen</code> of <code>𝓩</code>, and <code>ε</code> is an arbitrary sentence in place
 of <code>ε_{T₀}</code>. The claims of <code>ZFC</code>-provability in its proof are one hypothesis:
 <code>ZFC ∪ {ε, pen} ⊢ con</code>, with the same arbitrary <code>con</code>. In the manuscript these are two steps: the
 sentence of axiom (3) implies its instance for <code>T₀</code>, and <code>ε</code> together with this instance implies
-<code>Con₁ (T)*</code>. Corollary A.3 (<code>corollary_penrose</code>) is deduced from it, as in the manuscript, with the
+<code>Con₁ (T)*</code>. Theorem A.3 (<code>corollary_penrose</code>) is deduced from it, as in the manuscript, with the
 same two hypotheses. There <code>𝓗 = T₀^s</code> is sound for an abstract truth predicate, and axiom (2)
 enters as the hypothesis that <code>ε</code> is true. The set <code>{b ∈ Σ̂₂ | 𝓗 ∪ {ε} ⊢ b*}</code> then consists of
-true sentences, so it is <code>1</code>-consistent, by Lemma 6.6 (1). The earlier form, for a family with one member, is
+true sentences, so it is <code>1</code>-consistent, by Lemma 6.6 (1); this is Lemma A.2 (<code>plus_oneConsistent</code>). The earlier form, for a family with one member, is
 <code>penrose_two_way_delta</code>. In it the sentence
 of axiom (3) is <code>ε → conδ</code>, for arbitrary sentences <code>ε</code> and
 <code>conδ</code> in place of <code>ε_{T₀}</code> and <code>Con₁ (δ + ε_{T₀})</code>. The two claims of <code>ZFC</code>-provability in its
@@ -739,7 +750,7 @@ formalization of Proposition 5.5 (3) inside <code>ZFC</code>. Verifying (5.12) w
 <code>ZFC</code>-provability and replaying the development inside it; this is outside the scope of the project,
 and the sentence <code>Con₁ (T, i)</code> itself (Lemma 5.9 and Definition 5.10 in their form before
 11 November 2026) is not constructed. Corollary 5.13,
-Theorem 6.9 and the earlier form of Theorem A.2 (<code>penrose</code>) are proved in the same form, with
+Theorem 6.9 and the earlier form of the Penrose theorem (<code>penrose</code>) are proved in the same form, with
 “<code>ZFC ⊢ Enum (T, δ) → (Con₁ (δ, i) ↔︎ Con₁ (T, i))</code>” as a further hypothesis. Everything else in the
 proofs of these results is a theorem here.</p>
 <h2 id="remarks-on-the-manuscript">Remarks on the manuscript</h2>
@@ -1023,8 +1034,8 @@ Example A.7: in the family of the theories <code>𝓗_S</code>, <code>S</code> a
 member is Penrose, by compactness and Corollary A.3. (b) New in Lean: the module
 <code>Stable/PenroseExamples.lean</code>. Truth in <code>𝒰</code> is the structure <code>Truth</code>, see “Trusted base”.
 Corollary A.3 is <code>corollary_penrose</code>, in the same form as Theorem A.2. Lemma A.4 is
-<code>not_stablyEnum_of_arithCorrect</code>. Of the examples, the deductions are formalized
-(<code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code>, <code>HN_arithCorrect</code>, <code>pen_mem_HN</code>, <code>HS_compact</code>,
+<code>not_stablyEnum_of_arithFull</code>. Of the examples, the deductions are formalized
+(<code>HN_not_stablyEnum</code>, <code>trueU_not_stablyEnum</code>, <code>HN_arithFull</code>, <code>pen_mem_HN</code>, <code>HS_compact</code>,
 <code>no_penrose_member</code>); “Exceptions” lists what is not. The audit has 68 lines. No earlier
 statement changes. (c) The footnote of the Introduction now says that Corollary A.3 is
 verified with truth in <code>𝒰</code> as an abstract predicate, that Lemma A.4 is verified, and that of
@@ -1032,8 +1043,8 @@ the examples the deductions are verified.</p></li>
 <li><p>Release 0.4.12 (22 Nov 2026): the manuscript of 22 November 2026, later again. No numbers
 change. Example A.7 has a new paragraph on how its family is related to that of Example A.6.
 A set of sentences is arithmetically correct iff it is deductively closed, consistent and
-contains <code>𝓗_ℕ</code> (<code>arithCorrect_iff</code>). A theory <code>𝓗_S</code> is arithmetically correct only if it is
-<code>𝓗_ℕ</code> (<code>HS_arithCorrect_iff</code>). So the two families have exactly two common members, the
+contains <code>𝓗_ℕ</code> (<code>arithFull_iff</code>). A theory <code>𝓗_S</code> is arithmetically correct only if it is
+<code>𝓗_ℕ</code> (<code>HS_arithFull_iff</code>). So the two families have exactly two common members, the
 deductive closure of <code>ZFC</code> and <code>𝓗_ℕ</code>. No earlier statement changes, and the audit is unchanged.</p></li>
 <li><p>Release 0.4.13 (22 Nov 2026): Appendix A in terms of Penrose pairs. No numbers change.
 (a) The manuscript no longer calls a theory “Penrose”. A <em>Penrose pair</em> is a pair <code>(𝓗, 𝓕)</code>, of
@@ -1058,6 +1069,34 @@ with oracle <code>Ξ</code>. It leaves the details to this project. (c) They are
 <code>corollary_penrose_noise</code> are Theorem A.2 and Corollary A.3 with the diagram, for an arbitrary
 model; the instance for machines with an oracle is described and not constructed. The
 footnote of the Introduction says so. The audit has 72 lines. No earlier statement changes.</p></li>
+<li><p>Release 0.4.15 (4 Dec 2026): two terms. No number changes, and no statement changes. (a) The
+manuscript now coins “<code>𝓛</code>-theory” in the Introduction, for a set of sentences of <code>𝓛</code>, and uses
+it throughout, mainly in Appendix A. This file and the sources also say “set of sentences”.
+(b) “Arithmetically correct” (Examples A.6 and A.7; items 24 and 25 above) is now
+“arithmetically full”: a <code>𝓩</code>-theory <code>F</code> which is deductively closed, contains <code>ZFC</code>, and has
+<code>a* ∈ F</code> iff <code>ℕ ⊨ a</code>. Four theorems are renamed accordingly:
+<code>not_stablyEnum_of_arithFull</code>, <code>HN_arithFull</code>, <code>arithFull_iff</code>, <code>HS_arithFull_iff</code> (before:
+<code>…arithCorrect…</code>). Items 24 and 25 above keep the earlier term and show the new names.
+(c) Section A.4 of the manuscript now names the structures <code>TuringModel</code>, <code>Language</code> and
+<code>Arith</code>, the module <code>Stable/Noise.lean</code>, and the theorems <code>penrose_noise</code> and
+<code>corollary_penrose_noise</code>. These names are kept. The audit is unchanged, 72 lines.</p></li>
+<li><p>Release 0.4.16 (5 Dec 2026): Appendix A has one Penrose theorem. New numbers: Lemma A.2,
+Theorem A.3, Remark A.4, Lemmas A.5 and A.6, Examples A.7–A.9. The items above keep the earlier
+numbers. (a) The former Theorem A.2 and Corollary A.3 are one theorem, Theorem A.3, with the
+statement of the corollary: a Penrose pair <code>(𝓗, 𝓕)</code> has <code>𝓗</code> not stably c.e. or not sound. Its
+proof first shows that <code>𝓗 + ε_{T₀}</code> is not <code>1</code>-consistent, for <code>T₀</code> stably enumerating <code>𝓗</code>. This
+uses neither soundness nor axiom (2), and is recorded as Remark A.4; it is the statement of the
+former Theorem A.2 (<code>penrose_family</code>). Soundness enters in the last paragraph, through the new
+Lemma A.2: for <code>F</code> sound, deductively closed and containing <code>ZFC</code>, and <code>ε</code> true, <code>F + ε</code> is
+<code>1</code>-consistent. This is the new theorem <code>plus_oneConsistent</code>; its argument was inside the proof
+of <code>corollary_penrose</code>, which now cites it. (b) The paragraph on the truth of the sentence of
+axiom (3) is Lemma A.6, in Section A.3: the sentence is true when every stably c.e. member of
+the family is sound, deductively closed and contains <code>ZFC</code>. It is not formalized, as the
+sentence is not constructed. The former Lemma A.4 is Lemma A.5, and the former Examples
+A.5–A.7 are Examples A.7–A.9. (c) The Lean names are kept: <code>corollary_penrose</code> is Theorem A.3,
+and in Section A.4 <code>corollary_penrose_noise</code> is Theorem A.3 and <code>penrose_noise</code> is Remark A.4,
+each with the diagram. The footnote of the Introduction says which statements are verified.
+The audit has 73 lines: one more, for <code>plus_oneConsistent</code>. No other statement changes.</p></li>
 </ol>
 <h2 id="conventions-used-in-the-sources">Conventions used in the sources</h2>
 <p>See <code>CONVENTIONS.md</code> (toolchain, core-Lean idioms, pitfalls recorded during the development).</p>

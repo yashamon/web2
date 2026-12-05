@@ -7,7 +7,7 @@ Play SGo: [redstonego.org](https://redstonego.org). Its opponents are self-play
 networks as in Section 2.1 and Monte Carlo agents; it has an illustrated rules
 sheet and play against a person online. The game played there adds three rules
 to the paper's: a suicide clause at a conflict, decoherence, and checkmate.
-Release 1.7 formalizes its checkmate rule: [The game's rules:
+Releases 1.7 and 1.8 formalize its checkmate rule: [The game's rules:
 checkmate](#the-games-rules-checkmate).
 
 The sequential-game layer is the paper's `def_sequential` (Definition 4.3): a
@@ -88,6 +88,11 @@ STATUS: COMPLETE. All results below are fully proved, sorry-free, in Lean
   takes a win he could still secure. On a board of any size, q-stones
   included, under the site's turns (its suicide clause and decoherence).
   See [The game's rules: checkmate](#the-games-rules-checkmate).
+- `SgoFrozen.mate_safe_frz` (release 1.8) — the same with the count sharpened by frozen
+  zones (a zone without an empty point that nothing can change counts as it
+  stands).
+- `SgoCluster.mate_safe_clu` (release 1.8) — and by clusters (stones without liberties held
+  by one chain of the defender count as they stand).
 
 Axiom footprint of every theorem above: `[propext, Classical.choice,
 Quot.sound]` — the standard trio (seven auxiliary lines of release 1.7, the
@@ -95,10 +100,10 @@ life examples and checkers, need only part of it). No `sorryAx` (no incomplete p
 `Lean.ofReduceBool` (no `native_decide`, i.e. no trust in the compiler) in
 their dependency cones.
 
-Release 1.7. Hosted at
+Release 1.8. Hosted at
 <https://yashamon.github.io/web2/papers/sgoleanformalization/> — the files
 below, this [README](README.md), and the archive
-[sgoleanformalization-1.7.zip](sgoleanformalization-1.7.zip). (Release 1.0
+[sgoleanformalization-1.8.zip](sgoleanformalization-1.8.zip). (Release 1.0
 carried the main theorem and the one-stage lemma; 1.1 added `lem_symmetric`
 and `lem_dynamics`; 1.2 added `thm_zero`, `lem_familysymmetric` and
 `lem_universal`, with the sequential-game layer as the paper's def_sequential;
@@ -115,8 +120,11 @@ item 14; 1.6 formalizes the game exactly as printed in the paper's
 and 15; 1.7 adds the checkmate rule of the game as played on the site,
 which the paper does not have: life and its converse, the count's
 no-robbery theorem with q-stones, clean zones and decoherence, the score,
-and the site's turn and alive-set computation as functions the kernel runs.
-The paper's part is unchanged from 1.6. Release 1.6 stays available as
+and the site's turn and alive-set computation as functions the kernel runs;
+1.8 sharpens the count, as the site's count now does: frozen zones
+(`SgoFrozen`) and clusters (`SgoCluster`) count as they stand.
+The paper's part is unchanged from 1.6. Releases 1.7 and 1.6 stay available as
+[sgoleanformalization-1.7.zip](sgoleanformalization-1.7.zip) and
 [sgoleanformalization-1.6.zip](sgoleanformalization-1.6.zip); releases 1.5
 and 1.4, with a q-stone at every conflict, as
 [sgoleanformalization-1.5.zip](sgoleanformalization-1.5.zip) and
@@ -127,11 +135,11 @@ and 1.4, with a q-stone at every conflict, as
 Four commands; no dependency beyond Lean itself:
 
     curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-    curl -LO https://yashamon.github.io/web2/papers/sgoleanformalization/sgoleanformalization-1.7.zip
-    unzip sgoleanformalization-1.7.zip && cd sgoleanformalization
+    curl -LO https://yashamon.github.io/web2/papers/sgoleanformalization/sgoleanformalization-1.8.zip
+    unzip sgoleanformalization-1.8.zip && cd sgoleanformalization
     lake build          # kernel-checks the complete chain (lean-toolchain pins v4.15.0; ~3 min)
 
-On Windows, `tar -xf sgoleanformalization-1.7.zip` unpacks the archive in
+On Windows, `tar -xf sgoleanformalization-1.8.zip` unpacks the archive in
 place (PowerShell's Extract-All wraps it in a second folder of the same
 name, and `lake build` then finds no lakefile); on Linux use `unzip`, GNU
 tar not reading zip archives.
@@ -140,9 +148,9 @@ Then the axiom certificate:
 
     lake env lean Audit.lean
 
-Expected output, exactly these fifty-eight lines. The first fifteen are the
-paper's theorems; the other forty-three are the checkmate rule of the game
-(release 1.7):
+Expected output, exactly these sixty-four lines. The first fifteen are the
+paper's theorems; the other forty-nine are the checkmate rule of the game
+(releases 1.7 and 1.8):
 
     'lem_onestage_final' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SgoThm.thm52' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -202,10 +210,16 @@ paper's theorems; the other forty-three are the checkmate rule of the game
     'SgoSite.siteWhiteRun_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SgoAliveG.aliveG_max' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SgoAliveG.aliveG_alive' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoFrozen.frozen_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoFrozen.score_frz' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoFrozen.mate_safe_frz' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoCluster.cluster_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoCluster.score_clu' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SgoCluster.mate_safe_clu' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Gold-standard extra: replay the build through an external kernel with
 lean4checker. The CI workflow (`.github/workflows/ci.yml`, for a git
-hosting of the same files) runs the build and checks the fifty-eight lines.
+hosting of the same files) runs the build and checks the sixty-four lines.
 
 ## What is checked: where the printed notions live
 
@@ -318,7 +332,7 @@ The proof of the main theorem (6.3):
 
 ## The game's rules: checkmate
 
-Release 1.7. The game played on [redstonego.org](https://redstonego.org) adds three
+Releases 1.7 and 1.8. The game played on [redstonego.org](https://redstonego.org) adds three
 rules to the paper's (its rules sheet, rules 2.2, 5.5 and 6.4): a suicide clause
 at a conflict, decoherence at the end of a turn, and checkmate. A player is
 checkmated when the other player would win even by passing on every turn from
@@ -361,6 +375,26 @@ The count never robs the defender:
   removal of his stones the attacker alone could capture, his area is at
   most the count's and the attacker's at least the count's (`score_app`);
   so a checkmate never takes a win he could secure (`mate_safe`).
+- `SgoFrozen` — frozen zones (release 1.8; the count sharpened): a zone of the
+  attacker's alive set with no empty point, where no chain is captured at
+  any reading of the turn and no q-group decoheres, never changes while the
+  defender plays alone (`frozen_run`); so the count may take it as it
+  stands, each stone for its owner and q-stones for neither (`score_frz`,
+  `mate_safe_frz`). The proof: the rules read a chain of the zone through
+  the zone, the points next to it and the liberties of the chains there,
+  and the wall of the attacker's alive stones always keeps one
+  (`isCaptured_agree`).
+- `SgoCluster` — clusters (release 1.8; the count sharpened once more): a set of stones
+  without liberties held by one chain L of the defender, which touches its
+  q-stones and its stones of the attacker; every q-stone of it touches L and its q-group touches
+  the attacker's alive stones; every chain of the attacker in it touches a
+  q-stone of it; no chain of it is captured at any reading. Whatever the
+  defender plays alone, the attacker's stones there stay, and its q-stones
+  turn only to the attacker's color (`cluster_run`): while L stands nothing
+  in it changes (a chain of the attacker there is held by Condition 2 once
+  L has no liberty); when L is captured, every q-stone turns the attacker's
+  color at once and joins his alive stones. So the count may take it as it
+  stands (`score_clu`, `mate_safe_clu`).
 
 The engine's side:
 - `SgoSite` — the site's turn as a function the kernel runs

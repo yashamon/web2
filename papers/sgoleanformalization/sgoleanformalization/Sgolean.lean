@@ -60,3 +60,5 @@ import SgoDeco
 import SgoScore
 import SgoSite
 import SgoAliveG
+import SgoFrozen
+import SgoCluster

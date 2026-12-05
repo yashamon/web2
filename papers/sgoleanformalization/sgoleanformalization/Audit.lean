@@ -3,10 +3,10 @@
    Run:
      lake env lean Audit.lean
 
-   Expected output, exactly these fifty-eight lines (the first fifteen are the paper's
-   theorems; the other forty-three, from release 1.7, the checkmate rule of the game as
-   played on the site, with its suicide clause and decoherence; seven of these need only
-   part of the standard trio):
+   Expected output, exactly these sixty-four lines (the first fifteen are the paper's
+   theorems; the other forty-nine, from releases 1.7 and 1.8, the checkmate rule of the
+   game as played on the site, with its suicide clause and decoherence; seven of these need
+   only part of the standard trio):
      'lem_onestage_final' depends on axioms: [propext, Classical.choice, Quot.sound]
      'SgoThm.thm52' depends on axioms: [propext, Classical.choice, Quot.sound]
      'SgoThm.spectrum_full' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -132,6 +132,8 @@ import SgoDeco
 import SgoScore
 import SgoSite
 import SgoAliveG
+import SgoFrozen
+import SgoCluster
 
 #print axioms lem_onestage_final
 #print axioms SgoThm.thm52
@@ -191,3 +193,9 @@ import SgoAliveG
 #print axioms SgoSite.siteWhiteRun_eq
 #print axioms SgoAliveG.aliveG_max
 #print axioms SgoAliveG.aliveG_alive
+#print axioms SgoFrozen.frozen_run
+#print axioms SgoFrozen.score_frz
+#print axioms SgoFrozen.mate_safe_frz
+#print axioms SgoCluster.cluster_run
+#print axioms SgoCluster.score_clu
+#print axioms SgoCluster.mate_safe_clu

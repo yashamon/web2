@@ -65,13 +65,14 @@ open Stable
 #print axioms Stable.exists_nShadow
 #print axioms Stable.n_corollary_readingfirst
 #print axioms Stable.n_corollary_readingsecond
--- Appendix A: Theorem A.2
+-- Appendix A: Lemma A.2, Theorem A.3, Remark A.4, Lemma A.5, Examples A.7-A.9
 #print axioms Stable.penrose_conditional
 #print axioms Stable.penrose_two_way
 #print axioms Stable.penrose_two_way_delta
 #print axioms Stable.penrose_family
+#print axioms Stable.plus_oneConsistent
 #print axioms Stable.corollary_penrose
-#print axioms Stable.not_stablyEnum_of_arithCorrect
+#print axioms Stable.not_stablyEnum_of_arithFull
 #print axioms Stable.no_penrose_member
 -- Section A.4: noise
 #print axioms Stable.exists_Dg

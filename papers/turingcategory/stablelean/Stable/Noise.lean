@@ -3,7 +3,7 @@ import Stable.PenroseExamples
 /-!
 # Section A.4: noise
 
-Section A.4 of the manuscript says that Theorem A.2 and Corollary A.3 hold relative to a source of
+Section A.4 of the manuscript says that Theorem A.3 holds relative to a source of
 true noise, and leaves the details to this project.  Let `Ξ ⊂ ℕ` be the record of the noise, and
 let `D` be its diagram: the sentences which say, for each `n`, whether `n ∈ Ξ`.
 
@@ -33,11 +33,11 @@ contain `D*`.  For a set `Dz` of sentences of `Z` which is computable in `M`:
   stably enumerates the deductive closure of `T^s ∪ Dz`.  In the instance `D*` is computable in
   `M`: it is decidable from `Ξ`.
 * `Tplus_Tdiag_Ts`: `((Dg T₀)⁺)^s = {b ∈ Σ̂₂ | T₀^s ∪ Dz ∪ {ε} ⊢ b*}`.
-* `penrose_noise`: Theorem A.2 with the diagram.  If `T₀` stably enumerates `𝓗 ⊇ ZFC`, and `𝓗`
+* `penrose_noise`: the statement of Remark A.4 with the diagram.  If `T₀` stably enumerates `𝓗 ⊇ ZFC`, and `𝓗`
   contains the sentence `pen` of axiom (3), then `{b ∈ Σ̂₂ | 𝓗 ∪ Dz ∪ {ε} ⊢ b*}` is not
   `1`-consistent.  It is `penrose_family` for the machine `Dg (T₀)` and for `ZFC ∪ Dz` in place of
   `ZFC`.
-* `corollary_penrose_noise`: Corollary A.3 with the diagram.  If moreover `𝓗` is sound and the
+* `corollary_penrose_noise`: Theorem A.3 with the diagram.  If moreover `𝓗` is sound and the
   sentences of `Dz` are true, then `𝓗` does not contain `pen`.
 
 The manuscript sketches the same statement through Corollary 5.21, with the relation
@@ -129,7 +129,7 @@ theorem Tplus_Tdiag_Ts (hD : CompSet M Dz) (T₀ : M.Code) (b : A.Sent) :
     · exact Or.inl ((Tdiag_Ts Dz hD T₀ β).2 (Z.deriv_of_mem hβ))
     · exact Or.inr rfl
 
-/-- Section A.4: Theorem A.2 with the diagram.  `T₀` stably enumerates `𝓗 = T₀^s`, which contains
+/-- Section A.4: the statement of Remark A.4 with the diagram.  `T₀` stably enumerates `𝓗 = T₀^s`, which contains
 `ZFC`.  `Dz` is the diagram of the noise read in set theory, computable in `M`.  `pen ∈ 𝓗` is the
 sentence of axiom (3).  `hcon`, `hpen`: the claims of provability, from `ZFC ∪ Dz`, as in
 `penrose_family`.  Then `{b ∈ Σ̂₂ | 𝓗 ∪ Dz ∪ {ε} ⊢ b*}`, which is `((Dg T₀)⁺)^s` by
@@ -147,7 +147,7 @@ theorem penrose_noise (hD : CompSet M Dz) (ZFC : Z.Sent → Prop) (T₀ : M.Code
       (Z.deriv_of_mem (hβ.elim (fun h => Or.inl (hZFC β h)) Or.inr)))
     con pen hcon hpen ((Tdiag_Ts Dz hD T₀ pen).2 (Z.deriv_of_mem (Or.inl h3)))
 
-/-- Section A.4: Corollary A.3 with the diagram.  As in `penrose_noise`, and moreover: `𝓗` is
+/-- Section A.4: Theorem A.3 with the diagram.  As in `penrose_noise`, and moreover: `𝓗` is
 sound, the sentences of `Dz` are true, `ε` is true, and `ZFC ∪ Dz ⊢ q*` for every `q ∈ A.Q`.  In
 the instance `A.Q = Q ∪ D`, so this holds.  Then `𝓗` does not contain `pen`.  So a sound theory
 which satisfies axioms (1)–(3) relative to the noise is not stably enumerated by any machine of

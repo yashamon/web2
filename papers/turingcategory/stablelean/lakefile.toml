@@ -1,5 +1,5 @@
 name = "stablelean"
-version = "0.4.14"
+version = "0.4.16"
 defaultTargets = ["Stable"]
 
 [[lean_lib]]
